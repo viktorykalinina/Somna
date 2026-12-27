@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">No se pudieron guardar los ajustes de uso compartido. Comprueba el acceso en Drive y vuelve a intentarlo antes de reiniciar la aplicación.</string>
+    <string name="protected_save_failed">No se pudieron guardar los ajustes en este teléfono. Comprueba el espacio disponible y vuelve a intentarlo antes de reiniciar la aplicación.</string>
+    <string name="security_title">Privacidad</string>
+    <string name="security_local">El diario, el cuestionario y las conexiones se guardan cifrados en este teléfono. Se permiten capturas de pantalla. Se guardan fuera de Somna y pueden sincronizarse con tu biblioteca de fotos.</string>
+    <string name="security_remote">Los nuevos archivos de diario creados a mano se protegen con contraseña. Las copias directas de Google, los JSON antiguos y los totales compartidos dependen de los controles de acceso del almacenamiento.</string>
+    <string name="security_more">Gestionar el acceso y borrar datos</string>
+    <string name="security_no_browser">Abre en tu navegador la política de privacidad del sitio web de Somna.</string>
+</resources>

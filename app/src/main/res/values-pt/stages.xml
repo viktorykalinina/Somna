@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Estágios do sono</string>
+    <string name="stages_watch">Estimativas do relógio no Health Connect para os períodos de sono registrados e os despertares entre eles. O total de sono não muda.</string>
+    <string name="stages_unavailable">Sem dados de estágios. A tela do celular por si só não permite identificar estágios do sono nem confirmar que você acordou.</string>
+    <string name="stages_screen">Tela do celular</string>
+    <string name="stages_screen_hint">A tela ligada por si só não significa que você acordou.</string>
+    <string name="stages_awake">Vigília</string>
+    <string name="stages_rem">Sono REM</string>
+    <string name="stages_light">Sono leve</string>
+    <string name="stages_deep">Sono profundo</string>
+    <string name="stages_unspecified">Sono sem estágio específico</string>
+    <string name="stages_unknown">Sem dados de estágios</string>
+    <string name="stages_no_screen">Sem dados da tela</string>
+    <string name="stages_details">Linha do tempo</string>
+</resources>

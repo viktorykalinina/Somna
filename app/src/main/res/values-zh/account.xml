@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">未登录</string>
+    <string name="account_label">账号 · %1$s</string>
+    <string name="account_sharing_only">此账号已用于分享睡眠总时长。你也可以用它同步私人日记。</string>
+    <string name="account_enable">同步我的日记</string>
+    <string name="account_switch_file">Somna 将停止更新之前的文件并将其保留在原处。此手机上的记录将与 Google 账号中的副本合并。</string>
+    <string name="account_switch_failed">无法断开之前的副本。请检查已关联的文件，然后重新登录。</string>
+    <string name="account_resume_file">查看之前的副本</string>
+    <string name="account_local">私人日记保留在此手机上</string>
+    <string name="account_continue_local">将日记保留在此手机上</string>
+    <string name="account_file_options">通过文件同步</string>
+    <string name="account_keep_local">同步将停止。记录将保留在此手机和你的 Google 账号中。</string>
+    <string name="account_keep_sharing">仅停止同步私人日记。账号仍会保持关联，用于分享睡眠总时长。可在总时长访问权限中管理接收人。</string>
+    <string name="account_stop_diary">停止同步日记</string>
+</resources>

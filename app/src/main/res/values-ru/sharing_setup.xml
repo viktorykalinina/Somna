@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_from_account">Приглашайте по почте с адреса %1$s. Подробности дневника останутся личными.</string>
+    <string name="sharing_same_account">Пригласите человека по почте с этого аккаунта. Google может отдельно запросить доступ для обмена итогами по дням. Дневник останется личным.</string>
+    <string name="sharing_switch_from_files">Сейчас включен ручной обмен. Перейдите к приглашениям, чтобы отправлять и принимать ссылки по почте.</string>
+    <string name="sharing_manual_option">Другой способ · Обмен файлами вручную</string>
+    <string name="sharing_sender">Ваш аккаунт %1$s</string>
+    <string name="sharing_wait_for_google">Дождитесь завершения синхронизации с Google.</string>
+    <string name="sharing_email_notice">Google Диск отправит новому получателю письмо со ссылкой на приглашение Somna. В тексте приглашения нет итогов сна. Проверьте адрес перед подтверждением.</string>
+    <string name="sharing_resume_notice">Автоматическое обновление для этого аккаунта возобновится без повторного письма.</string>
+    <string name="sharing_invitation_message">Вас пригласили сравнивать сон по дням в Somna. Откройте ссылку на Android или вставьте ее в разделе «Доступ к итогам» в Somna. Используйте аккаунт Google, на который пришло письмо. %1$s</string>
+    <string name="sharing_invite_title">Приглашение Somna</string>
+    <string name="sharing_accept_details">Используйте аккаунт, на который пришло письмо. В окне Google подтвердите доступ к итогам отправителя. Они будут обновляться автоматически. Ваши данные останутся личными.</string>
+    <string name="sharing_accept">Принять приглашение</string>
+    <string name="sharing_paste">Вставить приглашение из письма</string>
+    <string name="sharing_invite_link">Ссылка из письма или с Диска</string>
+    <string name="sharing_bad_link">Вставьте ссылку на приглашение Somna или на файл Диска целиком.</string>
+    <string name="sharing_wrong_invite">Не удалось проверить приглашение. Проверьте аккаунт получателя и ссылку. Отправитель мог отозвать доступ или еще не завершить синхронизацию.</string>
+    <string name="sharing_invite_received">Итоги добавлены. Для сравнения откройте «Статистику».</string>
+    <string name="sharing_copy">Скопировать приглашение</string>
+    <string name="sharing_copied">Ссылка скопирована. Она работает только для приглашенного аккаунта.</string>
+    <string name="sharing_copy_failed">Не удалось скопировать приглашение.</string>
+    <string name="sharing_metadata_error">Не удалось проверить данные об обмене на Google Диске. Обновите список и повторите попытку.</string>
+    <string name="sharing_invite_address_error">Проверьте основной адрес аккаунта Google получателя и доступность обмена.</string>
+    <string name="sharing_invite_denied">Google Диск отказал в доступе. Проверьте разрешения и ограничения на обмен в организации.</string>
+    <string name="sharing_switch">Перейти к приглашениям</string>
+    <string name="sharing_switch_title">Отключить ручной обмен?</string>
+    <string name="sharing_switch_details">Этот телефон перестанет обновлять ваш общий файл и читать файлы других людей. Их можно подключить снова. Файлы и выданные на Диске права сохранятся. Личный дневник продолжит работать как раньше. Для отправки и приема приглашений нужно отдельное подтверждение.</string>
+    <string name="sharing_switch_confirm">Отключить файлы</string>
+    <string name="sharing_switch_error">Не удалось завершить переход. Проверьте подключенные файлы и свободное место.</string>
+    <string name="sharing_switch_done">Ручной обмен отключен. Ранее выданные права на Диске сохранились.</string>
+    <string name="sharing_disconnect_failed">Не удалось сохранить отключение. Обмен приостановлен до перезапуска приложения. Проверьте свободное место и повторите отключение, иначе после перезапуска обновления могут возобновиться.</string>
+    <string name="sharing_retry_disconnect">Повторить отключение</string>
+</resources>

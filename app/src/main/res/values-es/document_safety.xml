@@ -1,0 +1,7 @@
+<resources>
+    <string name="document_private_location">Elige una carpeta privada. Somna no puede comprobar quién puede abrir el archivo. Para compartir tus totales diarios, crea otro archivo en Acceso.</string>
+    <string name="document_totals_required">Elige un archivo de totales diarios de Somna. Los diarios personales no se pueden usar para comparar.</string>
+    <string name="document_checking">Comprobando el archivo seleccionado…</string>
+    <string name="document_invalid_selection">Crea un archivo vacío o abre un diario válido de Somna. Mantenlo separado de los archivos que compartas.</string>
+    <string name="document_check_permissions">No se pudieron confirmar los permisos. Revisa los archivos vinculados y reinicia Somna.</string>
+</resources>

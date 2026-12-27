@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Виджеты</string>
+    <string name="widget_today">Сон сегодня</string>
+    <string name="widget_week">Моя неделя</string>
+    <string name="widget_today_description">Сон за сегодня и ваша норма. Нажмите, чтобы открыть историю сна.</string>
+    <string name="widget_week_description">Сон по дням и среднее за отмеченные дни. Нажмите, чтобы открыть статистику.</string>
+    <string name="widget_add">Добавить на главный экран</string>
+    <string name="widget_open">Открыть Somna</string>
+    <string name="widget_hint">Можно также удерживать палец на пустом месте главного экрана, открыть «Виджеты» и найти Somna.</string>
+    <string name="widget_privacy">Эти итоги будут доступны приложению рабочего стола и всем, кто видит главный экран.</string>
+    <string name="widget_goal">Норма %1$s</string>
+    <string name="widget_mean">В среднем</string>
+    <string name="widget_pending">Нет записей</string>
+    <string name="widget_pin_error">Откройте список виджетов на главном экране и выберите Somna.</string>
+    <string name="widget_catalog">Два варианта · Настройка размера</string>
+    <string name="widget_shape">Форма образца</string>
+    <string name="widget_default">Исходная</string>
+    <string name="widget_wide">Широкая</string>
+    <string name="widget_square">Квадрат</string>
+    <string name="widget_tall">Высокая</string>
+    <string name="widget_resize">Здесь меняется только образец. На главном экране удерживайте виджет и потяните за края рамки. Доступные размеры зависят от рабочего стола.</string>
+</resources>

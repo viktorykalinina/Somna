@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">Lade andere über %1$s per E-Mail ein. Dein detailliertes Tagebuch bleibt privat.</string>
+    <string name="sharing_same_account">Lade mit diesem Konto jemanden per E-Mail ein. Google kann für die Freigabe der Tageswerte eine separate Berechtigung anfordern. Dein Tagebuch bleibt privat.</string>
+    <string name="sharing_switch_from_files">Die manuelle Dateifreigabe ist aktiv. Wechsle zu Einladungen, um Links per E-Mail zu versenden und anzunehmen.</string>
+    <string name="sharing_manual_option">Andere Option · Dateien manuell teilen</string>
+    <string name="sharing_sender">Freigabe über %1$s</string>
+    <string name="sharing_wait_for_google">Warte, bis die Google-Synchronisierung abgeschlossen ist.</string>
+    <string name="sharing_email_notice">Google Drive sendet neuen Empfängern per E-Mail einen Somna-Einladungslink. Die Nachricht enthält keine Schlafdaten. Prüfe die Adresse vor dem Bestätigen.</string>
+    <string name="sharing_resume_notice">Automatische Aktualisierungen für dieses Konto fortsetzen. Es wird keine neue Einladung versendet.</string>
+    <string name="sharing_invitation_message">Du wurdest eingeladen, die tägliche Schlafdauer in Somna zu vergleichen. Öffne diesen Link unter Android oder füge ihn in Somna unter Schlafdaten teilen ein. Verwende das Google-Konto, das diese E-Mail erhalten hat. %1$s</string>
+    <string name="sharing_invite_title">Somna-Einladung</string>
+    <string name="sharing_accept_details">Verwende das Konto, das die E-Mail erhalten hat. Bestätige im Google-Fenster den Zugriff auf die Tageswerte der eingeladenen Person. Aktualisierungen erscheinen automatisch. Deine Schlafdaten bleiben privat.</string>
+    <string name="sharing_accept">Einladung annehmen</string>
+    <string name="sharing_paste">Einladungslink einfügen</string>
+    <string name="sharing_invite_link">Einladung oder Drive-Link</string>
+    <string name="sharing_bad_link">Füge den vollständigen Somna-Einladungslink oder Drive-Link ein.</string>
+    <string name="sharing_wrong_invite">Einladung konnte nicht überprüft werden. Prüfe das Empfängerkonto und den Link. Möglicherweise synchronisiert der Absender noch oder hat den Zugriff entzogen.</string>
+    <string name="sharing_invite_received">Tageswerte hinzugefügt. Öffne zum Vergleichen die Statistik.</string>
+    <string name="sharing_copy">Einladungslink kopieren</string>
+    <string name="sharing_copied">Link kopiert. Nur das eingeladene Konto kann ihn nutzen.</string>
+    <string name="sharing_copy_failed">Einladung konnte nicht kopiert werden.</string>
+    <string name="sharing_metadata_error">Freigabedetails in Google Drive konnten nicht geprüft werden. Aktualisiere und versuche es erneut.</string>
+    <string name="sharing_invite_address_error">Prüfe die primäre E-Mail-Adresse des Google-Kontos des Empfängers und ob die Freigabe erlaubt ist.</string>
+    <string name="sharing_invite_denied">Drive hat den Zugriff verweigert. Prüfe deine Berechtigungen und ob deine Organisation die Freigabe zulässt.</string>
+    <string name="sharing_switch">Zu Einladungen wechseln</string>
+    <string name="sharing_switch_title">Manuelle Freigabe trennen?</string>
+    <string name="sharing_switch_details">Dieses Smartphone aktualisiert deine freigegebene Datei nicht mehr und liest keine Dateien anderer Personen mehr. Du kannst sie später erneut verbinden. Dateien und bestehende Zugriffsrechte in Drive bleiben erhalten. Dein persönliches Tagebuch ist nicht betroffen. Einladungen erfordern eine gesonderte Bestätigung.</string>
+    <string name="sharing_switch_confirm">Dateien trennen</string>
+    <string name="sharing_switch_error">Wechsel konnte nicht abgeschlossen werden. Prüfe die Dateiverknüpfungen und den freien Speicherplatz.</string>
+    <string name="sharing_switch_done">Manuelle Freigabe deaktiviert. Bestehende Drive-Berechtigungen bleiben erhalten.</string>
+    <string name="sharing_disconnect_failed">Änderung konnte nicht gespeichert werden. Die Freigabe pausiert bis zum Neustart der App. Prüfe den freien Speicherplatz und versuche es vor dem Neustart erneut, sonst können Aktualisierungen wieder beginnen.</string>
+    <string name="sharing_retry_disconnect">Erneut trennen</string>
+</resources>

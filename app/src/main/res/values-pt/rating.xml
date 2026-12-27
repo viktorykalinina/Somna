@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Sono curto</string>
+    <string name="rating_near_low">Abaixo da faixa</string>
+    <string name="rating_ok">Dentro da faixa</string>
+    <string name="rating_near_high">Acima da faixa</string>
+    <string name="rating_high">Sono longo</string>
+    <string name="rating_near">Perto da faixa</string>
+    <string name="rating_outside">Curto ou longo</string>
+    <string name="rating_range">%1$d-%2$d h · por idade</string>
+    <string name="rating_default">%1$d-%2$d h · referência para 26 a 64 anos</string>
+    <string name="rating_title">Significado das cores</string>
+    <string name="rating_recommended">A recomendação é dormir de %1$d a %2$d h por dia.</string>
+    <string name="rating_possible">Algumas pessoas podem precisar dormir menos ou mais, dentro de %1$d a %2$d h.</string>
+    <string name="rating_excess">Menos de %1$d ou mais de %2$d h.</string>
+    <string name="rating_source">O guia da National Sleep Foundation inclui todo o sono do dia, inclusive os cochilos. Um só dia não permite avaliar a saúde. A linha tracejada e a barra de progresso indicam a meta pessoal para aquela data.</string>
+    <string name="rating_age">Todas as datas usam a idade atual do perfil. Para atualizá-la, abra Configurações, escolha Calcular meta de sono e toque em Salvar e fechar. Sua meta pessoal não mudará.</string>
+    <string name="rating_age_missing">Idade ausente ou incompleta. A referência exibida é para adultos de 26 a 64 anos.</string>
+</resources>

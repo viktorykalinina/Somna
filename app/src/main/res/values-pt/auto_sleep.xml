@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Seleção automática · %1$d</string>
+    <string name="auto_sleep_details">O Somna encontrou pelo menos duas pausas de uma hora ou mais no uso do celular, com no máximo 30 minutos entre elas e pelo menos 3 horas no total. Confira ou edite a seleção antes de salvar.</string>
+    <string name="auto_sleep_clear">Limpar seleção automática</string>
+    <string name="auto_sleep_selected">%1$s · Seleção automática</string>
+    <string name="auto_sleep_conflict">Os dados da seleção automática mudaram. Abra o editor novamente e confira os períodos antes de salvar.</string>
+    <string name="auto_sleep_review">Confira a seleção no editor. O sono aparecerá no histórico quando você salvar.</string>
+</resources>

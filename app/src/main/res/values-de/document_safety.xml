@@ -1,0 +1,7 @@
+<resources>
+    <string name="document_private_location">Wähle einen privaten Ordner. Somna kann nicht prüfen, wer die Datei öffnen kann. Erstelle für die Freigabe deiner Tageswerte unter Zugriff eine eigene Datei.</string>
+    <string name="document_totals_required">Wähle eine Somna-Datei mit Tageswerten. Ein persönliches Tagebuch eignet sich nicht für den Vergleich.</string>
+    <string name="document_checking">Ausgewählte Datei wird geprüft…</string>
+    <string name="document_invalid_selection">Erstelle eine neue leere Datei oder öffne ein gültiges Somna-Tagebuch. Bewahre es getrennt von freigegebenen Dateien auf.</string>
+    <string name="document_check_permissions">Dateiberechtigungen konnten nicht bestätigt werden. Prüfe die verknüpften Dateien und starte Somna neu.</string>
+</resources>

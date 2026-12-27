@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Fases del sueño</string>
+    <string name="stages_watch">Estimaciones del reloj obtenidas de Health Connect para los periodos de sueño registrados y los despertares entre ellos. Tu sueño total no cambia.</string>
+    <string name="stages_unavailable">Sin datos de fases. La pantalla del teléfono por sí sola no permite identificar las fases del sueño ni confirmar que te despertaste.</string>
+    <string name="stages_screen">Pantalla del teléfono</string>
+    <string name="stages_screen_hint">Que la pantalla esté encendida no significa por sí solo que te despertaste.</string>
+    <string name="stages_awake">Vigilia</string>
+    <string name="stages_rem">Sueño REM</string>
+    <string name="stages_light">Sueño ligero</string>
+    <string name="stages_deep">Sueño profundo</string>
+    <string name="stages_unspecified">Sueño sin fase específica</string>
+    <string name="stages_unknown">Sin datos de fases</string>
+    <string name="stages_no_screen">Sin datos de pantalla</string>
+    <string name="stages_details">Cronología</string>
+</resources>

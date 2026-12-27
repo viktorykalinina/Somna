@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">请等待 Google 同步完成并断开账号关联，再关联日记文件。</string>
+    <string name="document_secure_create">请将 Somna.somna 保存在私人文件夹中。下一步需设置密码。Somna 会自动将屏幕活动、睡眠历史、设置和睡眠目标问卷更新到加密文件中。若取消设置密码，将留下一个空文件。</string>
+    <string name="document_secure_open">选择 Somna 备份，与此手机上的日记合并并保持双向更新。加密备份需要密码。同步旧版 JSON 文件前，Somna 会另行请求确认。</string>
+    <string name="document_password_create">保护备份</string>
+    <string name="document_password_unlock">解锁备份</string>
+    <string name="document_password">备份密码</string>
+    <string name="document_password_repeat">再次输入密码</string>
+    <string name="document_password_hint">请设置独有的密码（%1$d 至 %2$d 个字符）并妥善保管。重新关联或在其他手机上恢复时需要此密码。Somna 无法找回密码。</string>
+    <string name="document_unlock_hint">请输入创建此文件时设置的密码。Somna 会在此手机上保存受保护的密钥，以便自动更新。</string>
+    <string name="document_wrong_password">密码错误或文件损坏。未做任何更改。</string>
+    <string name="document_password_mismatch">两次输入的密码不一致。</string>
+    <string name="document_encrypt">加密并保存</string>
+    <string name="document_unlock">解锁并合并</string>
+    <string name="document_unlock_lost">无法解锁此副本。请检查文件，断开关联后使用正确的密码重新打开。</string>
+    <string name="document_legacy_title">此文件未加密</string>
+    <string name="document_legacy_details">Somna 将把此 JSON 文件与日记合并，并继续以明文更新。任何有权访问该文件的人都能查看你的屏幕活动、睡眠、设置和问卷答案。</string>
+    <string name="document_legacy_alternative">为保护数据，请取消操作，断开已关联的旧文件，再创建加密备份。现有 JSON 文件将保持不变。</string>
+    <string name="document_legacy_confirm">不加密直接同步</string>
+    <string name="document_legacy_paused">同步已暂停。旧版 JSON 文件未加密。请点按“查看之前的副本”，或断开关联并创建加密备份。</string>
+    <string name="document_legacy_status">未加密的 JSON 文件。%1$s</string>
+</resources>

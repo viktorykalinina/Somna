@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">睡眠阶段</string>
+    <string name="stages_watch">由手表估算并通过 Health Connect 获取，涵盖已记录的睡眠时段及其间的清醒时段。睡眠总时长保持不变。</string>
+    <string name="stages_unavailable">无睡眠阶段数据。仅凭手机屏幕无法识别睡眠阶段或确认你是否醒来。</string>
+    <string name="stages_screen">手机屏幕</string>
+    <string name="stages_screen_hint">屏幕亮着并不代表你醒了。</string>
+    <string name="stages_awake">清醒</string>
+    <string name="stages_rem">快速眼动睡眠</string>
+    <string name="stages_light">浅睡</string>
+    <string name="stages_deep">深睡</string>
+    <string name="stages_unspecified">未指定阶段的睡眠</string>
+    <string name="stages_unknown">无阶段数据</string>
+    <string name="stages_no_screen">无屏幕数据</string>
+    <string name="stages_details">时间轴</string>
+</resources>

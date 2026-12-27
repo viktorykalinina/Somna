@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Đã tự chọn · %1$d</string>
+    <string name="auto_sleep_details">Somna tìm thấy ít nhất hai khoảng bạn không dùng điện thoại, mỗi khoảng dài ít nhất 1 giờ, cách nhau tối đa 30 phút và có tổng thời lượng ít nhất 3 giờ. Hãy kiểm tra hoặc sửa lựa chọn trước khi lưu.</string>
+    <string name="auto_sleep_clear">Bỏ các lựa chọn tự động</string>
+    <string name="auto_sleep_selected">%1$s · Đã tự chọn</string>
+    <string name="auto_sleep_conflict">Dữ liệu dùng để tự động chọn đã thay đổi. Hãy mở lại trình chỉnh sửa và kiểm tra các khoảng trước khi lưu.</string>
+    <string name="auto_sleep_review">Hãy kiểm tra lựa chọn trong trình chỉnh sửa. Giấc ngủ sẽ xuất hiện trong lịch sử sau khi bạn lưu.</string>
+</resources>

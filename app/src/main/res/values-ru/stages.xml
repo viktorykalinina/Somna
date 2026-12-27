@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Фазы сна</string>
+    <string name="stages_watch">Оценка часов из Health Connect. Показаны только периоды из дневника и пробуждения между ними. Итог сна не меняется.</string>
+    <string name="stages_unavailable">Нет данных о фазах. По экрану телефона нельзя определить фазы сна или подтвердить пробуждение.</string>
+    <string name="stages_screen">Экран телефона</string>
+    <string name="stages_screen_hint">Включенный экран сам по себе не означает пробуждение.</string>
+    <string name="stages_awake">Бодрствование</string>
+    <string name="stages_rem">Быстрый сон (REM)</string>
+    <string name="stages_light">Легкий сон</string>
+    <string name="stages_deep">Глубокий сон</string>
+    <string name="stages_unspecified">Сон без уточнения фазы</string>
+    <string name="stages_unknown">Нет данных о фазе</string>
+    <string name="stages_no_screen">Нет данных об экране</string>
+    <string name="stages_details">По времени</string>
+</resources>

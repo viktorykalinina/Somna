@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">No account</string>
+    <string name="account_label">Account · %1$s</string>
+    <string name="account_sharing_only">This account is connected for sharing totals. You can also use it to sync your private diary.</string>
+    <string name="account_enable">Sync my diary</string>
+    <string name="account_switch_file">Somna will stop updating the previous file and leave it in place. Entries on this phone will merge with your Google copy.</string>
+    <string name="account_switch_failed">Could not disconnect the previous copy. Check the connected file and sign in again.</string>
+    <string name="account_resume_file">Review previous copy</string>
+    <string name="account_local">Your private diary stays on this phone</string>
+    <string name="account_continue_local">Keep my diary on this phone</string>
+    <string name="account_file_options">Sync using a file</string>
+    <string name="account_keep_local">Sync will stop. Entries will remain on this phone and in your Google account.</string>
+    <string name="account_keep_sharing">Only private diary sync will stop. Your account will stay connected for sharing totals. Manage recipients under access to totals.</string>
+    <string name="account_stop_diary">Stop diary sync</string>
+</resources>

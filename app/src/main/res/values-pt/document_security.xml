@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Aguarde o fim da sincronização com o Google e desconecte a conta antes de vincular um arquivo do diário.</string>
+    <string name="document_secure_create">Salve Somna.somna em uma pasta privada. Depois, escolha uma senha. O Somna atualizará automaticamente o arquivo criptografado com a atividade da tela, o histórico de sono, as configurações e o questionário da meta de sono. Se cancelar na etapa da senha, o arquivo ficará vazio.</string>
+    <string name="document_secure_open">Escolha um backup do Somna para combiná-lo com o diário deste celular e manter os dois atualizados. Backups criptografados exigem senha. Antes de sincronizar um arquivo JSON antigo, o Somna pedirá uma confirmação separada.</string>
+    <string name="document_password_create">Proteja seu backup</string>
+    <string name="document_password_unlock">Desbloqueie seu backup</string>
+    <string name="document_password">Senha do backup</string>
+    <string name="document_password_repeat">Repetir senha</string>
+    <string name="document_password_hint">Escolha uma senha exclusiva de %1$d a %2$d caracteres. Guarde-a em um local seguro. Você precisará dela para vincular o arquivo novamente ou restaurá-lo em outro celular. O Somna não consegue recuperá-la.</string>
+    <string name="document_unlock_hint">Digite a senha escolhida ao criar este arquivo. O Somna mantém uma chave protegida neste celular para as atualizações automáticas.</string>
+    <string name="document_wrong_password">Senha incorreta ou arquivo danificado. Nada foi alterado.</string>
+    <string name="document_password_mismatch">As senhas não coincidem.</string>
+    <string name="document_encrypt">Criptografar e salvar</string>
+    <string name="document_unlock">Desbloquear e combinar</string>
+    <string name="document_unlock_lost">Não foi possível desbloquear a cópia. Confira o arquivo, desvincule-o e abra-o novamente com a senha correta.</string>
+    <string name="document_legacy_title">Este arquivo não está criptografado</string>
+    <string name="document_legacy_details">O Somna combinará este JSON com seu diário e continuará a atualizá-lo em texto sem criptografia. Qualquer pessoa com acesso ao arquivo poderá ler a atividade da tela, os dados de sono, as configurações e as respostas ao questionário.</string>
+    <string name="document_legacy_alternative">Para proteger os dados, cancele a operação, desvincule o arquivo antigo se ele estiver vinculado e crie um backup criptografado. O JSON existente não será alterado.</string>
+    <string name="document_legacy_confirm">Sincronizar sem criptografia</string>
+    <string name="document_legacy_paused">Sincronização pausada. O JSON antigo não está criptografado. Toque em Revisar cópia anterior ou desvincule o arquivo e crie um backup criptografado.</string>
+    <string name="document_legacy_status">JSON sem criptografia. %1$s</string>
+</resources>

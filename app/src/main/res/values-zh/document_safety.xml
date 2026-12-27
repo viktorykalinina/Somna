@@ -1,0 +1,7 @@
+<resources>
+    <string name="document_private_location">请选择私人文件夹。Somna 无法核实谁能打开文件。如需分享每日总时长，请在访问权限中另建文件。</string>
+    <string name="document_totals_required">请选择 Somna 每日总时长文件。私人日记无法用于对比。</string>
+    <string name="document_checking">正在检查所选文件…</string>
+    <string name="document_invalid_selection">请新建空文件或打开有效的 Somna 日记。请将日记与共享文件分开保存。</string>
+    <string name="document_check_permissions">无法确认文件权限。请检查已关联的文件，然后重启 Somna。</string>
+</resources>

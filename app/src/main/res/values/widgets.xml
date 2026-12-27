@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widget_today">Sleep today</string>
+    <string name="widget_week">My week</string>
+    <string name="widget_today_description">Today’s confirmed sleep and your goal. Tap to open sleep history.</string>
+    <string name="widget_week_description">Daily sleep and an average for recorded days. Tap to open statistics.</string>
+    <string name="widget_add">Add to home screen</string>
+    <string name="widget_open">Open Somna</string>
+    <string name="widget_hint">You can also long-press an empty area on your home screen, open Widgets and find Somna.</string>
+    <string name="widget_privacy">Your launcher and anyone looking at your home screen can see these totals.</string>
+    <string name="widget_goal">Goal %1$s</string>
+    <string name="widget_mean">Daily average</string>
+    <string name="widget_pending">No entries</string>
+    <string name="widget_pin_error">Open your home screen and add Somna from the widget list.</string>
+    <string name="widget_catalog">Two styles · Adjustable sizes</string>
+    <string name="widget_shape">Preview shape</string>
+    <string name="widget_default">Default</string>
+    <string name="widget_wide">Wide</string>
+    <string name="widget_square">Square</string>
+    <string name="widget_tall">Tall</string>
+    <string name="widget_resize">This changes the preview only. To resize a widget on your home screen, press and hold it, then drag its edges. Available sizes depend on your launcher.</string>
+</resources>

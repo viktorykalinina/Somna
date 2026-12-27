@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Phases de sommeil</string>
+    <string name="stages_watch">Estimations de la montre via Health Connect pour les périodes enregistrées et les réveils intermédiaires. La durée totale de sommeil ne change pas.</string>
+    <string name="stages_unavailable">Aucune donnée de phase. L’écran du téléphone seul ne permet ni d’identifier les phases ni de confirmer un réveil.</string>
+    <string name="stages_screen">Écran du téléphone</string>
+    <string name="stages_screen_hint">Un écran actif seul ne prouve pas un réveil.</string>
+    <string name="stages_awake">Éveil</string>
+    <string name="stages_rem">Sommeil paradoxal</string>
+    <string name="stages_light">Sommeil léger</string>
+    <string name="stages_deep">Sommeil profond</string>
+    <string name="stages_unspecified">Sommeil sans phase précisée</string>
+    <string name="stages_unknown">Aucune donnée de phase</string>
+    <string name="stages_no_screen">Aucune donnée d’écran</string>
+    <string name="stages_details">Chronologie</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Auto-selected · %1$d</string>
+    <string name="auto_sleep_details">Somna found at least two breaks from your phone lasting an hour or more each, at most 30 minutes apart and at least 3 hours in total. Check or edit the selection before saving.</string>
+    <string name="auto_sleep_clear">Clear automatic selections</string>
+    <string name="auto_sleep_selected">%1$s · Auto-selected</string>
+    <string name="auto_sleep_conflict">The data used for automatic selection changed. Reopen the editor and review the periods before saving.</string>
+    <string name="auto_sleep_review">Review your selection in the editor. Sleep will appear in your history once you save it.</string>
+</resources>

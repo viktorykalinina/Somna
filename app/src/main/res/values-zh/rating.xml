@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">睡眠过短</string>
+    <string name="rating_near_low">低于推荐范围</string>
+    <string name="rating_ok">在推荐范围内</string>
+    <string name="rating_near_high">高于推荐范围</string>
+    <string name="rating_high">睡眠过长</string>
+    <string name="rating_near">接近推荐范围</string>
+    <string name="rating_outside">过短或过长</string>
+    <string name="rating_range">%1$d 至 %2$d 小时 · 按年龄</string>
+    <string name="rating_default">%1$d 至 %2$d 小时 · 默认采用 26 至 64 岁标准</string>
+    <string name="rating_title">颜色含义</string>
+    <string name="rating_recommended">推荐每天睡眠 %1$d 至 %2$d 小时。</string>
+    <string name="rating_possible">部分人的睡眠需求可能略少或略多，在 %1$d 至 %2$d 小时之间。</string>
+    <string name="rating_excess">少于 %1$d 小时或超过 %2$d 小时。</string>
+    <string name="rating_source">美国国家睡眠基金会的指南涵盖全天所有睡眠，包括小睡。单日数据无法判断健康状况。虚线和进度条显示当天的个人目标。</string>
+    <string name="rating_age">所有日期均使用个人资料中的当前年龄。如需更新，请在设置中选择“计算睡眠目标”，然后点按“保存并关闭”。个人目标将保持不变。</string>
+    <string name="rating_age_missing">年龄缺失或不完整。当前显示 26 至 64 岁成人的参考范围。</string>
+</resources>

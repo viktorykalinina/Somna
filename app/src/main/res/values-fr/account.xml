@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">Sans compte</string>
+    <string name="account_label">Compte · %1$s</string>
+    <string name="account_sharing_only">Ce compte est connecté pour le partage des totaux. Vous pouvez aussi l’utiliser pour synchroniser votre journal privé.</string>
+    <string name="account_enable">Synchroniser mon journal</string>
+    <string name="account_switch_file">Somna cessera de mettre à jour le fichier précédent sans le supprimer. Les entrées de ce téléphone seront fusionnées avec votre copie Google.</string>
+    <string name="account_switch_failed">Impossible de déconnecter la copie précédente. Vérifiez le fichier associé et reconnectez-vous.</string>
+    <string name="account_resume_file">Vérifier la copie précédente</string>
+    <string name="account_local">Votre journal privé reste sur ce téléphone</string>
+    <string name="account_continue_local">Garder mon journal sur ce téléphone</string>
+    <string name="account_file_options">Synchroniser via un fichier</string>
+    <string name="account_keep_local">La synchronisation s’arrêtera. Les entrées resteront sur ce téléphone et dans votre compte Google.</string>
+    <string name="account_keep_sharing">Seule la synchronisation du journal privé s’arrêtera. Votre compte restera connecté pour le partage des totaux. Gérez les destinataires dans les paramètres d’accès aux totaux.</string>
+    <string name="account_stop_diary">Arrêter la synchronisation du journal</string>
+</resources>

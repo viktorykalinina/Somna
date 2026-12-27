@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">Convide outras pessoas pelo e-mail %1$s. Seu diário detalhado continuará privado.</string>
+    <string name="sharing_same_account">Use esta conta para convidar alguém por e-mail. O Google pode pedir outra permissão para compartilhar os totais diários. Seu diário continuará privado.</string>
+    <string name="sharing_switch_from_files">O compartilhamento manual de arquivos está ativo. Mude para convites para enviar e aceitar links por e-mail.</string>
+    <string name="sharing_manual_option">Outra opção · Compartilhar arquivos manualmente</string>
+    <string name="sharing_sender">Compartilhando pela conta %1$s</string>
+    <string name="sharing_wait_for_google">Aguarde o fim da sincronização com o Google.</string>
+    <string name="sharing_email_notice">O Google Drive enviará ao novo destinatário um link de convite do Somna por e-mail. A mensagem não inclui totais de sono. Confira o endereço antes de confirmar.</string>
+    <string name="sharing_resume_notice">Retome as atualizações automáticas desta conta. Não será enviado outro convite.</string>
+    <string name="sharing_invitation_message">Você recebeu um convite para comparar totais diários de sono no Somna. Abra este link no Android ou cole-o em Compartilhamento de sono no Somna. Use a Conta do Google que recebeu este e-mail. %1$s</string>
+    <string name="sharing_invite_title">Convite do Somna</string>
+    <string name="sharing_accept_details">Use a conta que recebeu o e-mail. Na janela do Google, confirme o acesso aos totais de sono da pessoa do convite. As atualizações aparecerão automaticamente. Seus dados de sono continuarão privados.</string>
+    <string name="sharing_accept">Aceitar convite</string>
+    <string name="sharing_paste">Colar link do convite</string>
+    <string name="sharing_invite_link">Link do convite ou do Drive</string>
+    <string name="sharing_bad_link">Cole o link completo do convite do Somna ou do Drive.</string>
+    <string name="sharing_wrong_invite">Não foi possível verificar o convite. Confira a conta de destino e o link. O remetente pode estar sincronizando ou ter revogado o acesso.</string>
+    <string name="sharing_invite_received">Totais de sono adicionados. Abra Estatísticas para comparar.</string>
+    <string name="sharing_copy">Copiar link do convite</string>
+    <string name="sharing_copied">Link copiado. Só a conta convidada pode usá-lo.</string>
+    <string name="sharing_copy_failed">Não foi possível copiar o convite.</string>
+    <string name="sharing_metadata_error">Não foi possível verificar os detalhes do compartilhamento no Google Drive. Atualize e tente novamente.</string>
+    <string name="sharing_invite_address_error">Confira o e-mail principal da Conta do Google do destinatário e se o compartilhamento é permitido.</string>
+    <string name="sharing_invite_denied">O Drive negou o acesso. Confira suas permissões e se a organização permite compartilhar.</string>
+    <string name="sharing_switch">Mudar para convites</string>
+    <string name="sharing_switch_title">Desativar o compartilhamento manual?</string>
+    <string name="sharing_switch_details">Este celular deixará de atualizar seu arquivo compartilhado e de ler os arquivos de outras pessoas. Você poderá vinculá-los de novo. Os arquivos e os acessos atuais no Drive serão mantidos. O diário pessoal não mudará. Os convites exigem confirmação separada.</string>
+    <string name="sharing_switch_confirm">Desvincular arquivos</string>
+    <string name="sharing_switch_error">Não foi possível concluir a mudança. Confira os arquivos vinculados e o espaço disponível.</string>
+    <string name="sharing_switch_done">Compartilhamento manual desativado. As permissões atuais do Drive foram mantidas.</string>
+    <string name="sharing_disconnect_failed">Não foi possível salvar a alteração. O compartilhamento ficará pausado até o app reiniciar. Confira o espaço e tente novamente antes de reiniciar, ou as atualizações poderão ser retomadas.</string>
+    <string name="sharing_retry_disconnect">Tentar desconectar novamente</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Sleep stages</string>
+    <string name="stages_watch">Watch estimates from Health Connect for logged sleep periods and wakes between them. Your sleep total stays the same.</string>
+    <string name="stages_unavailable">No stage data. The phone screen alone cannot identify sleep stages or confirm that you woke up.</string>
+    <string name="stages_screen">Phone screen</string>
+    <string name="stages_screen_hint">An active screen alone does not mean you woke up.</string>
+    <string name="stages_awake">Awake</string>
+    <string name="stages_rem">REM sleep</string>
+    <string name="stages_light">Light sleep</string>
+    <string name="stages_deep">Deep sleep</string>
+    <string name="stages_unspecified">Sleep without a specific stage</string>
+    <string name="stages_unknown">No stage data</string>
+    <string name="stages_no_screen">No screen data</string>
+    <string name="stages_details">Timeline</string>
+</resources>

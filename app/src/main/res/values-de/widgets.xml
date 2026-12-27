@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widget_today">Schlaf heute</string>
+    <string name="widget_week">Meine Woche</string>
+    <string name="widget_today_description">Heute bestätigter Schlaf und dein Ziel. Tippe darauf, um den Schlafverlauf zu öffnen.</string>
+    <string name="widget_week_description">Täglicher Schlaf und Durchschnitt der erfassten Tage. Tippe darauf, um die Statistik zu öffnen.</string>
+    <string name="widget_add">Zum Startbildschirm hinzufügen</string>
+    <string name="widget_open">Somna öffnen</string>
+    <string name="widget_hint">Du kannst auch eine freie Stelle auf dem Startbildschirm gedrückt halten, Widgets öffnen und nach Somna suchen.</string>
+    <string name="widget_privacy">Dein Launcher und alle, die deinen Startbildschirm sehen, können diese Werte sehen.</string>
+    <string name="widget_goal">Ziel %1$s</string>
+    <string name="widget_mean">Tagesdurchschnitt</string>
+    <string name="widget_pending">Keine Einträge</string>
+    <string name="widget_pin_error">Öffne deinen Startbildschirm und füge Somna aus der Widget-Liste hinzu.</string>
+    <string name="widget_catalog">Zwei Stile · Größe anpassbar</string>
+    <string name="widget_shape">Vorschauform</string>
+    <string name="widget_default">Standard</string>
+    <string name="widget_wide">Breit</string>
+    <string name="widget_square">Quadratisch</string>
+    <string name="widget_tall">Hoch</string>
+    <string name="widget_resize">Dies ändert nur die Vorschau. Um die Größe eines Widgets auf dem Startbildschirm anzupassen, halte es gedrückt und ziehe an den Rändern. Die verfügbaren Größen hängen vom Launcher ab.</string>
+</resources>

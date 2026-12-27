@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">Без аккаунта</string>
+    <string name="account_label">Аккаунт · %1$s</string>
+    <string name="account_sharing_only">Этот аккаунт подключен для обмена итогами. Синхронизацию личного дневника можно включить отдельно.</string>
+    <string name="account_enable">Синхронизировать дневник</string>
+    <string name="account_switch_file">Somna прекратит обновлять прежний файл. Он останется на месте. С Google объединятся записи с этого телефона.</string>
+    <string name="account_switch_failed">Не удалось отключить прежнюю копию. Проверьте подключенный файл и повторите вход.</string>
+    <string name="account_resume_file">Проверить старую копию</string>
+    <string name="account_local">Личный дневник остается на телефоне</string>
+    <string name="account_continue_local">Оставить дневник на телефоне</string>
+    <string name="account_file_options">Синхронизация через файл</string>
+    <string name="account_keep_local">Синхронизация остановится. Записи останутся на телефоне и в аккаунте Google.</string>
+    <string name="account_keep_sharing">Остановится только синхронизация личного дневника. Аккаунт останется подключенным для обмена итогами. Управляйте получателями в разделе «Доступ к итогам».</string>
+    <string name="account_stop_diary">Отключить синхронизацию дневника</string>
+</resources>

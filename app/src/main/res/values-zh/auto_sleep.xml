@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">已自动选择 · %1$d</string>
+    <string name="auto_sleep_details">Somna 发现至少两段未使用手机的时间，每段至少 1 小时，间隔不超过 30 分钟，合计至少 3 小时。保存前请检查或修改所选时段。</string>
+    <string name="auto_sleep_clear">清除自动选择</string>
+    <string name="auto_sleep_selected">%1$s · 已自动选择</string>
+    <string name="auto_sleep_conflict">自动选择所依据的数据已变化。请重新打开编辑器，核对时段后再保存。</string>
+    <string name="auto_sleep_review">请在编辑器中核对所选时段。保存后，睡眠记录将出现在历史中。</string>
+</resources>

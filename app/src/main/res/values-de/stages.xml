@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Schlafphasen</string>
+    <string name="stages_watch">Schätzungen der Uhr aus Health Connect für erfasste Schlafzeiträume und Wachphasen dazwischen. Deine Gesamtschlafdauer bleibt gleich.</string>
+    <string name="stages_unavailable">Keine Phasendaten. Der Smartphone-Bildschirm allein kann weder Schlafphasen erkennen noch bestätigen, dass du aufgewacht bist.</string>
+    <string name="stages_screen">Smartphone-Bildschirm</string>
+    <string name="stages_screen_hint">Ein aktiver Bildschirm allein bedeutet nicht, dass du aufgewacht bist.</string>
+    <string name="stages_awake">Wach</string>
+    <string name="stages_rem">REM-Schlaf</string>
+    <string name="stages_light">Leichtschlaf</string>
+    <string name="stages_deep">Tiefschlaf</string>
+    <string name="stages_unspecified">Schlaf ohne bestimmte Phase</string>
+    <string name="stages_unknown">Keine Phasendaten</string>
+    <string name="stages_no_screen">Keine Bildschirmdaten</string>
+    <string name="stages_details">Zeitverlauf</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Hãy đợi đồng bộ với Google xong và ngắt kết nối tài khoản trước khi liên kết tệp nhật ký.</string>
+    <string name="document_secure_create">Hãy lưu Somna.somna vào thư mục riêng tư. Ở bước tiếp theo, bạn sẽ đặt mật khẩu. Somna tự động cập nhật hoạt động màn hình, lịch sử ngủ, cài đặt và bảng hỏi về mục tiêu ngủ vào tệp đã mã hóa. Nếu hủy bước đặt mật khẩu, tệp sẽ trống.</string>
+    <string name="document_secure_open">Chọn bản sao lưu Somna để hợp nhất với nhật ký trên điện thoại này và cập nhật cả hai. Bản sao lưu đã mã hóa cần có mật khẩu. Somna sẽ yêu cầu xác nhận riêng trước khi đồng bộ tệp JSON cũ.</string>
+    <string name="document_password_create">Bảo vệ bản sao lưu</string>
+    <string name="document_password_unlock">Mở khóa bản sao lưu</string>
+    <string name="document_password">Mật khẩu sao lưu</string>
+    <string name="document_password_repeat">Nhập lại mật khẩu</string>
+    <string name="document_password_hint">Chọn mật khẩu riêng (%1$d đến %2$d ký tự) và lưu ở nơi an toàn. Bạn cần mật khẩu để kết nối lại hoặc khôi phục trên điện thoại khác. Somna không thể khôi phục mật khẩu.</string>
+    <string name="document_unlock_hint">Nhập mật khẩu bạn đã đặt khi tạo tệp này. Somna lưu một khóa được bảo vệ trên điện thoại này để tự động cập nhật.</string>
+    <string name="document_wrong_password">Sai mật khẩu hoặc tệp bị hỏng. Không có gì thay đổi.</string>
+    <string name="document_password_mismatch">Mật khẩu không khớp.</string>
+    <string name="document_encrypt">Mã hóa và lưu</string>
+    <string name="document_unlock">Mở khóa và hợp nhất</string>
+    <string name="document_unlock_lost">Không thể mở khóa bản sao này. Hãy kiểm tra tệp, ngắt kết nối rồi mở lại bằng mật khẩu đúng.</string>
+    <string name="document_legacy_title">Tệp này chưa được mã hóa</string>
+    <string name="document_legacy_details">Somna sẽ hợp nhất tệp JSON này với nhật ký và tiếp tục cập nhật ở dạng văn bản không mã hóa. Bất kỳ ai có quyền truy cập tệp đều có thể xem hoạt động màn hình, giấc ngủ, cài đặt và câu trả lời của bạn.</string>
+    <string name="document_legacy_alternative">Để bảo vệ dữ liệu, hãy hủy, ngắt kết nối tệp cũ nếu đã liên kết và tạo bản sao lưu có mã hóa. Tệp JSON hiện có sẽ được giữ nguyên.</string>
+    <string name="document_legacy_confirm">Đồng bộ không mã hóa</string>
+    <string name="document_legacy_paused">Đã tạm dừng đồng bộ. Tệp JSON cũ chưa được mã hóa. Nhấn Xem lại bản sao cũ hoặc ngắt kết nối và tạo bản sao lưu có mã hóa.</string>
+    <string name="document_legacy_status">JSON chưa mã hóa. %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widget_today">Sueño de hoy</string>
+    <string name="widget_week">Mi semana</string>
+    <string name="widget_today_description">Tu sueño confirmado de hoy y tu objetivo. Toca para abrir el historial de sueño.</string>
+    <string name="widget_week_description">Sueño diario y promedio de los días registrados. Toca para abrir las estadísticas.</string>
+    <string name="widget_add">Añadir a la pantalla de inicio</string>
+    <string name="widget_open">Abrir Somna</string>
+    <string name="widget_hint">También puedes mantener pulsada un área vacía de la pantalla de inicio, abrir Widgets y buscar Somna.</string>
+    <string name="widget_privacy">La aplicación de inicio y quien vea tu pantalla de inicio podrán ver estos totales.</string>
+    <string name="widget_goal">Objetivo %1$s</string>
+    <string name="widget_mean">Promedio diario</string>
+    <string name="widget_pending">Sin entradas</string>
+    <string name="widget_pin_error">Abre la pantalla de inicio y añade Somna desde la lista de widgets.</string>
+    <string name="widget_catalog">Dos estilos · Tamaño ajustable</string>
+    <string name="widget_shape">Forma de vista previa</string>
+    <string name="widget_default">Predeterminada</string>
+    <string name="widget_wide">Ancha</string>
+    <string name="widget_square">Cuadrada</string>
+    <string name="widget_tall">Alta</string>
+    <string name="widget_resize">Esto solo cambia la vista previa. Para cambiar el tamaño de un widget en la pantalla de inicio, mantenlo pulsado y arrastra los bordes. Los tamaños disponibles dependen de la aplicación de inicio.</string>
+</resources>

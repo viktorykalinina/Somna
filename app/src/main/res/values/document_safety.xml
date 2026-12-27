@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_private_location">Choose a private folder. Somna cannot check who can open the file. To share your daily totals, create a separate file in Access.</string>
+    <string name="document_totals_required">Choose a Somna daily totals file. A personal diary cannot be used for comparison.</string>
+    <string name="document_checking">Checking the selected file…</string>
+    <string name="document_invalid_selection">Create a new empty file or open a valid Somna diary. Keep it separate from files you share.</string>
+    <string name="document_check_permissions">Could not confirm file permissions. Check connected files and restart Somna.</string>
+</resources>

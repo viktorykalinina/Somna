@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">Kein Konto</string>
+    <string name="account_label">Konto · %1$s</string>
+    <string name="account_sharing_only">Dieses Konto ist für die Freigabe von Tageswerten verbunden. Du kannst damit auch dein privates Tagebuch synchronisieren.</string>
+    <string name="account_enable">Mein Tagebuch synchronisieren</string>
+    <string name="account_switch_file">Somna aktualisiert die bisherige Datei nicht mehr und lässt sie am bisherigen Ort. Die Einträge auf diesem Smartphone werden mit deiner Google-Kopie zusammengeführt.</string>
+    <string name="account_switch_failed">Die bisherige Kopie konnte nicht getrennt werden. Prüfe die verknüpfte Datei und melde dich erneut an.</string>
+    <string name="account_resume_file">Bisherige Kopie prüfen</string>
+    <string name="account_local">Dein privates Tagebuch bleibt auf diesem Smartphone</string>
+    <string name="account_continue_local">Tagebuch auf diesem Smartphone behalten</string>
+    <string name="account_file_options">Über eine Datei synchronisieren</string>
+    <string name="account_keep_local">Die Synchronisierung wird beendet. Deine Einträge bleiben auf diesem Smartphone und in deinem Google-Konto.</string>
+    <string name="account_keep_sharing">Nur die Synchronisierung des privaten Tagebuchs endet. Dein Konto bleibt für die Freigabe von Tageswerten verbunden. Unter Zugriff auf Tageswerte kannst du die Empfänger verwalten.</string>
+    <string name="account_stop_diary">Tagebuchsynchronisierung beenden</string>
+</resources>

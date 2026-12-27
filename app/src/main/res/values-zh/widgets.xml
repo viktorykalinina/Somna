@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">桌面小组件</string>
+    <string name="widget_today">今日睡眠</string>
+    <string name="widget_week">我的一周</string>
+    <string name="widget_today_description">显示今天已确认的睡眠和目标。点按可打开睡眠历史。</string>
+    <string name="widget_week_description">显示每日睡眠和有记录日期的平均值。点按可打开统计。</string>
+    <string name="widget_add">添加到主屏幕</string>
+    <string name="widget_open">打开 Somna</string>
+    <string name="widget_hint">也可长按主屏幕空白处，打开“小组件”并找到 Somna。</string>
+    <string name="widget_privacy">主屏幕启动器和任何看到你主屏幕的人都能查看这些总时长。</string>
+    <string name="widget_goal">目标 %1$s</string>
+    <string name="widget_mean">日均值</string>
+    <string name="widget_pending">无记录</string>
+    <string name="widget_pin_error">请打开主屏幕，从小组件列表添加 Somna。</string>
+    <string name="widget_catalog">两种样式 · 大小可调</string>
+    <string name="widget_shape">预览形状</string>
+    <string name="widget_default">默认</string>
+    <string name="widget_wide">横向</string>
+    <string name="widget_square">正方形</string>
+    <string name="widget_tall">纵向</string>
+    <string name="widget_resize">此设置仅更改预览。如需调整主屏幕上小组件的大小，请长按小组件并拖动边缘。可用尺寸取决于主屏幕启动器。</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Automatisch ausgewählt · %1$d</string>
+    <string name="auto_sleep_details">Somna hat mindestens zwei Pausen von je mindestens einer Stunde ohne Smartphone erkannt. Dazwischen lagen höchstens 30 Minuten. Die Pausen dauerten zusammen mindestens 3 Stunden. Prüfe oder ändere die Auswahl vor dem Speichern.</string>
+    <string name="auto_sleep_clear">Automatische Auswahl aufheben</string>
+    <string name="auto_sleep_selected">%1$s · Automatisch ausgewählt</string>
+    <string name="auto_sleep_conflict">Die Daten für die automatische Auswahl haben sich geändert. Öffne den Editor erneut und prüfe die Zeiträume vor dem Speichern.</string>
+    <string name="auto_sleep_review">Prüfe die Auswahl im Editor. Nach dem Speichern erscheint der Schlaf in deinem Verlauf.</string>
+</resources>

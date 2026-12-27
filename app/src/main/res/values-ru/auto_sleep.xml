@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Выбрано автоматически · %1$d</string>
+    <string name="auto_sleep_details">Somna выбирает от двух пауз по часу или дольше, в сумме от 3 часов. Перерывы между ними не превышают 30 минут. Проверьте отметки перед сохранением.</string>
+    <string name="auto_sleep_clear">Снять автоматические отметки</string>
+    <string name="auto_sleep_selected">%1$s · Автовыбор</string>
+    <string name="auto_sleep_conflict">Данные для автоматического выбора изменились. Откройте редактор заново и проверьте периоды перед сохранением.</string>
+    <string name="auto_sleep_review">Проверьте выбор в редакторе. Сон попадет в историю после сохранения.</string>
+</resources>

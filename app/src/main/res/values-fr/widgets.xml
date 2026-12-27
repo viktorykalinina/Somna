@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widget_today">Sommeil du jour</string>
+    <string name="widget_week">Ma semaine</string>
+    <string name="widget_today_description">Sommeil confirmé aujourd’hui et objectif. Touchez pour ouvrir l’historique du sommeil.</string>
+    <string name="widget_week_description">Sommeil quotidien et moyenne des jours renseignés. Touchez pour ouvrir les statistiques.</string>
+    <string name="widget_add">Ajouter à l’écran d’accueil</string>
+    <string name="widget_open">Ouvrir Somna</string>
+    <string name="widget_hint">Vous pouvez aussi appuyer longuement sur une zone vide de l’écran d’accueil, ouvrir Widgets et chercher Somna.</string>
+    <string name="widget_privacy">Votre lanceur et quiconque regarde votre écran d’accueil peuvent voir ces totaux.</string>
+    <string name="widget_goal">Objectif %1$s</string>
+    <string name="widget_mean">Moyenne quotidienne</string>
+    <string name="widget_pending">Aucune entrée</string>
+    <string name="widget_pin_error">Ouvrez l’écran d’accueil et ajoutez Somna depuis la liste des widgets.</string>
+    <string name="widget_catalog">Deux styles · Tailles réglables</string>
+    <string name="widget_shape">Forme de l’aperçu</string>
+    <string name="widget_default">Par défaut</string>
+    <string name="widget_wide">Large</string>
+    <string name="widget_square">Carré</string>
+    <string name="widget_tall">Vertical</string>
+    <string name="widget_resize">Seul l’aperçu change. Pour redimensionner un widget sur l’écran d’accueil, appuyez dessus longuement puis faites glisser ses bords. Les tailles disponibles dépendent de votre lanceur.</string>
+</resources>

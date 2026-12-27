@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">通过 %1$s 发送邮件邀请他人。日记详情仅你可见。</string>
+    <string name="sharing_same_account">使用此账号通过邮件邀请他人。Google 可能另行请求分享每日总时长的权限。日记仅你可见。</string>
+    <string name="sharing_switch_from_files">手动文件共享已开启。切换到邀请模式即可通过邮件发送和接受邀请链接。</string>
+    <string name="sharing_manual_option">其他方式 · 手动共享文件</string>
+    <string name="sharing_sender">共享账号 %1$s</string>
+    <string name="sharing_wait_for_google">请等待 Google 同步完成。</string>
+    <string name="sharing_email_notice">Google 云端硬盘会向新接收人发送含 Somna 邀请链接的邮件。邮件不含睡眠总时长。确认前请核对邮箱地址。</string>
+    <string name="sharing_resume_notice">为此账号恢复自动更新。不会发送新邀请。</string>
+    <string name="sharing_invitation_message">有人邀请你在 Somna 中对比每日睡眠总时长。请在 Android 设备上打开此链接，或将其粘贴到 Somna 的“分享睡眠数据”中。请使用收到此邮件的 Google 账号。%1$s</string>
+    <string name="sharing_invite_title">Somna 邀请</string>
+    <string name="sharing_accept_details">请使用收到邮件的账号。在 Google 窗口中确认访问对方睡眠总时长的权限。数据会自动更新。你自己的睡眠记录仍仅你可见。</string>
+    <string name="sharing_accept">接受邀请</string>
+    <string name="sharing_paste">粘贴邀请链接</string>
+    <string name="sharing_invite_link">邀请链接或云端硬盘链接</string>
+    <string name="sharing_bad_link">请粘贴完整的 Somna 邀请链接或云端硬盘链接。</string>
+    <string name="sharing_wrong_invite">无法验证邀请。请检查收件账号和链接。发送人可能仍在同步，或已撤销访问权限。</string>
+    <string name="sharing_invite_received">已添加睡眠总时长。打开统计即可对比。</string>
+    <string name="sharing_copy">复制邀请链接</string>
+    <string name="sharing_copied">已复制链接。仅受邀账号可使用。</string>
+    <string name="sharing_copy_failed">无法复制邀请。</string>
+    <string name="sharing_metadata_error">无法在 Google 云端硬盘中验证共享详情。请刷新后重试。</string>
+    <string name="sharing_invite_address_error">请检查接收人的 Google 账号主邮箱地址，并确认是否允许共享。</string>
+    <string name="sharing_invite_denied">云端硬盘拒绝访问。请检查你的权限，并确认所在组织是否允许共享。</string>
+    <string name="sharing_switch">切换到邀请模式</string>
+    <string name="sharing_switch_title">断开手动共享？</string>
+    <string name="sharing_switch_details">此手机将停止更新你的共享文件和读取他人的文件。之后可以重新关联。云端硬盘中的文件和现有权限会保留。私人日记不受影响。邀请需要另行确认。</string>
+    <string name="sharing_switch_confirm">断开文件关联</string>
+    <string name="sharing_switch_error">无法完成切换。请检查文件关联和可用存储空间。</string>
+    <string name="sharing_switch_done">手动共享已关闭。云端硬盘中的现有权限会保留。</string>
+    <string name="sharing_disconnect_failed">无法保存此更改。共享将暂停至应用重启。请在重启前检查可用存储空间并重试，否则可能恢复更新。</string>
+    <string name="sharing_retry_disconnect">重新尝试断开关联</string>
+</resources>

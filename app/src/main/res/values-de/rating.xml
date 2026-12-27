@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Kurzer Schlaf</string>
+    <string name="rating_near_low">Unter dem Bereich</string>
+    <string name="rating_ok">Im Bereich</string>
+    <string name="rating_near_high">Über dem Bereich</string>
+    <string name="rating_high">Langer Schlaf</string>
+    <string name="rating_near">Nahe am Bereich</string>
+    <string name="rating_outside">Kurz oder lang</string>
+    <string name="rating_range">%1$d-%2$d Std. · nach Alter</string>
+    <string name="rating_default">%1$d-%2$d Std. · Standard für 26 bis 64 Jahre</string>
+    <string name="rating_title">Bedeutung der Farben</string>
+    <string name="rating_recommended">Empfohlen sind %1$d bis %2$d Std. Schlaf am Tag.</string>
+    <string name="rating_possible">Manche Menschen brauchen innerhalb von %1$d bis %2$d Std. weniger oder mehr Schlaf.</string>
+    <string name="rating_excess">Weniger als %1$d oder mehr als %2$d Std.</string>
+    <string name="rating_source">Die Orientierungshilfe der National Sleep Foundation umfasst den gesamten Tagesschlaf einschließlich Nickerchen. Ein einzelner Tag sagt nichts Verlässliches über die Gesundheit aus. Die gestrichelte Linie und der Fortschrittsbalken zeigen dein persönliches Ziel für dieses Datum.</string>
+    <string name="rating_age">Für alle Tage gilt das aktuelle Alter im Profil. Öffne zum Ändern die Einstellungen, wähle Schlafziel berechnen und tippe auf Speichern und schließen. Dein persönliches Ziel bleibt gleich.</string>
+    <string name="rating_age_missing">Das Alter fehlt oder ist unvollständig. Angezeigt wird der Richtwert für Erwachsene von 26 bis 64 Jahren.</string>
+</resources>

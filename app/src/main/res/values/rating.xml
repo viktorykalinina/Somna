@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Short sleep</string>
+    <string name="rating_near_low">Below range</string>
+    <string name="rating_ok">In range</string>
+    <string name="rating_near_high">Above range</string>
+    <string name="rating_high">Long sleep</string>
+    <string name="rating_near">Near range</string>
+    <string name="rating_outside">Short or long</string>
+    <string name="rating_range">%1$d-%2$d h · by age</string>
+    <string name="rating_default">%1$d-%2$d h · default for ages 26 to 64</string>
+    <string name="rating_title">What the colors mean</string>
+    <string name="rating_recommended">Recommended sleep is %1$d to %2$d h a day.</string>
+    <string name="rating_possible">Some people may need less or more sleep within %1$d-%2$d h.</string>
+    <string name="rating_excess">Less than %1$d or more than %2$d h.</string>
+    <string name="rating_source">The National Sleep Foundation guide covers all sleep in a day, including naps. A single day cannot determine health. The dashed line and progress bar show your personal goal for that date.</string>
+    <string name="rating_age">All dates use the current age in your profile. To update it, open Settings, choose Calculate sleep goal and tap Save and close. Your personal goal will stay the same.</string>
+    <string name="rating_age_missing">Age is missing or incomplete. The reference for adults aged 26 to 64 is shown.</string>
+</resources>

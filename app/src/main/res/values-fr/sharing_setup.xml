@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">Invitez d’autres personnes par e-mail depuis %1$s. Votre journal détaillé reste privé.</string>
+    <string name="sharing_same_account">Invitez une personne par e-mail avec ce compte. Google peut demander une autorisation distincte pour partager les totaux quotidiens. Votre journal reste privé.</string>
+    <string name="sharing_switch_from_files">Le partage manuel de fichiers est actif. Passez aux invitations pour envoyer et accepter des liens par e-mail.</string>
+    <string name="sharing_manual_option">Autre option · Partage manuel de fichiers</string>
+    <string name="sharing_sender">Partage depuis %1$s</string>
+    <string name="sharing_wait_for_google">Attendez la fin de la synchronisation Google.</string>
+    <string name="sharing_email_notice">Google Drive enverra au nouveau destinataire un lien d’invitation Somna par e-mail. Le message ne contient pas les totaux de sommeil. Vérifiez l’adresse avant de confirmer.</string>
+    <string name="sharing_resume_notice">Reprendre les mises à jour automatiques de ce compte. Aucune nouvelle invitation ne sera envoyée.</string>
+    <string name="sharing_invitation_message">Vous avez reçu une invitation à comparer les durées quotidiennes de sommeil dans Somna. Ouvrez ce lien sur Android ou collez-le dans Partage du sommeil dans Somna. Utilisez le compte Google qui a reçu cet e-mail. %1$s</string>
+    <string name="sharing_invite_title">Invitation Somna</string>
+    <string name="sharing_accept_details">Utilisez le compte qui a reçu l’e-mail. Dans la fenêtre Google, confirmez l’accès aux totaux de sommeil de la personne invitée. Les mises à jour apparaîtront automatiquement. Votre sommeil reste privé.</string>
+    <string name="sharing_accept">Accepter l’invitation</string>
+    <string name="sharing_paste">Coller le lien d’invitation</string>
+    <string name="sharing_invite_link">Invitation ou lien Drive</string>
+    <string name="sharing_bad_link">Collez le lien complet de l’invitation Somna ou de Drive.</string>
+    <string name="sharing_wrong_invite">Impossible de vérifier l’invitation. Vérifiez le compte destinataire et le lien. L’expéditeur synchronise peut-être encore ses données ou a révoqué l’accès.</string>
+    <string name="sharing_invite_received">Totaux de sommeil ajoutés. Ouvrez Statistiques pour comparer.</string>
+    <string name="sharing_copy">Copier le lien d’invitation</string>
+    <string name="sharing_copied">Lien copié. Seul le compte invité peut l’utiliser.</string>
+    <string name="sharing_copy_failed">Impossible de copier l’invitation.</string>
+    <string name="sharing_metadata_error">Impossible de vérifier les détails du partage dans Google Drive. Actualisez et réessayez.</string>
+    <string name="sharing_invite_address_error">Vérifiez l’adresse e-mail principale du compte Google du destinataire et si le partage est autorisé.</string>
+    <string name="sharing_invite_denied">Drive a refusé l’accès. Vérifiez vos autorisations et si votre organisation permet le partage.</string>
+    <string name="sharing_switch">Passer aux invitations</string>
+    <string name="sharing_switch_title">Déconnecter le partage manuel ?</string>
+    <string name="sharing_switch_details">Ce téléphone cessera d’actualiser votre fichier partagé et de lire ceux des autres. Vous pourrez les reconnecter plus tard. Les fichiers et les accès Drive actuels seront conservés. Votre journal personnel restera intact. Les invitations nécessitent une confirmation distincte.</string>
+    <string name="sharing_switch_confirm">Déconnecter les fichiers</string>
+    <string name="sharing_switch_error">Impossible de terminer le changement. Vérifiez les fichiers associés et l’espace disponible.</string>
+    <string name="sharing_switch_done">Partage manuel désactivé. Les autorisations Drive actuelles restent en place.</string>
+    <string name="sharing_disconnect_failed">Impossible d’enregistrer cette modification. Le partage est suspendu jusqu’au redémarrage de l’application. Vérifiez l’espace disponible et réessayez avant de redémarrer, sinon les mises à jour pourraient reprendre.</string>
+    <string name="sharing_retry_disconnect">Réessayer de déconnecter</string>
+</resources>

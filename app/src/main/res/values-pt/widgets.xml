@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Widgets</string>
+    <string name="widget_today">Sono de hoje</string>
+    <string name="widget_week">Minha semana</string>
+    <string name="widget_today_description">Seu sono confirmado de hoje e sua meta. Toque para abrir o histórico de sono.</string>
+    <string name="widget_week_description">Sono diário e média dos dias registrados. Toque para abrir as estatísticas.</string>
+    <string name="widget_add">Adicionar à tela inicial</string>
+    <string name="widget_open">Abrir Somna</string>
+    <string name="widget_hint">Você também pode tocar e segurar uma área vazia da tela inicial, abrir Widgets e buscar Somna.</string>
+    <string name="widget_privacy">O app da tela inicial e qualquer pessoa que veja a tela inicial podem ver esses totais.</string>
+    <string name="widget_goal">Meta %1$s</string>
+    <string name="widget_mean">Média diária</string>
+    <string name="widget_pending">Sem registros</string>
+    <string name="widget_pin_error">Abra a tela inicial e adicione o Somna pela lista de widgets.</string>
+    <string name="widget_catalog">Dois estilos · Tamanho ajustável</string>
+    <string name="widget_shape">Formato da prévia</string>
+    <string name="widget_default">Padrão</string>
+    <string name="widget_wide">Largo</string>
+    <string name="widget_square">Quadrado</string>
+    <string name="widget_tall">Alto</string>
+    <string name="widget_resize">Isso só muda a prévia. Para redimensionar um widget na tela inicial, toque nele e segure, depois arraste as bordas. Os tamanhos disponíveis dependem do app da tela inicial.</string>
+</resources>

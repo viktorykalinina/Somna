@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">Chưa đăng nhập</string>
+    <string name="account_label">Tài khoản · %1$s</string>
+    <string name="account_sharing_only">Tài khoản này đã được kết nối để chia sẻ tổng thời gian ngủ. Bạn cũng có thể dùng tài khoản này để đồng bộ nhật ký riêng tư.</string>
+    <string name="account_enable">Đồng bộ nhật ký của tôi</string>
+    <string name="account_switch_file">Somna sẽ ngừng cập nhật tệp cũ và giữ nguyên tệp ở vị trí hiện tại. Các mục trên điện thoại này sẽ được hợp nhất với bản sao trên Google của bạn.</string>
+    <string name="account_switch_failed">Không thể ngắt kết nối bản sao cũ. Hãy kiểm tra tệp đã liên kết rồi đăng nhập lại.</string>
+    <string name="account_resume_file">Xem lại bản sao cũ</string>
+    <string name="account_local">Nhật ký riêng tư vẫn ở trên điện thoại này</string>
+    <string name="account_continue_local">Giữ nhật ký trên điện thoại này</string>
+    <string name="account_file_options">Đồng bộ qua tệp</string>
+    <string name="account_keep_local">Quá trình đồng bộ sẽ dừng. Các mục vẫn được giữ trên điện thoại này và trong Tài khoản Google của bạn.</string>
+    <string name="account_keep_sharing">Chỉ dừng đồng bộ nhật ký riêng tư. Tài khoản vẫn được kết nối để chia sẻ tổng thời gian ngủ. Quản lý người nhận trong mục quyền xem tổng thời gian ngủ.</string>
+    <string name="account_stop_diary">Dừng đồng bộ nhật ký</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Warte, bis die Google-Synchronisierung abgeschlossen ist, und trenne das Konto, bevor du eine Tagebuchdatei verknüpfst.</string>
+    <string name="document_secure_create">Speichere Somna.somna in einem privaten Ordner. Danach legst du ein Passwort fest. Somna aktualisiert die verschlüsselte Datei automatisch mit Bildschirmaktivität, Schlafverlauf, Einstellungen und deinem Fragebogen zum Schlafziel. Wenn du die Passworteingabe abbrichst, bleibt die Datei leer.</string>
+    <string name="document_secure_open">Wähle eine Somna-Sicherung, um sie mit dem Tagebuch dieses Smartphones zusammenzuführen und beide aktuell zu halten. Für verschlüsselte Sicherungen brauchst du ein Passwort. Vor der Synchronisierung einer älteren JSON-Datei bittet Somna gesondert um Bestätigung.</string>
+    <string name="document_password_create">Sicherung schützen</string>
+    <string name="document_password_unlock">Sicherung entsperren</string>
+    <string name="document_password">Passwort der Sicherung</string>
+    <string name="document_password_repeat">Passwort wiederholen</string>
+    <string name="document_password_hint">Wähle ein eindeutiges Passwort mit %1$d bis %2$d Zeichen. Bewahre es sicher auf. Du brauchst es zum erneuten Verbinden oder zur Wiederherstellung auf einem anderen Smartphone. Somna kann es nicht wiederherstellen.</string>
+    <string name="document_unlock_hint">Gib das Passwort ein, das du beim Erstellen dieser Datei gewählt hast. Somna speichert für automatische Aktualisierungen einen geschützten Schlüssel auf diesem Smartphone.</string>
+    <string name="document_wrong_password">Falsches Passwort oder beschädigte Datei. Es wurde nichts geändert.</string>
+    <string name="document_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="document_encrypt">Verschlüsseln und speichern</string>
+    <string name="document_unlock">Entsperren und zusammenführen</string>
+    <string name="document_unlock_lost">Diese Kopie konnte nicht entsperrt werden. Prüfe die Datei, trenne sie und öffne sie mit dem richtigen Passwort erneut.</string>
+    <string name="document_legacy_title">Diese Datei ist unverschlüsselt</string>
+    <string name="document_legacy_details">Somna führt diese JSON-Datei mit deinem Tagebuch zusammen und aktualisiert sie weiter im Klartext. Alle mit Dateizugriff können deine Bildschirmaktivität, Schlafdaten, Einstellungen und Antworten lesen.</string>
+    <string name="document_legacy_alternative">Zum Schutz deiner Daten brich den Vorgang ab, trenne gegebenenfalls die alte Datei und erstelle eine verschlüsselte Sicherung. Die bisherige JSON-Datei bleibt unverändert.</string>
+    <string name="document_legacy_confirm">Unverschlüsselt synchronisieren</string>
+    <string name="document_legacy_paused">Synchronisierung pausiert. Die alte JSON-Datei ist unverschlüsselt. Tippe auf Bisherige Kopie prüfen oder trenne sie und erstelle eine verschlüsselte Sicherung.</string>
+    <string name="document_legacy_status">Unverschlüsselte JSON-Datei. %1$s</string>
+</resources>

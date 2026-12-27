@@ -1,0 +1,15 @@
+<resources>
+    <string name="account_none">Sem conta</string>
+    <string name="account_label">Conta · %1$s</string>
+    <string name="account_sharing_only">Esta conta está conectada para compartilhar totais. Você também pode usá-la para sincronizar seu diário privado.</string>
+    <string name="account_enable">Sincronizar meu diário</string>
+    <string name="account_switch_file">O Somna vai parar de atualizar o arquivo anterior e mantê-lo no local atual. Os registros deste celular serão combinados com a cópia do Google.</string>
+    <string name="account_switch_failed">Não foi possível desvincular a cópia anterior. Confira o arquivo vinculado e faça login novamente.</string>
+    <string name="account_resume_file">Revisar cópia anterior</string>
+    <string name="account_local">Seu diário privado fica neste celular</string>
+    <string name="account_continue_local">Manter meu diário neste celular</string>
+    <string name="account_file_options">Sincronizar por arquivo</string>
+    <string name="account_keep_local">A sincronização será interrompida. Os registros ficarão neste celular e na sua Conta do Google.</string>
+    <string name="account_keep_sharing">Apenas a sincronização do diário privado será interrompida. A conta continuará conectada para compartilhar totais. Gerencie os destinatários na seção de acesso aos totais.</string>
+    <string name="account_stop_diary">Parar de sincronizar o diário</string>
+</resources>

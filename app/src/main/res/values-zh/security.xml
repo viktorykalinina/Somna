@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">无法保存共享设置。请在重启应用前检查云端硬盘访问权限并重试。</string>
+    <string name="protected_save_failed">无法在此手机上保存设置。请在重启应用前检查可用存储空间并重试。</string>
+    <string name="security_title">隐私</string>
+    <string name="security_local">日记、问卷和关联信息均在此手机上加密保存。允许截屏。截屏保存在 Somna 之外，可能会同步到你的照片库。</string>
+    <string name="security_remote">手动新建的日记文件受密码保护。直接同步到 Google 的副本、旧版 JSON 文件及共享总时长文件依靠存储位置的访问权限保护。</string>
+    <string name="security_more">管理访问权限和删除数据</string>
+    <string name="security_no_browser">在浏览器中打开 Somna 网站的隐私政策。</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="document_private_location">Choisissez un dossier privé. Somna ne peut pas vérifier qui peut ouvrir le fichier. Pour partager vos totaux quotidiens, créez un fichier distinct dans Accès.</string>
+    <string name="document_totals_required">Choisissez un fichier de totaux quotidiens Somna. Un journal personnel ne peut pas servir à la comparaison.</string>
+    <string name="document_checking">Vérification du fichier choisi…</string>
+    <string name="document_invalid_selection">Créez un fichier vide ou ouvrez un journal Somna valide. Gardez-le séparé des fichiers que vous partagez.</string>
+    <string name="document_check_permissions">Impossible de confirmer les autorisations du fichier. Vérifiez les fichiers associés et redémarrez Somna.</string>
+</resources>

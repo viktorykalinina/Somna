@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">Impossible d’enregistrer vos réglages de partage. Vérifiez l’accès dans Drive et réessayez avant de redémarrer l’application.</string>
+    <string name="protected_save_failed">Impossible d’enregistrer les réglages sur ce téléphone. Vérifiez l’espace disponible et réessayez avant de redémarrer l’application.</string>
+    <string name="security_title">Confidentialité</string>
+    <string name="security_local">Votre journal, votre questionnaire et vos connexions sont chiffrés sur ce téléphone. Les captures d’écran sont autorisées. Elles sont stockées hors de Somna et peuvent se synchroniser avec votre photothèque.</string>
+    <string name="security_remote">Les nouveaux fichiers de journal créés manuellement sont protégés par mot de passe. Les copies Google directes, les anciens fichiers JSON et les totaux partagés reposent sur les contrôles d’accès du stockage.</string>
+    <string name="security_more">Gérer les accès et supprimer des données</string>
+    <string name="security_no_browser">Ouvrir la politique de confidentialité du site Somna dans votre navigateur.</string>
+</resources>

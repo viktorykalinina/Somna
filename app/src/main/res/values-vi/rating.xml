@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Ngủ quá ít</string>
+    <string name="rating_near_low">Dưới khoảng khuyến nghị</string>
+    <string name="rating_ok">Trong khoảng khuyến nghị</string>
+    <string name="rating_near_high">Trên khoảng khuyến nghị</string>
+    <string name="rating_high">Ngủ quá nhiều</string>
+    <string name="rating_near">Gần khoảng khuyến nghị</string>
+    <string name="rating_outside">Quá ít hoặc quá nhiều</string>
+    <string name="rating_range">%1$d đến %2$d giờ · theo tuổi</string>
+    <string name="rating_default">%1$d đến %2$d giờ · mặc định cho độ tuổi 26 đến 64</string>
+    <string name="rating_title">Ý nghĩa màu sắc</string>
+    <string name="rating_recommended">Thời lượng ngủ khuyến nghị là %1$d đến %2$d giờ mỗi ngày.</string>
+    <string name="rating_possible">Một số người có thể cần ngủ ít hoặc nhiều hơn, trong khoảng %1$d đến %2$d giờ.</string>
+    <string name="rating_excess">Dưới %1$d hoặc trên %2$d giờ.</string>
+    <string name="rating_source">Hướng dẫn của National Sleep Foundation tính mọi giấc ngủ trong ngày, kể cả các giấc ngủ ngắn. Không thể đánh giá sức khỏe chỉ qua một ngày. Đường nét đứt và thanh tiến độ thể hiện mục tiêu cá nhân của bạn cho ngày đó.</string>
+    <string name="rating_age">Mọi ngày đều dùng tuổi hiện tại trong hồ sơ. Để cập nhật, hãy mở Cài đặt, chọn Tính mục tiêu ngủ rồi nhấn Lưu và đóng. Mục tiêu cá nhân vẫn giữ nguyên.</string>
+    <string name="rating_age_missing">Chưa có tuổi hoặc thông tin tuổi chưa đầy đủ. Đang hiển thị mức tham khảo cho người lớn từ 26 đến 64 tuổi.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="document_private_location">Hãy chọn thư mục riêng tư. Somna không thể kiểm tra ai có thể mở tệp. Để chia sẻ tổng thời gian ngủ mỗi ngày, hãy tạo tệp riêng trong mục Quyền truy cập.</string>
+    <string name="document_totals_required">Hãy chọn tệp tổng thời gian ngủ hằng ngày của Somna. Không thể dùng nhật ký cá nhân để so sánh.</string>
+    <string name="document_checking">Đang kiểm tra tệp đã chọn…</string>
+    <string name="document_invalid_selection">Hãy tạo tệp trống mới hoặc mở nhật ký Somna hợp lệ. Lưu nhật ký riêng với các tệp bạn chia sẻ.</string>
+    <string name="document_check_permissions">Không thể xác nhận quyền truy cập tệp. Hãy kiểm tra các tệp đã liên kết rồi khởi động lại Somna.</string>
+</resources>

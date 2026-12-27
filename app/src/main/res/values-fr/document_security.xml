@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Attendez la fin de la synchronisation Google et déconnectez le compte avant d’associer un fichier de journal.</string>
+    <string name="document_secure_create">Enregistrez Somna.somna dans un dossier privé. Vous choisirez ensuite un mot de passe. Somna mettra automatiquement à jour le fichier chiffré avec l’activité de l’écran, l’historique du sommeil, les réglages et votre questionnaire sur l’objectif de sommeil. Si vous annulez à l’étape du mot de passe, le fichier restera vide.</string>
+    <string name="document_secure_open">Choisissez une sauvegarde Somna pour la fusionner avec le journal de ce téléphone et garder les deux à jour. Les sauvegardes chiffrées nécessitent un mot de passe. Avant de synchroniser un ancien fichier JSON, Somna demandera une confirmation distincte.</string>
+    <string name="document_password_create">Protéger la sauvegarde</string>
+    <string name="document_password_unlock">Déverrouiller la sauvegarde</string>
+    <string name="document_password">Mot de passe de la sauvegarde</string>
+    <string name="document_password_repeat">Répéter le mot de passe</string>
+    <string name="document_password_hint">Choisissez un mot de passe unique de %1$d à %2$d caractères. Conservez-le en lieu sûr pour reconnecter la sauvegarde ou la restaurer sur un autre téléphone. Somna ne peut pas le récupérer.</string>
+    <string name="document_unlock_hint">Saisissez le mot de passe choisi à la création du fichier. Somna conserve une clé protégée sur ce téléphone pour les mises à jour automatiques.</string>
+    <string name="document_wrong_password">Mot de passe incorrect ou fichier endommagé. Aucune modification.</string>
+    <string name="document_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="document_encrypt">Chiffrer et enregistrer</string>
+    <string name="document_unlock">Déverrouiller et fusionner</string>
+    <string name="document_unlock_lost">Impossible de déverrouiller cette copie. Vérifiez le fichier, déconnectez-le et rouvrez-le avec le bon mot de passe.</string>
+    <string name="document_legacy_title">Ce fichier n’est pas chiffré</string>
+    <string name="document_legacy_details">Somna fusionnera ce fichier JSON avec votre journal et continuera à le mettre à jour en clair. Toute personne ayant accès au fichier pourra lire l’activité de l’écran, votre sommeil, vos réglages et vos réponses au questionnaire.</string>
+    <string name="document_legacy_alternative">Pour protéger vos données, annulez, déconnectez l’ancien fichier s’il est associé, puis créez une sauvegarde chiffrée. Le fichier JSON existant restera intact.</string>
+    <string name="document_legacy_confirm">Synchroniser sans chiffrement</string>
+    <string name="document_legacy_paused">Synchronisation en pause. L’ancien fichier JSON n’est pas chiffré. Appuyez sur Vérifier la copie précédente ou déconnectez-la et créez une sauvegarde chiffrée.</string>
+    <string name="document_legacy_status">JSON non chiffré. %1$s</string>
+</resources>

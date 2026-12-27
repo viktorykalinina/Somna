@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_private_location">Выберите личную папку. Somna не может проверить, кто видит файл. Для обмена итогами создайте отдельный файл в разделе доступа.</string>
+    <string name="document_totals_required">Выберите файл с итогами за день из Somna. Личный дневник для сравнения не подходит.</string>
+    <string name="document_checking">Проверяем выбранный файл…</string>
+    <string name="document_invalid_selection">Создайте новый пустой файл или откройте исправный дневник Somna. Храните его отдельно от общих файлов.</string>
+    <string name="document_check_permissions">Не удалось проверить права на файлы. Проверьте подключения и перезапустите Somna.</string>
+</resources>

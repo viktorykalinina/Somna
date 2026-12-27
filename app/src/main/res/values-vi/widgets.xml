@@ -1,0 +1,22 @@
+<resources>
+    <string name="widgets_title">Tiện ích</string>
+    <string name="widget_today">Giấc ngủ hôm nay</string>
+    <string name="widget_week">Tuần của tôi</string>
+    <string name="widget_today_description">Giấc ngủ đã xác nhận hôm nay và mục tiêu của bạn. Nhấn để mở lịch sử ngủ.</string>
+    <string name="widget_week_description">Giấc ngủ mỗi ngày và mức trung bình của các ngày đã ghi. Nhấn để mở thống kê.</string>
+    <string name="widget_add">Thêm vào màn hình chính</string>
+    <string name="widget_open">Mở Somna</string>
+    <string name="widget_hint">Bạn cũng có thể nhấn giữ vùng trống trên màn hình chính, mở Tiện ích và tìm Somna.</string>
+    <string name="widget_privacy">Trình khởi chạy và bất kỳ ai nhìn vào màn hình chính đều có thể thấy các số liệu tổng này.</string>
+    <string name="widget_goal">Mục tiêu %1$s</string>
+    <string name="widget_mean">Trung bình mỗi ngày</string>
+    <string name="widget_pending">Chưa có bản ghi</string>
+    <string name="widget_pin_error">Mở màn hình chính và thêm Somna từ danh sách tiện ích.</string>
+    <string name="widget_catalog">Hai kiểu · Đổi được kích thước</string>
+    <string name="widget_shape">Dạng xem trước</string>
+    <string name="widget_default">Mặc định</string>
+    <string name="widget_wide">Rộng</string>
+    <string name="widget_square">Vuông</string>
+    <string name="widget_tall">Cao</string>
+    <string name="widget_resize">Thay đổi này chỉ áp dụng cho bản xem trước. Để đổi kích thước tiện ích trên màn hình chính, hãy nhấn giữ tiện ích rồi kéo các cạnh. Kích thước hỗ trợ tùy theo trình khởi chạy.</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">Não foi possível salvar as configurações de compartilhamento. Confira o acesso no Drive e tente novamente antes de reiniciar o app.</string>
+    <string name="protected_save_failed">Não foi possível salvar as configurações neste celular. Confira o espaço disponível e tente novamente antes de reiniciar o app.</string>
+    <string name="security_title">Privacidade</string>
+    <string name="security_local">Seu diário, questionário e conexões ficam criptografados neste celular. Capturas de tela são permitidas. Elas ficam fora do Somna e podem ser sincronizadas com sua biblioteca de fotos.</string>
+    <string name="security_remote">Novos arquivos de diário criados manualmente são protegidos por senha. Cópias diretas do Google, arquivos JSON antigos e totais compartilhados dependem dos controles de acesso do armazenamento.</string>
+    <string name="security_more">Gerenciar acesso e excluir dados</string>
+    <string name="security_no_browser">Abra a política de privacidade no site do Somna pelo navegador.</string>
+</resources>

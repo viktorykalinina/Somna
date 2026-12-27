@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">Freigabeeinstellungen konnten nicht gespeichert werden. Prüfe den Zugriff in Drive und versuche es vor dem Neustart der App erneut.</string>
+    <string name="protected_save_failed">Einstellungen konnten nicht auf diesem Smartphone gespeichert werden. Prüfe den freien Speicherplatz und versuche es vor dem Neustart der App erneut.</string>
+    <string name="security_title">Datenschutz</string>
+    <string name="security_local">Dein Tagebuch, dein Fragebogen und deine Verbindungen sind auf diesem Smartphone verschlüsselt. Screenshots sind erlaubt. Sie werden außerhalb von Somna gespeichert und können mit deiner Fotomediathek synchronisiert werden.</string>
+    <string name="security_remote">Neue manuell erstellte Tagebuchdateien sind passwortgeschützt. Direkte Google-Kopien, ältere JSON-Dateien und geteilte Tageswerte sind auf die Zugriffskontrollen des Speicherorts angewiesen.</string>
+    <string name="security_more">Zugriff verwalten und Daten löschen</string>
+    <string name="security_no_browser">Öffne die Datenschutzerklärung auf der Somna-Website in deinem Browser.</string>
+</resources>

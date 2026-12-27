@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">Invita a otras personas por correo desde %1$s. Tu diario detallado seguirá siendo privado.</string>
+    <string name="sharing_same_account">Usa esta cuenta para invitar por correo. Google puede pedir otro permiso para compartir totales diarios. Tu diario seguirá siendo privado.</string>
+    <string name="sharing_switch_from_files">El uso compartido manual está activo. Cambia a invitaciones para enviar y aceptar enlaces por correo.</string>
+    <string name="sharing_manual_option">Otra opción · Compartir archivos a mano</string>
+    <string name="sharing_sender">Compartiendo desde %1$s</string>
+    <string name="sharing_wait_for_google">Espera a que termine la sincronización con Google.</string>
+    <string name="sharing_email_notice">Google Drive enviará al nuevo destinatario un enlace de invitación de Somna por correo. El mensaje no incluye totales de sueño. Comprueba la dirección antes de confirmar.</string>
+    <string name="sharing_resume_notice">Reanuda las actualizaciones automáticas de esta cuenta. No se enviará otra invitación.</string>
+    <string name="sharing_invitation_message">Te han invitado a comparar totales diarios de sueño en Somna. Abre este enlace en Android o pégalo en Compartir datos de sueño en Somna. Usa la cuenta de Google que recibió este correo. %1$s</string>
+    <string name="sharing_invite_title">Invitación de Somna</string>
+    <string name="sharing_accept_details">Usa la cuenta que recibió el correo. En la ventana de Google confirma el acceso a los totales de sueño de la persona de la invitación. Las actualizaciones aparecerán automáticamente. Tu sueño seguirá siendo privado.</string>
+    <string name="sharing_accept">Aceptar invitación</string>
+    <string name="sharing_paste">Pegar enlace de invitación</string>
+    <string name="sharing_invite_link">Enlace de invitación o de Drive</string>
+    <string name="sharing_bad_link">Pega el enlace completo de invitación de Somna o de Drive.</string>
+    <string name="sharing_wrong_invite">No se pudo verificar la invitación. Comprueba la cuenta destinataria y el enlace. Es posible que el remitente siga sincronizando o haya revocado el acceso.</string>
+    <string name="sharing_invite_received">Totales de sueño añadidos. Abre Estadísticas para comparar.</string>
+    <string name="sharing_copy">Copiar enlace de invitación</string>
+    <string name="sharing_copied">Enlace copiado. Solo puede usarlo la cuenta invitada.</string>
+    <string name="sharing_copy_failed">No se pudo copiar la invitación.</string>
+    <string name="sharing_metadata_error">No se pudieron verificar los datos de uso compartido en Google Drive. Actualiza e inténtalo de nuevo.</string>
+    <string name="sharing_invite_address_error">Comprueba el correo principal de la cuenta de Google del destinatario y si se permite compartir.</string>
+    <string name="sharing_invite_denied">Drive denegó el acceso. Revisa los permisos y si tu organización permite compartir.</string>
+    <string name="sharing_switch">Cambiar a invitaciones</string>
+    <string name="sharing_switch_title">¿Desactivar el uso compartido manual?</string>
+    <string name="sharing_switch_details">Este teléfono dejará de actualizar tu archivo compartido y de leer los de otras personas. Podrás vincularlos de nuevo. Los archivos y permisos de Drive se conservarán. Tu diario personal no cambiará. Las invitaciones requieren otra confirmación.</string>
+    <string name="sharing_switch_confirm">Desvincular archivos</string>
+    <string name="sharing_switch_error">No se pudo completar el cambio. Revisa los archivos vinculados y el espacio disponible.</string>
+    <string name="sharing_switch_done">Uso compartido manual desactivado. Se mantienen los permisos de Drive.</string>
+    <string name="sharing_disconnect_failed">No se pudo guardar el cambio. El uso compartido queda en pausa hasta que se reinicie la aplicación. Comprueba el espacio y vuelve a intentarlo antes de reiniciar o podrían reanudarse las actualizaciones.</string>
+    <string name="sharing_retry_disconnect">Volver a intentar la desconexión</string>
+</resources>

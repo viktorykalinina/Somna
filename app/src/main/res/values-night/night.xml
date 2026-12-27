@@ -1,0 +1,5 @@
+<resources>
+    <color name="launch_background">#141320</color>
+    <color name="control_accent">#C1B7FF</color>
+    <bool name="light_system_bars">false</bool>
+</resources>

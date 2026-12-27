@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Sommeil court</string>
+    <string name="rating_near_low">Sous la plage</string>
+    <string name="rating_ok">Dans la plage</string>
+    <string name="rating_near_high">Au-dessus de la plage</string>
+    <string name="rating_high">Sommeil long</string>
+    <string name="rating_near">Proche de la plage</string>
+    <string name="rating_outside">Court ou long</string>
+    <string name="rating_range">%1$d-%2$d h · selon l’âge</string>
+    <string name="rating_default">%1$d-%2$d h · par défaut pour les 26 à 64 ans</string>
+    <string name="rating_title">Signification des couleurs</string>
+    <string name="rating_recommended">La durée recommandée est de %1$d à %2$d h par jour.</string>
+    <string name="rating_possible">Certaines personnes peuvent avoir besoin de dormir moins ou plus, dans la plage de %1$d à %2$d h.</string>
+    <string name="rating_excess">Moins de %1$d ou plus de %2$d h.</string>
+    <string name="rating_source">Les repères de la National Sleep Foundation couvrent tout le sommeil de la journée, siestes comprises. Une seule journée ne suffit pas à évaluer votre santé. Les pointillés et la barre de progression indiquent votre objectif personnel à cette date.</string>
+    <string name="rating_age">Toutes les dates utilisent l’âge actuel de votre profil. Pour l’actualiser, ouvrez Réglages, choisissez Calculer l’objectif de sommeil puis Enregistrer et fermer. Votre objectif personnel restera inchangé.</string>
+    <string name="rating_age_missing">Âge manquant ou incomplet. Les repères affichés concernent les adultes de 26 à 64 ans.</string>
+</resources>

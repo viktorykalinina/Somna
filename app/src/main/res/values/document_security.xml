@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Wait for Google sync to finish and disconnect the account before linking a diary file.</string>
+    <string name="document_secure_create">Save Somna.somna in a private folder. You’ll choose a password next. Somna will automatically update the encrypted file with screen activity, sleep history, settings and your sleep goal questionnaire. Cancelling the password step leaves an empty file.</string>
+    <string name="document_secure_open">Choose a Somna backup to merge it with this phone’s diary and keep both up to date. Encrypted backups require a password. Before syncing an older JSON file, Somna will ask for separate confirmation.</string>
+    <string name="document_password_create">Protect your backup</string>
+    <string name="document_password_unlock">Unlock your backup</string>
+    <string name="document_password">Backup password</string>
+    <string name="document_password_repeat">Repeat password</string>
+    <string name="document_password_hint">Choose a unique password (%1$d-%2$d characters). Save it somewhere safe. You’ll need it to reconnect or restore on another phone. Somna can’t recover it.</string>
+    <string name="document_unlock_hint">Enter the password you chose when creating this file. Somna keeps a protected key on this phone for automatic updates.</string>
+    <string name="document_wrong_password">Incorrect password or damaged file. Nothing was changed.</string>
+    <string name="document_password_mismatch">The passwords don’t match.</string>
+    <string name="document_encrypt">Encrypt and save</string>
+    <string name="document_unlock">Unlock and merge</string>
+    <string name="document_unlock_lost">Couldn’t unlock this copy. Check your file, then disconnect and reopen it with the correct password.</string>
+    <string name="document_legacy_title">This file isn’t encrypted</string>
+    <string name="document_legacy_details">Somna will merge this JSON with your diary and keep updating it in plain text. Anyone with file access can read your screen activity, sleep, settings and questionnaire answers.</string>
+    <string name="document_legacy_alternative">To protect your data, cancel, disconnect the old file if linked, and create an encrypted backup. The existing JSON will stay unchanged.</string>
+    <string name="document_legacy_confirm">Sync without encryption</string>
+    <string name="document_legacy_paused">Sync paused. The old JSON file is unencrypted. Tap Review previous copy, or disconnect and create an encrypted backup.</string>
+    <string name="document_legacy_status">Unencrypted JSON. %1$s</string>
+</resources>

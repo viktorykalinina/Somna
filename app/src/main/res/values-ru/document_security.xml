@@ -1,0 +1,22 @@
+<resources>
+    <string name="document_google_active">Дождитесь завершения синхронизации Google и отключите аккаунт перед подключением файла дневника.</string>
+    <string name="document_secure_create">Сохраните Somna.somna в личной папке. Затем задайте пароль. Somna будет автоматически обновлять зашифрованный файл с историей экрана и сна, настройками и анкетой расчета нормы. Если отменить ввод пароля, файл останется пустым.</string>
+    <string name="document_secure_open">Выберите копию Somna для объединения с дневником телефона и автоматической синхронизации. Для зашифрованного файла потребуется пароль. Перед обменом с прежним JSON приложение запросит отдельное подтверждение.</string>
+    <string name="document_password_create">Защита копии</string>
+    <string name="document_password_unlock">Открыть копию</string>
+    <string name="document_password">Пароль копии</string>
+    <string name="document_password_repeat">Повторите пароль</string>
+    <string name="document_password_hint">Придумайте уникальный пароль длиной от %1$d до %2$d символов. Сохраните его в надежном месте. Он понадобится при повторном подключении и на другом телефоне. Somna не сможет его восстановить.</string>
+    <string name="document_unlock_hint">Введите пароль, заданный при создании файла. Для автоматического обновления Somna сохранит защищенный ключ на этом телефоне.</string>
+    <string name="document_wrong_password">Неверный пароль или файл поврежден. Данные не изменились.</string>
+    <string name="document_password_mismatch">Пароли не совпадают.</string>
+    <string name="document_encrypt">Зашифровать и сохранить</string>
+    <string name="document_unlock">Открыть и объединить</string>
+    <string name="document_unlock_lost">Не удалось расшифровать копию. Проверьте файл, отключите его и откройте заново с верным паролем.</string>
+    <string name="document_legacy_title">Файл не зашифрован</string>
+    <string name="document_legacy_details">Somna объединит JSON с дневником телефона и продолжит сохранять изменения в открытом виде. Любой человек с доступом к файлу сможет прочитать историю экрана и сна, настройки и ответы анкеты.</string>
+    <string name="document_legacy_alternative">Для защиты данных отмените действие, отключите прежний файл, если он подключен, и создайте зашифрованную копию. Старый JSON останется без изменений.</string>
+    <string name="document_legacy_confirm">Синхронизировать без шифрования</string>
+    <string name="document_legacy_paused">Обмен приостановлен. Прежний JSON не зашифрован. Нажмите «Проверить старую копию» или отключите файл и создайте зашифрованную копию.</string>
+    <string name="document_legacy_status">JSON без шифрования. %1$s</string>
+</resources>

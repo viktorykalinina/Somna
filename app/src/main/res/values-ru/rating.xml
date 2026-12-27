@@ -1,0 +1,18 @@
+<resources>
+    <string name="rating_low">Мало сна</string>
+    <string name="rating_near_low">Ниже диапазона</string>
+    <string name="rating_ok">В диапазоне</string>
+    <string name="rating_near_high">Выше диапазона</string>
+    <string name="rating_high">Много сна</string>
+    <string name="rating_near">Рядом с диапазоном</string>
+    <string name="rating_outside">Мало или много</string>
+    <string name="rating_range">%1$d-%2$d ч · по возрасту</string>
+    <string name="rating_default">%1$d-%2$d ч · от 26 до 64 лет по умолчанию</string>
+    <string name="rating_title">Как читать цвета</string>
+    <string name="rating_recommended">Рекомендуется от %1$d до %2$d ч в сутки.</string>
+    <string name="rating_possible">Некоторым подходит и более короткий или долгий сон в пределах %1$d-%2$d ч.</string>
+    <string name="rating_excess">Меньше %1$d или больше %2$d ч.</string>
+    <string name="rating_source">Ориентир National Sleep Foundation учитывает весь сон за сутки, включая дневной. Один день не позволяет судить о здоровье. Пунктир и индикатор показывают личную цель на выбранную дату.</string>
+    <string name="rating_age">Для всех дат используется текущий возраст из анкеты. Чтобы обновить его, откройте «Настройки», выберите «Рассчитать норму» и нажмите «Сохранить и выйти». Личная цель сохранится.</string>
+    <string name="rating_age_missing">Возраст не указан или введен не полностью. Используется диапазон для взрослых от 26 до 64 лет.</string>
+</resources>

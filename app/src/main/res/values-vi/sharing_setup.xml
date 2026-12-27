@@ -1,0 +1,33 @@
+<resources>
+    <string name="sharing_from_account">Mời người khác qua email từ %1$s. Nhật ký chi tiết vẫn riêng tư.</string>
+    <string name="sharing_same_account">Dùng tài khoản này để mời người khác qua email. Google có thể yêu cầu cấp quyền riêng để chia sẻ tổng thời gian ngủ hằng ngày. Nhật ký của bạn vẫn riêng tư.</string>
+    <string name="sharing_switch_from_files">Đang chia sẻ tệp thủ công. Chuyển sang dùng lời mời để gửi và nhận liên kết qua email.</string>
+    <string name="sharing_manual_option">Cách khác · Chia sẻ tệp thủ công</string>
+    <string name="sharing_sender">Chia sẻ từ %1$s</string>
+    <string name="sharing_wait_for_google">Hãy đợi đồng bộ với Google hoàn tất.</string>
+    <string name="sharing_email_notice">Google Drive sẽ gửi liên kết mời của Somna qua email cho người nhận mới. Email không chứa tổng thời gian ngủ. Hãy kiểm tra địa chỉ trước khi xác nhận.</string>
+    <string name="sharing_resume_notice">Tiếp tục cập nhật tự động cho tài khoản này. Sẽ không gửi lời mời mới.</string>
+    <string name="sharing_invitation_message">Bạn được mời so sánh tổng thời gian ngủ hằng ngày trên Somna. Hãy mở liên kết này trên Android hoặc dán vào mục Chia sẻ giấc ngủ trong Somna. Dùng Tài khoản Google đã nhận email này. %1$s</string>
+    <string name="sharing_invite_title">Lời mời Somna</string>
+    <string name="sharing_accept_details">Dùng tài khoản đã nhận email. Trong cửa sổ Google, xác nhận quyền xem tổng thời gian ngủ của người kia. Dữ liệu sẽ tự cập nhật. Giấc ngủ của bạn vẫn riêng tư.</string>
+    <string name="sharing_accept">Chấp nhận lời mời</string>
+    <string name="sharing_paste">Dán liên kết mời</string>
+    <string name="sharing_invite_link">Liên kết mời hoặc liên kết Drive</string>
+    <string name="sharing_bad_link">Dán đầy đủ liên kết mời Somna hoặc liên kết Drive.</string>
+    <string name="sharing_wrong_invite">Không thể xác minh lời mời. Hãy kiểm tra tài khoản nhận và liên kết. Người gửi có thể vẫn đang đồng bộ hoặc đã thu hồi quyền truy cập.</string>
+    <string name="sharing_invite_received">Đã thêm tổng thời gian ngủ. Mở mục Thống kê để so sánh.</string>
+    <string name="sharing_copy">Sao chép liên kết mời</string>
+    <string name="sharing_copied">Đã sao chép liên kết. Chỉ tài khoản được mời mới có thể dùng liên kết này.</string>
+    <string name="sharing_copy_failed">Không thể sao chép lời mời.</string>
+    <string name="sharing_metadata_error">Không thể xác minh thông tin chia sẻ trên Google Drive. Hãy làm mới rồi thử lại.</string>
+    <string name="sharing_invite_address_error">Kiểm tra email chính của Tài khoản Google người nhận và xem có được phép chia sẻ không.</string>
+    <string name="sharing_invite_denied">Drive từ chối truy cập. Hãy kiểm tra quyền của bạn và xem tổ chức của bạn có cho phép chia sẻ không.</string>
+    <string name="sharing_switch">Chuyển sang dùng lời mời</string>
+    <string name="sharing_switch_title">Ngắt kết nối chia sẻ thủ công?</string>
+    <string name="sharing_switch_details">Điện thoại này sẽ ngừng cập nhật tệp bạn chia sẻ và ngừng đọc tệp của người khác. Bạn có thể kết nối lại sau. Tệp và quyền hiện có trên Drive vẫn giữ nguyên. Nhật ký cá nhân không bị ảnh hưởng. Lời mời cần được xác nhận riêng.</string>
+    <string name="sharing_switch_confirm">Ngắt liên kết tệp</string>
+    <string name="sharing_switch_error">Không thể hoàn tất chuyển đổi. Hãy kiểm tra các tệp đã liên kết và dung lượng trống.</string>
+    <string name="sharing_switch_done">Đã tắt chia sẻ thủ công. Quyền hiện có trên Drive vẫn giữ nguyên.</string>
+    <string name="sharing_disconnect_failed">Không thể lưu thay đổi này. Chia sẻ tạm dừng cho đến khi ứng dụng khởi động lại. Hãy kiểm tra dung lượng trống và thử lại trước khi khởi động lại, nếu không việc cập nhật có thể tiếp tục.</string>
+    <string name="sharing_retry_disconnect">Thử ngắt kết nối lại</string>
+</resources>

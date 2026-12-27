@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">Couldn’t save your sharing settings. Check access in Drive and try again before restarting the app.</string>
+    <string name="protected_save_failed">Couldn’t save settings on this phone. Check available storage and try again before restarting the app.</string>
+    <string name="security_title">Privacy</string>
+    <string name="security_local">Your diary, questionnaire and connections are encrypted on this phone. Screenshots are allowed. They are stored outside Somna and may sync to your photo library.</string>
+    <string name="security_remote">New manual diary files are password protected. Direct Google copies, older JSON files and shared totals rely on storage access controls.</string>
+    <string name="security_more">Manage access and delete data</string>
+    <string name="security_no_browser">Open the privacy policy on the Somna website in your browser.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="auto_sleep_preview">Sélection automatique · %1$d</string>
+    <string name="auto_sleep_details">Somna a détecté au moins deux périodes sans téléphone d’au moins une heure chacune, espacées de 30 minutes au plus et totalisant au moins 3 heures. Vérifiez ou modifiez la sélection avant d’enregistrer.</string>
+    <string name="auto_sleep_clear">Effacer les sélections automatiques</string>
+    <string name="auto_sleep_selected">%1$s · Sélection automatique</string>
+    <string name="auto_sleep_conflict">Les données de la sélection automatique ont changé. Rouvrez l’éditeur et vérifiez les périodes avant d’enregistrer.</string>
+    <string name="auto_sleep_review">Vérifiez la sélection dans l’éditeur. Le sommeil apparaîtra dans votre historique après l’enregistrement.</string>
+</resources>

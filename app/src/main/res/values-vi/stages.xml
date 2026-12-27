@@ -1,0 +1,15 @@
+<resources>
+    <string name="stages_title">Các giai đoạn ngủ</string>
+    <string name="stages_watch">Ước tính từ đồng hồ qua Health Connect cho các khoảng ngủ đã ghi và những lần tỉnh giấc xen giữa. Tổng thời gian ngủ vẫn giữ nguyên.</string>
+    <string name="stages_unavailable">Không có dữ liệu giai đoạn ngủ. Chỉ dựa vào màn hình điện thoại thì không thể xác định giai đoạn ngủ hay xác nhận bạn đã thức dậy.</string>
+    <string name="stages_screen">Màn hình điện thoại</string>
+    <string name="stages_screen_hint">Màn hình bật chưa chắc có nghĩa là bạn đã thức dậy.</string>
+    <string name="stages_awake">Thức</string>
+    <string name="stages_rem">Ngủ REM</string>
+    <string name="stages_light">Ngủ nông</string>
+    <string name="stages_deep">Ngủ sâu</string>
+    <string name="stages_unspecified">Ngủ chưa xác định giai đoạn</string>
+    <string name="stages_unknown">Không có dữ liệu giai đoạn ngủ</string>
+    <string name="stages_no_screen">Không có dữ liệu màn hình</string>
+    <string name="stages_details">Dòng thời gian</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_from_account">Invite others by email from %1$s. Your detailed diary stays private.</string>
+    <string name="sharing_same_account">Use this account to invite someone by email. Google may ask for separate permission to share daily totals. Your diary stays private.</string>
+    <string name="sharing_switch_from_files">Manual file sharing is active. Switch to invitations to send and accept links by email.</string>
+    <string name="sharing_manual_option">Other option · Share files manually</string>
+    <string name="sharing_sender">Sharing from %1$s</string>
+    <string name="sharing_wait_for_google">Wait for Google sync to finish.</string>
+    <string name="sharing_email_notice">Google Drive will email a new recipient a Somna invitation link. Sleep totals are not included in the message. Check the address before you confirm.</string>
+    <string name="sharing_resume_notice">Resume automatic updates for this account. No new invitation will be sent.</string>
+    <string name="sharing_invitation_message">You’ve been invited to compare daily sleep totals in Somna. Open this link on Android or paste it into Sleep sharing in Somna. Use the Google Account that received this email. %1$s</string>
+    <string name="sharing_invite_title">Somna invitation</string>
+    <string name="sharing_accept_details">Use the account that received the email. In the Google window, confirm access to the invited person’s sleep totals. Updates will appear automatically. Your own sleep stays private.</string>
+    <string name="sharing_accept">Accept invitation</string>
+    <string name="sharing_paste">Paste invitation link</string>
+    <string name="sharing_invite_link">Invitation or Drive link</string>
+    <string name="sharing_bad_link">Paste the complete Somna invitation or Drive link.</string>
+    <string name="sharing_wrong_invite">Couldn’t verify the invitation. Check the receiving account and the link. The sender may still be syncing or may have revoked access.</string>
+    <string name="sharing_invite_received">Sleep totals added. Open Statistics to compare.</string>
+    <string name="sharing_copy">Copy invitation link</string>
+    <string name="sharing_copied">Link copied. Only the invited account can use it.</string>
+    <string name="sharing_copy_failed">Couldn’t copy the invitation.</string>
+    <string name="sharing_metadata_error">Couldn’t verify sharing details in Google Drive. Refresh and try again.</string>
+    <string name="sharing_invite_address_error">Check the recipient’s primary Google Account email and whether sharing is allowed.</string>
+    <string name="sharing_invite_denied">Drive denied access. Check your permissions and whether your organization allows sharing.</string>
+    <string name="sharing_switch">Switch to invitations</string>
+    <string name="sharing_switch_title">Disconnect manual sharing?</string>
+    <string name="sharing_switch_details">This phone will stop updating your shared file and reading other people’s files. You can reconnect them later. The files and existing access in Drive stay in place. Your personal diary is unaffected. Invitations require separate confirmation.</string>
+    <string name="sharing_switch_confirm">Disconnect files</string>
+    <string name="sharing_switch_error">Couldn’t finish switching. Check your file connections and available storage.</string>
+    <string name="sharing_switch_done">Manual sharing is off. Existing Drive permissions remain in place.</string>
+    <string name="sharing_disconnect_failed">Could not save this change. Sharing is paused until the app restarts. Check available storage and retry before restarting, or updates may resume.</string>
+    <string name="sharing_retry_disconnect">Retry disconnecting</string>
+</resources>

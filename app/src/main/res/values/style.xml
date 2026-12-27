@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name" translatable="false">Somna Free</string>
+    <style name="Theme.Somna" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="colorAccent">@color/control_accent</item>
+        <item name="android:colorAccent">@color/control_accent</item>
+    </style>
+    <color name="launch_background">#F7F6FC</color>
+    <color name="control_accent">#6051BD</color>
+    <bool name="light_system_bars">true</bool>
+</resources>

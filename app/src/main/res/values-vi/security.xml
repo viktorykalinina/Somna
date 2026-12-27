@@ -1,0 +1,9 @@
+<resources>
+    <string name="exchange_sharing_save_failed">Không thể lưu cài đặt chia sẻ. Hãy kiểm tra quyền truy cập trên Drive và thử lại trước khi khởi động lại ứng dụng.</string>
+    <string name="protected_save_failed">Không thể lưu cài đặt trên điện thoại này. Hãy kiểm tra dung lượng trống và thử lại trước khi khởi động lại ứng dụng.</string>
+    <string name="security_title">Quyền riêng tư</string>
+    <string name="security_local">Nhật ký, bảng hỏi và các kết nối được mã hóa trên điện thoại này. Bạn có thể chụp ảnh màn hình. Ảnh được lưu ngoài Somna và có thể đồng bộ với thư viện ảnh.</string>
+    <string name="security_remote">Tệp nhật ký mới tạo thủ công được bảo vệ bằng mật khẩu. Bản sao trực tiếp trên Google, tệp JSON cũ và tổng thời gian ngủ được chia sẻ dựa vào quyền truy cập nơi lưu trữ.</string>
+    <string name="security_more">Quản lý quyền truy cập và xóa dữ liệu</string>
+    <string name="security_no_browser">Mở chính sách quyền riêng tư trên trang web Somna bằng trình duyệt.</string>
+</resources>
