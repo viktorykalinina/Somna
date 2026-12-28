@@ -2,6 +2,7 @@ package app.somna.sound
 
 import java.time.LocalDate
 import java.time.ZoneOffset
+import kotlinx.serialization.json.Json
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -71,7 +72,7 @@ class SoundTest {
         assertEquals(0L, catalog.snoringMs(day.minusDays(8), zone, 7))
     }
 
-    @Test fun sessionCrossingMidnightUsesWakeDateAndRecentSummaryExcludesOlderSessions() {
+    @Test fun sessionCrossingMidnightUsesWakeDateAndWeeklySummaryExcludesOlderStoredSessions() {
         val before = clip("a", now - 10_000).copy(kind = SoundKind.SNORE)
         val prior = clip("b", now - 7 * 86_400_000L).copy(kind = SoundKind.SNORE, session = now - 7 * 86_400_000L)
         val after = clip("c", now + 3_000).copy(kind = SoundKind.SNORE)
@@ -79,14 +80,36 @@ class SoundTest {
         assertEquals(1_200L, ended.snoringMs(day, zone))
         assertEquals(0L, ended.snoringMs(day.minusDays(1), zone))
         assertEquals(1_200L, ended.snoringMs(day, zone, days = 7))
-        assertEquals(setOf("a", "c"), ended.recent(now + 12_000).clips.map { it.id }.toSet())
+        assertEquals(setOf("a", "b", "c"), ended.recent(now + 12_000).clips.map { it.id }.toSet())
     }
 
-    @Test fun capKeepsTheNewestAudioAndDropsOlderMetadata() {
+    @Test fun oldIndexDefaultsToTemporaryAndExpiresAtThirtyFullDaysFromStart() {
+        val legacy = """{"clips":[{"id":"a","start":$now,"durationMs":1000,"activeMs":600,"kind":"SNORE"}]}"""
+        val data = Json.decodeFromString<SoundCatalog>(legacy).ended(now, now + 20_000L)
+        val item = data.clips.single()
+        assertFalse(item.keepForever)
+        val deadline = now + 30L * 24 * 60 * 60 * 1_000
+        assertFalse(item.pastRetention(deadline - 1))
+        assertTrue(item.pastRetention(deadline))
+        assertEquals(data, data.recent(deadline - 1))
+        assertTrue(data.recent(deadline).clips.isEmpty())
+        assertEquals(item.copy(keepForever = true), data.keep("a", true).recent(deadline + 1).clips.single())
+        assertThrows(IllegalArgumentException::class.java) { data.keep("missing", true) }
+    }
+
+    @Test fun savedFilterShowsOnlyPinnedClipsAcrossDatesRegardlessOfCategory() {
+        val recent = clip("r").copy(kind = SoundKind.SNORE, keepForever = true)
+        val old = clip("o", now - 2 * SOUND_RETENTION_MS).copy(keepForever = true)
+        val temporary = clip("t").copy(kind = SoundKind.SNORE)
+        val catalog = SoundCatalog(clips = listOf(recent, old, temporary))
+        assertEquals(listOf(recent, old), catalog.visible(SoundFilter.SAVED))
+    }
+
+    @Test fun allAudioInsideTheRetentionPeriodSurvivesEvenBeyondTheOldCountLimit() {
         val clips = (0..185).map { clip("clip$it", now - it * 1000) }
         val kept = SoundCatalog(clips = clips.reversed()).recent(now).clips
-        assertEquals(180, kept.size)
+        assertEquals(clips, kept)
         assertEquals("clip0", kept.first().id)
-        assertEquals("clip179", kept.last().id)
+        assertEquals("clip185", kept.last().id)
     }
 }

@@ -1,4 +1,4 @@
-# Сайт Somna Free 1.9.0
+# Сайт Somna Free 1.9.1
 
 [Главная](https://viktorykalinina.github.io/Somna/) · [Инструкция](https://viktorykalinina.github.io/Somna/guide/) · [Политика конфиденциальности](https://viktorykalinina.github.io/Somna/privacy/) · [Условия использования](https://viktorykalinina.github.io/Somna/terms/)
 

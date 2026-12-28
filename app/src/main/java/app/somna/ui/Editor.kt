@@ -376,11 +376,23 @@ fun Editor(model: EditState, session: Session, today: LocalDate, zone: ZoneId, n
 }
 
 @Composable
-private fun ZeroLatencyButton(enabled: Boolean, reset: () -> Unit) {
+private fun ZeroLatencyButton(enabled: Boolean, modifier: Modifier = Modifier, reset: () -> Unit) {
     val description = stringResource(R.string.journal_zero_latency_action)
-    FilledTonalButton(reset, Modifier.semantics { contentDescription = description },
+    FilledTonalButton(reset, modifier.semantics { contentDescription = description },
         enabled = enabled, shape = ButtonShape, contentPadding = PaddingValues(horizontal = 14.dp)) {
         Text(stringResource(R.string.journal_zero_latency))
+    }
+}
+
+@Composable
+internal fun LatencyField(value: String, label: String, change: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MinutesField(value, label, Modifier.fillMaxWidth(), change)
+        ZeroLatencyButton(enabled = value != "0", modifier = Modifier.fillMaxWidth()) {
+            change("0")
+            focus.clearFocus()
+        }
     }
 }
 
@@ -419,15 +431,7 @@ private fun EditDialog(edit: Edit, group: Group?, zone: ZoneId, default: Int,
             TimeRow(if (edit.split) stringResource(R.string.journal_woke_up) else stringResource(R.string.journal_bedtime), start, zone) { start = it; fit() }
             TimeRow(if (edit.split) stringResource(R.string.journal_back_to_bed) else stringResource(R.string.journal_woke_up), end, zone) { end = it; fit() }
             if (!edit.split) {
-                val focus = LocalFocusManager.current
-                MinutesField(delay, stringResource(R.string.journal_latency_field), trailing = {
-                    Box(Modifier.padding(end = 6.dp)) {
-                        ZeroLatencyButton(enabled = delay != "0") {
-                            delay = "0"
-                            focus.clearFocus()
-                        }
-                    }
-                }) { delay = it }
+                LatencyField(delay, stringResource(R.string.journal_latency_field)) { delay = it }
                 if (error == null) Hint(stringResource(R.string.journal_actual_sleep, (end - start - delay.toLong() * MINUTE).lengthText()), color = Violet)
             }
             if (error != null) Hint(error, color = Red)
@@ -464,9 +468,8 @@ private fun TimeRow(title: String, millis: Long, zone: ZoneId, change: (Long) ->
 }
 
 @Composable
-fun MinutesField(value: String, label: String, modifier: Modifier = Modifier,
-                 trailing: (@Composable () -> Unit)? = null, change: (String) -> Unit) {
+fun MinutesField(value: String, label: String, modifier: Modifier = Modifier, change: (String) -> Unit) {
     OutlinedTextField(value, { if (it.length <= 6 && it.all(Char::isDigit)) change(it) }, modifier,
-        label = { Text(label) }, trailingIcon = trailing, singleLine = true, shape = ButtonShape,
+        label = { Text(label) }, singleLine = true, shape = ButtonShape,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
 }

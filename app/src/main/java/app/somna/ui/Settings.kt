@@ -132,9 +132,13 @@ fun Settings(diary: Diary, today: LocalDate, status: TrackingStatus?, retry: () 
             title = { Text(if (goal) stringResource(R.string.goal) else stringResource(R.string.fall_asleep)) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (goal) MinutesField(hours, stringResource(R.string.hours), Modifier.weight(1f)) { hours = it }
-                        MinutesField(minutes, stringResource(R.string.minutes), Modifier.weight(1f)) { minutes = it }
+                    if (goal) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            MinutesField(hours, stringResource(R.string.hours), Modifier.weight(1f)) { hours = it }
+                            MinutesField(minutes, stringResource(R.string.minutes), Modifier.weight(1f)) { minutes = it }
+                        }
+                    } else {
+                        LatencyField(minutes, stringResource(R.string.minutes)) { minutes = it }
                     }
                     Hint(when {
                         !valid && goal -> stringResource(R.string.goal_range)

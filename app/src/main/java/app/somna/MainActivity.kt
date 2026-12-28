@@ -75,6 +75,7 @@ class SomnaApplication : Application() {
         GoogleSync.init(this)
         DocumentSync.init(this)
         ScreenTracker.schedule(this)
+        app.somna.sound.SoundCleanup.schedule(this)
         SharingSync.init(this)
         ProgressFiles.init(this)
         SyncNetwork.observe(this) {
@@ -143,7 +144,10 @@ class MainActivity : SomnaActivity() {
                 failed.value = true
                 return@launch
             }
-            if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) WatchSync.refresh(applicationContext)
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                app.somna.sound.NightSounds.restore(this@MainActivity)
+                WatchSync.refresh(applicationContext)
+            }
             status.value = ScreenTracker.refresh(applicationContext)
             GoogleSync.refresh(applicationContext)
             DocumentSync.refresh(applicationContext)

@@ -45,6 +45,19 @@ class DiaryTest {
         assertEquals(7, Part.create(start, end + 59_999, delay).maxDelay)
     }
 
+    @Test fun zeroDefaultSurvivesReloadAndOnlyAffectsNewSleepPeriods() {
+        val diary = Diary(spans = listOf(off(1, 7)))
+        val original = Journal(diary, zone, now).groups(day)
+        val saved = diary.saveBatch(original, listOf(original.single().select(true)), now, zone)
+        val updated = saved.copy(latency = Setting(0, now + 1)).addSpans(listOf(off(13, 14)))
+        val restored = Diary.decode(updated.encode())
+        assertEquals(0, restored.latency.minutes)
+        val groups = Journal(restored, zone, now + 2).groups(day)
+        assertEquals(listOf(10, 0), groups.map { it.parts.single().delay })
+        val withNap = restored.saveBatch(groups, groups.map { it.select(true) }, now + 2, zone)
+        assertEquals(7 * HOUR - 10 * MINUTE, Journal(withNap, zone, now + 2).daily(day).total)
+    }
+
     @Test fun splitNightPreservesBothDelaysAndExcludesTimeAwakeAfterReload() {
         val diary = Diary(spans = listOf(off(-2, 7)), latency = Setting(12, 1))
         val original = diary.groups()

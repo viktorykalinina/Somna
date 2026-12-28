@@ -2,6 +2,7 @@ package app.somna.sound
 
 import app.somna.security.ProtectedRecord
 import java.io.File
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.UUID
@@ -17,23 +18,47 @@ internal const val SOUND_DIR = "sound-basic"
 // after authenticating the index. No plaintext audio ever goes to disk.
 internal class SoundArchive(
     private val directory: File,
-    private val record: (String) -> ProtectedRecord
+    private val record: (String) -> ProtectedRecord,
+    private val now: () -> Long
 ) {
+    constructor(directory: File, record: (String) -> ProtectedRecord) :
+        this(directory, record, System::currentTimeMillis)
+
     val state = MutableStateFlow<SoundCatalog?>(null)
 
-    private fun publish(source: SoundCatalog, write: Boolean = true): SoundCatalog {
-        val catalog = source.recent(System.currentTimeMillis())
+    // Only reuse a verified index between consecutive successful appends in one session.
+    private var appending: Pair<Long, SoundCatalog>? = null
+
+    private fun publish(source: SoundCatalog, write: Boolean = true, scan: Boolean = true): SoundCatalog {
+        val catalog = source.recent(now())
         if (write || catalog != source) {
             record("index").write(Json.encodeToString(catalog).toByteArray())
         }
         state.value = catalog
-        val keep = catalog.clips.mapTo(hashSetOf("index")) { it.id }
-        val files = directory.listFiles() ?: error("Local sound folder unavailable")
-        files.filter { it.name.substringBefore(".sealed") !in keep }.forEach { check(it.delete()) }
+        if (scan || catalog.clips.size != source.clips.size) {
+            val keep = catalog.clips.mapTo(hashSetOf("index")) { it.id }
+            val files = directory.listFiles() ?: error("Local sound folder unavailable")
+            deleteFiles(files.filter { it.name.substringBefore(".sealed") !in keep })
+        }
         return catalog
     }
 
+    // Retry orphan cleanup on every read, even if the index no longer needs writing.
+    // One blocked file must not keep the rest of the expired audio on disk.
+    private fun deleteFiles(files: List<File>) {
+        var incomplete = false
+        for (file in files) {
+            try {
+                if (!file.delete() && file.exists()) incomplete = true
+            } catch (_: SecurityException) {
+                incomplete = true
+            }
+        }
+        if (incomplete) throw IOException("Sound cleanup incomplete")
+    }
+
     @Synchronized fun read(): SoundCatalog {
+        appending = null
         check(directory.isDirectory || directory.mkdirs())
         val catalog = record("index").open(
             decode = { Json.decodeFromString<SoundCatalog>(it.decodeToString()) },
@@ -47,7 +72,8 @@ internal class SoundArchive(
     }
 
     @Synchronized fun add(session: Long, snippet: Snippet): SoundCatalog {
-        val catalog = read()
+        val catalog = appending?.takeIf { it.first == session }?.second ?: read()
+        appending = null
         val id = UUID.randomUUID().toString()
         val clip = SoundClip(id, snippet.start, snippet.durationMs, snippet.activeMs,
             session = session, hint = snippet.hint)
@@ -56,7 +82,8 @@ internal class SoundArchive(
             ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(snippet.pcm)
             record(id).write(bytes)
         } finally { bytes.fill(0) }
-        return publish(catalog.copy(clips = listOf(clip) + catalog.clips))
+        return publish(catalog.copy(clips = listOf(clip) + catalog.clips), scan = false)
+            .also { appending = session to it }
     }
 
     private fun pcm(clip: SoundClip): ShortArray = record(clip.id).open(
@@ -74,7 +101,9 @@ internal class SoundArchive(
 
     @Synchronized fun review(id: String, kind: SoundKind) = publish(read().review(id, kind))
 
-    @Synchronized fun end(session: Long) = publish(read().ended(session, System.currentTimeMillis()))
+    @Synchronized fun keep(id: String, keepForever: Boolean) = publish(read().keep(id, keepForever))
+
+    @Synchronized fun end(session: Long) = publish(read().ended(session, now()))
 
     @Synchronized fun delete(id: String): SoundCatalog {
         val catalog = read()
@@ -83,10 +112,12 @@ internal class SoundArchive(
 
     // Also works after an unreadable index, only following explicit confirmation.
     @Synchronized fun clear() {
-        if (directory.exists()) {
-            val files = checkNotNull(directory.listFiles())
-            files.sortedBy { it.name.startsWith("index.") }.forEach { check(it.delete()) }
-        }
+        appending = null
+        val files = if (directory.exists()) checkNotNull(directory.listFiles()) else emptyArray()
+        val (index, audio) = files.partition { it.name.startsWith("index.") }
+        // Remove the index first so interrupted wipes leave only retryable orphans.
+        deleteFiles(index)
         state.value = SoundCatalog()
+        deleteFiles(audio)
     }
 }

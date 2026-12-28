@@ -51,17 +51,27 @@ for(const lang of ['ru','en']){
     assert.doesNotMatch(page==='invite/' ? s.replace(script,'') : s,/<form|<script|mailto:|\b[\w.-]+@[\w.-]+\.[a-z]+|\/Users\/|client_secret|[Ёё]|—/)
     assert.match(s,/Somna/)
     assert.match(s,/<title>[^<]*Somna Free[^<]*<\/title>/)
-    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.9.0'),path+' version')
+    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.9.1'),path+' version')
     assert.ok(s.includes('href="https://github.com/viktorykalinina/Somna/releases/latest"'))
     const addr = new URL(path,base)
     html.set(addr.pathname,s)
     const urls=[...s.matchAll(/href="([^"]+)"/g)].map(x=>new URL(x[1],addr).href)
     for(const target of ['', 'privacy/', 'terms/'])assert.ok(urls.includes(new URL(prefix+target,base).href))
     assert.ok(urls.includes(new URL((lang==='ru'?'en/':'')+page,base).href))
+    if(page==='privacy/' || page==='terms/') assert.ok(s.includes('datetime="2026-12-29"'),path+' update date')
     if(page==='privacy/') for(const item of ['drive.appdata','drive.file','Limited Use','Health Connect','Android Keystore','AES-256-GCM','Google API Services User Data Policy','GitHub Pages','id="delete"','id="contact"'])assert.ok(s.includes(item),item)
     if(page==='privacy/' || page==='guide/') {
       const sound = s.match(/<section id="sounds">([\s\S]*?)<\/section>/)?.[1]
-      for (const number of ['12','15','180','7']) assert.ok(sound?.includes(number),path+' sound limits')
+      const soundText = lang==='ru'
+        ? ['12 часов','15 секунд','30 суток','23:00','07:00','Автозапись','микрофон выключен','Сохранить навсегда','Сохраненные','за все даты','после подтверждения']
+        : ['12 hours','15 seconds','30 days','23:00','07:00','Automatic recording','microphone stays off','Keep forever','Saved','across all dates','you confirm']
+      for(const label of soundText) assert.ok(sound?.includes(label),path+' sound information '+label)
+      assert.doesNotMatch(sound,/180|7 суток|7 days|только вручную|only after you manually/)
+      if(page==='guide/') {
+        assert.ok(sound.includes(lang==='ru'?'7 дней':'7-day'),path+' weekly summary')
+        const diary = s.match(/<section id="diary">([\s\S]*?)<\/section>/)?.[1]
+        assert.ok(diary?.includes(lang==='ru'?'«Засыпание», нажмите «0 минут»':'Time to fall asleep, then tap 0 minutes'),path+' default delay button')
+      }
       assert.ok(sound?.includes(lang==='ru'?'прежний локальный архив звуков':'old sound archive'),path+' archive retention')
       assert.ok(s.includes('href="#sounds"'),path+' sound navigation')
     }

@@ -5,9 +5,11 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.serialization.Serializable
 
+internal const val SOUND_RETENTION_MS = 30L * 24 * 60 * 60 * 1_000
+
 internal enum class SoundKind { UNREVIEWED, SNORE, SPEECH, COUGH, NOISE }
 internal enum class SoundHint { SOUND, RHYTHM, BURST, VARIABLE, STEADY }
-internal enum class SoundFilter { ALL, SNORING, UNREVIEWED }
+internal enum class SoundFilter { ALL, SAVED, SNORING, UNREVIEWED }
 
 @Serializable
 internal data class SoundClip(
@@ -18,16 +20,25 @@ internal data class SoundClip(
     val kind: SoundKind = SoundKind.UNREVIEWED,
     val hint: SoundHint = SoundHint.SOUND,
     val session: Long = start,
-    val sessionEnd: Long = 0
+    val sessionEnd: Long = 0,
+    val keepForever: Boolean = false
 ) {
+    // Based on elapsed time from the clip, independent of the wake date and zone.
+    fun pastRetention(now: Long) = start <= now - SOUND_RETENTION_MS
+
     fun date(zone: ZoneId): LocalDate =
         Instant.ofEpochMilli(maxOf(sessionEnd, start + durationMs)).atZone(zone).toLocalDate()
 }
 
 @Serializable
 internal data class SoundCatalog(val clips: List<SoundClip> = emptyList()) {
-    fun recent(now: Long) = copy(clips = clips.filter { it.start >= now - 7 * 86_400_000L }
-        .sortedByDescending { it.start }.take(180))
+    fun recent(now: Long) = copy(clips = clips.filter { it.keepForever || !it.pastRetention(now) }
+        .sortedByDescending { it.start })
+
+    fun keep(id: String, keepForever: Boolean): SoundCatalog {
+        require(clips.any { it.id == id })
+        return copy(clips = clips.map { if (it.id == id) it.copy(keepForever = keepForever) else it })
+    }
 
     fun ended(session: Long, time: Long) = copy(clips = clips.map {
         if (it.session == session) it.copy(sessionEnd = time) else it
@@ -40,6 +51,7 @@ internal data class SoundCatalog(val clips: List<SoundClip> = emptyList()) {
 
     fun visible(filter: SoundFilter) = when (filter) {
         SoundFilter.ALL -> clips
+        SoundFilter.SAVED -> clips.filter { it.keepForever }
         SoundFilter.SNORING -> clips.filter { it.kind == SoundKind.SNORE }
         SoundFilter.UNREVIEWED -> clips.filter { it.kind == SoundKind.UNREVIEWED }
     }

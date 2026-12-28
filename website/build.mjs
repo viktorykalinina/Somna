@@ -63,8 +63,8 @@ function render(lang, page) {
     </main>`
   }
   function documentPage() {
-    const updated = page==='privacy' ? '<time datetime="2026-12-27">'+t.privacyUpdated+'</time>'
-      : page==='terms' ? '<time datetime="2026-12-27">'+t.updated+'</time>' : ''
+    const updated = page==='privacy' ? '<time datetime="2026-12-29">'+t.privacyUpdated+'</time>'
+      : page==='terms' ? '<time datetime="2026-12-29">'+t.updated+'</time>' : ''
     const parts = sections.map(s=>({...s,id:s.id || (s===t.contact?'contact':'section-'+sections.indexOf(s))}))
     return `<div class="sky brief">${nav}</div><main id="main" class="wrap doc">
       <h1>${t[page]}</h1>

@@ -45,14 +45,19 @@ import kotlinx.coroutines.*
 fun SoundPanel(day: LocalDate) {
     val context = LocalContext.current
     val capture by NightSounds.capture.collectAsState()
+    val automatic by NightSounds.activePlan.collectAsState()
     var open by rememberSaveable { mutableStateOf(false) }
     Panel(Modifier.clickable { open = true }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Token(Icons.Rounded.GraphicEq)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Section(stringResource(R.string.sound_title))
-                Hint(stringResource(if (capture.start != 0L) R.string.sound_listening
-                    else capture.message ?: R.string.sound_hint))
+                val plan = automatic
+                Hint(when {
+                    capture.start != 0L -> stringResource(R.string.sound_listening)
+                    capture.waiting && plan != null -> stringResource(R.string.sound_waiting, clockLabel(capture.nextMinute))
+                    else -> stringResource(capture.message ?: R.string.sound_hint)
+                })
             }
             if (capture.start != 0L) Button({ NightSounds.stop(context) }) {
                 Text(stringResource(R.string.sound_stop))
@@ -73,6 +78,7 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
     val catalog by archive.state.collectAsState()
     val scope = rememberCoroutineScope()
     var date by rememberSaveable { mutableStateOf(day) }
+    var followToday by rememberSaveable { mutableStateOf(day == LocalDate.now()) }
     var filter by rememberSaveable { mutableStateOf(SoundFilter.ALL) }
     var error by remember { mutableStateOf<Int?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -80,10 +86,32 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
     var edit by remember { mutableStateOf<SoundClip?>(null) }
     var remove by remember { mutableStateOf<SoundClip?>(null) }
     var wipe by remember { mutableStateOf(false) }
+    var unkeep by remember { mutableStateOf<SoundClip?>(null) }
+    val automatic by NightSounds.activePlan.collectAsState()
+    val initial = remember { NightSounds.lastPlan(context).takeIf { it.valid } ?: RecordingPlan() }
+    var from by rememberSaveable { mutableIntStateOf(initial.from) }
+    var until by rememberSaveable { mutableIntStateOf(initial.until) }
+    val plan = automatic ?: RecordingPlan(from, until)
+    var autoConsent by remember { mutableStateOf(false) }
+    var requestedAuto by rememberSaveable { mutableStateOf(false) }
     var recordConsent by remember { mutableStateOf(false) }
     val active = capture.start != 0L
     val ready = !active && !busy
-    val data = catalog ?: SoundCatalog()
+    var asOf by remember(catalog) { mutableLongStateOf(System.currentTimeMillis()) }
+    val data = remember(catalog, asOf) { catalog?.recent(asOf) ?: SoundCatalog() }
+    LaunchedEffect(catalog) {
+        while (true) {
+            val first = catalog?.clips?.filterNot { it.keepForever || it.pastRetention(asOf) }
+                ?.minOfOrNull { it.start } ?: break
+            delay((first + SOUND_RETENTION_MS - System.currentTimeMillis()).coerceAtLeast(1))
+            asOf = System.currentTimeMillis()
+            if (first <= asOf - SOUND_RETENTION_MS) {
+                try { withContext(Dispatchers.IO) { archive.read() } }
+                catch (e: CancellationException) { throw e }
+                catch (_: Exception) { error = R.string.sound_storage }
+            }
+        }
+    }
 
     fun change(action: () -> Unit) {
         if (busy) return
@@ -98,7 +126,15 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
         }
     }
 
-    LaunchedEffect(Unit) { change { archive.read() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (followToday) date = LocalDate.now()
+        asOf = System.currentTimeMillis()
+        change { archive.read() }
+    }
+    LaunchedEffect(active) {
+        if (active) playing = null
+        if (followToday) date = LocalDate.now()
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { playing = null }
     LaunchedEffect(playing) {
         val id = playing ?: return@LaunchedEffect
@@ -108,15 +144,25 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
         finally { if (playing == id) playing = null }
     }
 
-    val visible = remember(date, zone, catalog, filter) {
-        data.visible(filter).filter { it.date(zone) == date }
+    val visible = remember(date, zone, data, filter) {
+        data.visible(filter).filter { filter == SoundFilter.SAVED || it.date(zone) == date }
     }
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         if (NightSounds.allowed(context)) {
             date = LocalDate.now()
+            followToday = true
             filter = SoundFilter.ALL
-            NightSounds.start(context)
+            if (requestedAuto) NightSounds.enable(context, plan) else NightSounds.start(context)
         } else error = R.string.sound_permissions
+        requestedAuto = false
+    }
+    fun requestAudio(auto: Boolean) {
+        if (!ready || (auto && !plan.valid)) return
+        requestedAuto = auto
+        permissions.launch(buildList {
+            add(Manifest.permission.RECORD_AUDIO)
+            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+        }.toTypedArray())
     }
 
     Column(Modifier.fillMaxSize().background(Paper).systemBarsPadding()) {
@@ -132,6 +178,14 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         LazyColumn(Modifier.fillMaxSize(), contentPadding = Pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
+                AutoSoundPanel(plan, automatic != null, capture, ready && catalog != null,
+                    { from = it.from; until = it.until }) {
+                    playing = null
+                    error = null
+                    autoConsent = true
+                }
+            }
+            item {
                 if (active) Panel {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.Mic, null, tint = Red)
@@ -139,7 +193,7 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
                         Text(stringResource(R.string.sound_listening), fontWeight = FontWeight.SemiBold)
                     }
                     Hint(stringResource(R.string.sound_play_later))
-                } else Action(stringResource(R.string.sound_start), Icons.Rounded.Mic, ready && catalog != null) {
+                } else if (automatic == null) Action(stringResource(R.string.sound_start), Icons.Rounded.Mic, ready && catalog != null) {
                     playing = null
                     error = null
                     recordConsent = true
@@ -160,8 +214,13 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
                 }
             }
             item {
-                Panel {
-                    DayPicker(date, LocalDate.now()) { playing = null; date = it }
+                if (filter == SoundFilter.SAVED) Section(stringResource(R.string.sound_saved_all))
+                else Panel {
+                    DayPicker(date, LocalDate.now()) {
+                        playing = null
+                        followToday = it == LocalDate.now()
+                        date = it
+                    }
                     SnoreSummary(data, date, zone)
                 }
             }
@@ -176,6 +235,11 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
             }
             items(visible, key = { it.id }) { clip ->
                 ClipRow(clip, zone, ready, playing == clip.id,
+                    canKeep = !busy,
+                    keep = {
+                        if (clip.keepForever) unkeep = clip
+                        else change { archive.keep(clip.id, true) }
+                    },
                     play = { playing = if (playing == clip.id) null else clip.id },
                     edit = { edit = clip }, delete = { playing = null; remove = clip })
             }
@@ -189,10 +253,19 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
     if (recordConsent) Confirm(R.string.sound_consent, listOf(R.string.sound_consent_detail, R.string.sound_retention),
         R.string.sound_accept, { recordConsent = false }) {
         recordConsent = false
-        if (ready) permissions.launch(buildList {
-            add(Manifest.permission.RECORD_AUDIO)
-            if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
-        }.toTypedArray())
+        requestAudio(false)
+    }
+    if (autoConsent) Confirm(R.string.sound_auto_consent, listOf(R.string.sound_auto_detail, R.string.sound_retention),
+        R.string.sound_auto_accept, { autoConsent = false }, plan) {
+        autoConsent = false
+        requestAudio(true)
+    }
+    unkeep?.let { selected ->
+        Confirm(R.string.sound_unkeep, listOf(R.string.sound_unkeep_confirm),
+            R.string.sound_unkeep, { unkeep = null }) {
+            unkeep = null
+            change { archive.keep(selected.id, false) }
+        }
     }
     if (wipe || remove != null) Confirm(if (wipe) R.string.sound_wipe else R.string.sound_remove,
         listOf(if (wipe) R.string.sound_wipe_confirm else R.string.sound_remove_confirm), R.string.sound_remove,
@@ -211,12 +284,17 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
 }
 
 @Composable
-private fun Confirm(title: Int, body: List<Int>, action: Int, close: () -> Unit, confirm: () -> Unit) {
+private fun Confirm(title: Int, body: List<Int>, action: Int, close: () -> Unit,
+                    plan: RecordingPlan? = null, confirm: () -> Unit) {
     AlertDialog(onDismissRequest = close,
         title = { Text(stringResource(title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                body.forEach { Text(stringResource(it)) }
+                body.forEach {
+                    if (it == R.string.sound_auto_detail && plan != null)
+                        Text(stringResource(it, clockLabel(plan.from), clockLabel(plan.until)))
+                    else Text(stringResource(it))
+                }
             }
         },
         dismissButton = { TextButton(close) { Text(stringResource(R.string.sound_cancel)) } },
@@ -225,6 +303,7 @@ private fun Confirm(title: Int, body: List<Int>, action: Int, close: () -> Unit,
 
 private val SoundFilter.title get() = when (this) {
     SoundFilter.ALL -> R.string.sound_filter_all
+    SoundFilter.SAVED -> R.string.sound_saved
     SoundFilter.SNORING -> R.string.sound_snore
     SoundFilter.UNREVIEWED -> R.string.sound_unreviewed
 }
@@ -260,8 +339,9 @@ private fun SnoreSummary(data: SoundCatalog, date: LocalDate, zone: ZoneId) {
 
 @Composable
 private fun ClipRow(clip: SoundClip, zone: ZoneId, ready: Boolean,
-                    playing: Boolean, play: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
-    val stamp = DateTimeFormatter.ofPattern("dd.MM HH:mm:ss", Locale.ROOT).withZone(zone)
+                    playing: Boolean, canKeep: Boolean, keep: () -> Unit,
+                    play: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
+    val stamp = DateTimeFormatter.ofPattern(if (clip.keepForever) "dd.MM.yyyy HH:mm:ss" else "dd.MM HH:mm:ss", Locale.ROOT).withZone(zone)
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(play, Modifier.background(Mist, CircleShape), enabled = ready) {
@@ -274,6 +354,12 @@ private fun ClipRow(clip: SoundClip, zone: ZoneId, ready: Boolean,
                 Hint(stringResource(R.string.sound_active_time, soundDuration(clip.activeMs)))
             }
             IconButton(delete, enabled = ready) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.sound_remove)) }
+        }
+        OutlinedButton(keep, Modifier.fillMaxWidth(), enabled = canKeep, shape = ButtonShape) {
+            Icon(if (clip.keepForever) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                null, Modifier.size(19.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(if (clip.keepForever) R.string.sound_unkeep else R.string.sound_keep))
         }
         val hint = when (clip.hint) {
             SoundHint.SOUND -> null
