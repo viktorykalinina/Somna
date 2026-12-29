@@ -3,9 +3,8 @@ package app.somna.sound
 import app.somna.security.ProtectedRecord
 import java.io.File
 import java.io.IOException
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -77,22 +76,65 @@ internal class SoundArchive(
         val id = UUID.randomUUID().toString()
         val clip = SoundClip(id, snippet.start, snippet.durationMs, snippet.activeMs,
             session = session, hint = snippet.hint)
-        val bytes = ByteArray(snippet.pcm.size * 2)
-        try {
-            ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(snippet.pcm)
-            record(id).write(bytes)
-        } finally { bytes.fill(0) }
+        val bytes = ClipAudio.encode(snippet.pcm)
+        try { record(id).write(bytes) } finally { bytes.fill(0) }
         return publish(catalog.copy(clips = listOf(clip) + catalog.clips), scan = false)
             .also { appending = session to it }
+    }
+
+    private val SoundClip.sampleCount get() = (durationMs * SAMPLE_RATE / 1000).toInt()
+
+    // Run after read() has authenticated the index and pruned expired clips.
+    // A stable UUID cursor survives restarts, changed labels and deleted clips.
+    // Stop on concurrent edits and release the archive lock between files.
+    fun compactLegacy(after: String, limit: Int = 32, idle: () -> Boolean): String? {
+        val snapshot = checkNotNull(state.value)
+        var cursor = after
+        var remaining = limit
+        for (clip in snapshot.clips.filter { it.id > after }.sortedBy { it.id }) {
+            synchronized(this) {
+                if (remaining == 0 || !idle() || state.value !== snapshot) return cursor
+                cursor = clip.id
+                if (clip.keepForever || !clip.pastRetention(now())) {
+                    try {
+                        if (pack(clip)) remaining--
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        // Keep going even if decryption or atomic replacement fails.
+                        // An unreadable file still counts toward the I/O budget.
+                        remaining--
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    private fun pack(clip: SoundClip): Boolean {
+        val size = clip.sampleCount * 2
+        val file = File(directory, "${clip.id}.sealed")
+        // A compact file including its seal is shorter than the old PCM.
+        // The authenticated payload, never this cheap hint, decides the format.
+        if (file.length() < size && !File(file.path + ".bak").exists()) return false
+        val audio = record(clip.id)
+        val packed = audio.open(
+            decode = { bytes ->
+                try {
+                    if (bytes.size == size) ClipAudio.packLegacy(bytes) else null
+                } finally { bytes.fill(0) }
+            }, legacy = { null }, clearLegacy = {}, empty = { null }
+        )
+        if (packed != null) {
+            try { audio.write(packed) } finally { packed.fill(0) }
+        }
+        return true
     }
 
     private fun pcm(clip: SoundClip): ShortArray = record(clip.id).open(
         decode = { bytes ->
             try {
-                val samples = ShortArray((clip.durationMs * SAMPLE_RATE / 1000).toInt())
-                require(samples.size * 2 == bytes.size)
-                ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(samples)
-                samples
+                ClipAudio.decode(bytes, clip.sampleCount)
             } finally { bytes.fill(0) }
         }, legacy = { null }, clearLegacy = {}, empty = { error("Audio unavailable") }
     )

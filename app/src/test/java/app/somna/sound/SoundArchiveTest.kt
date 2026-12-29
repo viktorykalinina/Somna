@@ -3,6 +3,8 @@ package app.somna.sound
 import app.somna.security.*
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.security.GeneralSecurityException
 import javax.crypto.KeyGenerator
 import org.junit.Assert.*
@@ -16,6 +18,7 @@ class SoundArchiveTest {
     private val now = System.currentTimeMillis()
     private val snippet = Snippet(now - 2_000, ShortArray(16_000) { (it % 31).toShort() }, 600, SoundHint.BURST)
     private var failIndex = false
+    private var failAudio: String? = null
     private var clock = now
     private var indexReads = 0
     private val directory get() = File(folder.root, SOUND_DIR)
@@ -27,7 +30,7 @@ class SoundArchiveTest {
                 return path.takeIf { it.exists() }?.readBytes()
             }
             override fun replace(data: ByteArray) {
-                if (failIndex && name == "index") throw IOException("full")
+                if ((failIndex && name == "index") || name == failAudio) throw IOException("full")
                 path.writeBytes(data)
             }
         }, RecordCipher { key })
@@ -63,6 +66,83 @@ class SoundArchiveTest {
         assertTrue(archive().read().clips.isEmpty())
         assertEquals("preserve", index.readText())
         assertEquals("audio", audio.readText())
+    }
+
+    // Install the exact encrypted payload used before audio compression.
+    private fun legacy(id: String, samples: ShortArray = snippet.pcm): File {
+        val bytes = ByteArray(samples.size * 2)
+        ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().put(samples)
+        return File(directory, "$id.sealed").apply {
+            writeBytes(RecordCipher { key }.encrypt("$SOUND_DIR/$id", bytes))
+        }
+    }
+
+    @Test fun legacyPackingPreservesEverySampleAndLeavesTheVerifiedIndexUntouched() {
+        val vault = archive()
+        val id = vault.add(now, snippet).clips.single().id
+        vault.keep(id, true)
+        vault.review(id, SoundKind.SNORE)
+        val audio = legacy(id)
+        val original = audio.readBytes()
+        val index = File(directory, "index.sealed")
+        val metadata = index.readBytes()
+        clock += 2 * SOUND_RETENTION_MS
+        val reopened = archive()
+        val catalog = reopened.read()
+        assertArrayEquals(snippet.pcm, reopened.samples(id))
+        assertEquals("", reopened.compactLegacy("") { false })
+        assertArrayEquals(original, audio.readBytes())
+        assertNull(reopened.compactLegacy("") { true })
+        val compressed = audio.readBytes()
+        assertTrue(compressed.size < original.size)
+        assertArrayEquals(metadata, index.readBytes())
+        assertEquals(catalog, archive().read())
+        assertArrayEquals(snippet.pcm, archive().samples(id))
+        assertNull(reopened.compactLegacy("") { true })
+        assertArrayEquals(compressed, audio.readBytes())
+        assertTrue(archive().keep(id, false).clips.isEmpty())
+        assertFalse(audio.exists())
+    }
+
+    @Test fun legacyBatchesAdvancePastCorruptionNoiseAndFailedWritesAcrossRestarts() {
+        val vault = archive()
+        repeat(4) { vault.add(now, snippet) }
+        val ids = vault.read().clips.map { it.id }.sorted()
+        val noise = ShortArray(snippet.pcm.size)
+        val random = kotlin.random.Random(4242)
+        for (i in noise.indices) noise[i] = random.nextInt().toShort()
+        val broken = legacy(ids[0])
+        broken.writeBytes(broken.readBytes().apply { this[lastIndex] = (last().toInt() xor 1).toByte() })
+        val noisy = legacy(ids[1], noise)
+        val blocked = legacy(ids[2])
+        failAudio = ids[2]
+        val valid = legacy(ids[3])
+        val originals = listOf(broken, noisy, blocked, valid).map { it.readBytes() }
+        val cursor = vault.compactLegacy("", limit = 3) { true }
+        assertEquals(ids[2], cursor)
+        val reopened = archive()
+        reopened.read()
+        assertNull(reopened.compactLegacy(checkNotNull(cursor), limit = 1) { true })
+        listOf(broken, noisy, blocked).forEachIndexed { i, file ->
+            assertArrayEquals(originals[i], file.readBytes())
+        }
+        assertTrue(valid.length() < originals.last().size)
+        assertThrows(GeneralSecurityException::class.java) { reopened.samples(ids[0]) }
+        assertArrayEquals(noise, reopened.samples(ids[1]))
+        assertArrayEquals(snippet.pcm, reopened.samples(ids[2]))
+        assertArrayEquals(snippet.pcm, reopened.samples(ids[3]))
+    }
+
+    @Test fun interruptedCompactionCannotResurrectDeletedAudio() {
+        val vault = archive()
+        val id = vault.add(now, snippet).clips.single().id
+        val audio = legacy(id)
+        assertEquals("", vault.compactLegacy("") {
+            vault.delete(id)
+            true
+        })
+        assertFalse(audio.exists())
+        assertTrue(archive().read().clips.isEmpty())
     }
 
     @Test fun expiryRemovesOnlyTemporaryAudioAndUnpinningOldAudioRemovesItImmediately() {

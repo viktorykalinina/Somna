@@ -12,8 +12,8 @@ android {
         applicationId = "app.somna"
         minSdk = 28
         targetSdk = 36
-        versionCode = 14
-        versionName = "1.9.1"
+        versionCode = 16
+        versionName = "1.9.2"
     }
     val keys = file(System.getProperty("user.home") + "/.android/somna")
     val hasSigningKey = keys.resolve("app.p12").isFile && keys.resolve("key.pass").isFile
@@ -60,4 +60,5 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.6.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("junit:junit:4.13.2")
 }

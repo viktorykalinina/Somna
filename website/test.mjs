@@ -51,7 +51,7 @@ for(const lang of ['ru','en']){
     assert.doesNotMatch(page==='invite/' ? s.replace(script,'') : s,/<form|<script|mailto:|\b[\w.-]+@[\w.-]+\.[a-z]+|\/Users\/|client_secret|[Ёё]|—/)
     assert.match(s,/Somna/)
     assert.match(s,/<title>[^<]*Somna Free[^<]*<\/title>/)
-    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.9.1'),path+' version')
+    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.9.2'),path+' version')
     assert.ok(s.includes('href="https://github.com/viktorykalinina/Somna/releases/latest"'))
     const addr = new URL(path,base)
     html.set(addr.pathname,s)
@@ -63,8 +63,8 @@ for(const lang of ['ru','en']){
     if(page==='privacy/' || page==='guide/') {
       const sound = s.match(/<section id="sounds">([\s\S]*?)<\/section>/)?.[1]
       const soundText = lang==='ru'
-        ? ['12 часов','15 секунд','30 суток','23:00','07:00','Автозапись','микрофон выключен','Сохранить навсегда','Сохраненные','за все даты','после подтверждения']
-        : ['12 hours','15 seconds','30 days','23:00','07:00','Automatic recording','microphone stays off','Keep forever','Saved','across all dates','you confirm']
+        ? ['12 часов','15 секунд','30 суток','23:00','07:00','Автозапись','микрофон выключен','Сохранить навсегда','Сохраненные','за все даты','после подтверждения','Android 10','Opus','с потерями','без потерь']
+        : ['12 hours','15 seconds','30 days','23:00','07:00','Automatic recording','microphone stays off','Keep forever','Saved','across all dates','you confirm','Android 10','Opus','lossy','lossless']
       for(const label of soundText) assert.ok(sound?.includes(label),path+' sound information '+label)
       assert.doesNotMatch(sound,/180|7 суток|7 days|только вручную|only after you manually/)
       if(page==='guide/') {

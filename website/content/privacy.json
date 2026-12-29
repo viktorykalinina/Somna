@@ -3,7 +3,7 @@
     {
       "title": "Как работает Somna",
       "paragraphs": [
-        "Somna Free 1.9.1 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
+        "Somna Free 1.9.2 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
         "Вы сами решаете, разрешать ли доступ к истории использования телефона и Health Connect, записывать ли звуки, синхронизировать ли дневник и делиться ли итогами. Каждую функцию можно отключить отдельно."
       ]
     },
@@ -32,6 +32,7 @@
         "Пока расписание активно, Somna показывает постоянное уведомление. В ожидании микрофон выключен. «Стоп» в приложении или уведомлении отключает запись и расписание. Если система остановила приложение, вы убрали его из недавних или перезагрузили телефон, включенное расписание возобновится при открытии Somna.",
         "Somna обрабатывает звук на телефоне и сохраняет отдельные фрагменты до 15 секунд без длительной тишины. Вместе с ними хранятся время записи и сеанса, длительность, время звучания и категория звука. Эти данные нужны для прослушивания фрагментов и подсчета времени храпа по вашим отметкам.",
         "Фрагменты, метки и статистика храпа остаются только на телефоне. Сохраненные данные зашифрованы с помощью AES-GCM. Somna не передает их на Google Диск, в файлы дневника или общие итоги.",
+        "Somna сжимает звук на телефоне перед шифрованием. На Android 10 и новее Somna использует сжатие с потерями для новых записей, если телефон поддерживает Opus. Для старых записей текущего архива и при недоступности Opus Somna использует только сжатие без потерь. Перед заменой старой записи приложение проверяет, что звук после распаковки полностью совпадает с исходным.",
         "По умолчанию каждый фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.",
         "Нажмите «Сохранить навсегда» у любого фрагмента, чтобы исключить его из автоматической очистки. Фильтр «Сохраненные» покажет такие записи за все даты. При отмене сохранения действует исходный срок. Если он уже истек, фрагмент будет удален сразу после подтверждения.",
         "В «Звуках» можно удалить отдельный фрагмент или весь текущий архив вместе с метками. При очистке данных или удалении приложения будут удалены и бессрочно сохраненные записи. Восстановить их из облака нельзя.",
@@ -120,7 +121,7 @@
     {
       "title": "How Somna works",
       "paragraphs": [
-        "Somna Free 1.9.1 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
+        "Somna Free 1.9.2 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
         "You decide separately whether to grant usage access, connect Health Connect, record sounds, sync your diary or share your totals. You can turn off each feature independently."
       ]
     },
@@ -149,6 +150,7 @@
         "Somna displays a persistent notification while the schedule is active. The microphone stays off while waiting. Tap Stop in Somna or the notification to disable both recording and the schedule. If Android stops the app, you remove it from recent apps or you restart the phone, an enabled schedule resumes when you reopen Somna.",
         "Somna processes audio on your phone and saves clips up to 15 seconds long, leaving out long silences. It saves clip and session times, duration, audible time and sound category. This lets you play clips and total the time you marked as snoring.",
         "Clips, labels and snoring statistics stay only on your phone. Saved data is encrypted using AES-GCM. Somna excludes it from Google Drive, diary files and shared totals.",
+        "Somna compresses audio on your phone before encryption. On Android 10 and later, it uses lossy Opus compression for new clips when supported. Somna uses only lossless compression for older clips in the current archive or when Opus is unavailable. Before replacing an older clip, Somna checks that the decompressed audio matches the original exactly.",
         "By default each clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.",
         "Tap Keep forever on any clip to exclude it from automatic cleanup. The Saved filter shows these clips across all dates. If you undo this choice, the original expiry still applies. If the clip has already expired, it is deleted as soon as you confirm.",
         "In Sounds you can delete one clip or the entire current archive, including labels. Clearing app data or uninstalling Somna also deletes clips marked Keep forever. You cannot restore them from the cloud.",

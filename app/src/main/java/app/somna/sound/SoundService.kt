@@ -337,14 +337,8 @@ class SoundService : Service() {
         if (size <= 0 || manager.isMicrophoneMute) return R.string.sound_unavailable
         val recorder = AudioRecord(MediaRecorder.AudioSource.MIC, SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT, maxOf(size, SAMPLE_RATE * 4))
-        var storageError = false
-        val detector = SoundDetector { clip ->
-            try {
-                archive.add(session, clip)
-            } catch (_: Exception) {
-                storageError = true
-            } finally { clip.pcm.fill(0) }
-        }
+        val writer = ClipWriter { archive.add(session, it) }
+        val detector = SoundDetector(writer::submit)
         val samples = ShortArray(FRAME_SIZE)
         var message: Int? = null
         try {
@@ -356,7 +350,7 @@ class SoundService : Service() {
             var filled = 0
             var lastFrame = started
             var checked = started
-            while (!stopped.get() && !storageError) {
+            while (!stopped.get() && !writer.failed) {
                 val now = SystemClock.elapsedRealtime()
                 if (period != null && System.currentTimeMillis() !in period) break
                 if (now - started >= MAX_SESSION_MS) {
@@ -385,9 +379,10 @@ class SoundService : Service() {
             samples.fill(0)
             runCatching { recorder.stop() }
             recorder.release()
-            if (!storageError) detector.finish()
-            if (runCatching { archive.end(session) }.isFailure) storageError = true
+            detector.finish()
+            writer.drain()
+            if (runCatching { archive.end(session) }.isFailure) message = R.string.sound_storage
         }
-        return if (storageError) R.string.sound_storage else message
+        return if (writer.failed) R.string.sound_storage else message
     }
 }

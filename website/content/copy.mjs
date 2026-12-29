@@ -51,6 +51,7 @@ export const copy = {
         'Пока действует расписание, на телефоне видно постоянное уведомление. В ожидании микрофон выключен. Когда наступает время записи, Somna автоматически выделяет фрагменты до 15 секунд и пропускает длительную тишину. Экран можно выключить. В режиме энергосбережения Android может задержать начало.',
         'В конце интервала микрофон выключается до следующего сеанса. «Стоп» в приложении или уведомлении отключает и запись, и расписание. Если Android остановил Somna, вы убрали ее из списка недавних приложений или перезагрузили телефон, откройте Somna для восстановления включенного расписания.',
         'После остановки откройте дату окончания сеанса. Прослушайте фрагмент и выберите категорию звука. В статистику храпа за день и 7 дней входит только время звучания в сохраненных фрагментах, которые вы отметили как «Храп». Somna не переносит их на всю ночь и не меняет длительность сна.',
+        'Somna автоматически экономит место. На Android 10 и новее Somna может сжимать новые фрагменты с потерями качества в формате Opus. Если Opus недоступен, приложение использует сжатие без потерь или оставляет исходный звук. Старые записи текущего архива Somna постепенно сжимает в фоне без потерь. Метки и сроки хранения сохраняются.',
         'По умолчанию каждый фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.',
         'Нажмите «Сохранить навсегда» у любого фрагмента, чтобы исключить его из автоматической очистки. Фильтр «Сохраненные» покажет такие записи за все даты. При отмене сохранения действует исходный срок. Если он уже истек, фрагмент будет удален сразу после подтверждения.',
         'Somna хранит записи в зашифрованном виде только на телефоне. В «Звуках» можно удалить отдельный фрагмент или весь текущий архив вместе с метками. При очистке данных или удалении приложения будут удалены и бессрочно сохраненные записи. Восстановить их из облака нельзя.',
@@ -75,7 +76,7 @@ export const copy = {
         ['https://pubmed.ncbi.nlm.nih.gov/39603689/', 'Исследование регулярности сна у взрослых 40-79 лет']
       ]},
       {id:'widgets', title:'Как добавить виджет', paragraphs:[
-        'В Somna Free 1.9.1 откройте «Настройки», найдите «Виджеты» и выберите виджет. Подтвердите добавление на главный экран. Если телефон не поддерживает добавление из приложения, нажмите и удерживайте свободное место на главном экране, откройте список виджетов и найдите Somna.',
+        'В Somna Free 1.9.2 откройте «Настройки», найдите «Виджеты» и выберите виджет. Подтвердите добавление на главный экран. Если телефон не поддерживает добавление из приложения, нажмите и удерживайте свободное место на главном экране, откройте список виджетов и найдите Somna.',
         '«Сон сегодня» показывает подтвержденную длительность сна и вашу норму на сегодня. Нажмите на виджет, чтобы открыть историю сна.',
         '«Моя неделя» показывает график за текущую неделю. Она начинается с понедельника или воскресенья по вашему выбору в настройках. Среднее учитывает только отмеченные дни, включая дни с отметкой «Сна не было». Нажмите на виджет, чтобы открыть статистику.',
         'В разделе «Форма образца» выберите исходные пропорции, широкий, квадратный или высокий вид. Это меняет только образец. На главном экране удерживайте виджет и потяните рамку по горизонтали или вертикали. Доступные размеры зависят от приложения рабочего стола.',
@@ -114,7 +115,7 @@ export const copy = {
     ],
     termsSections: [
       {title:'Для чего нужна Somna', paragraphs:[
-        'Somna Free 1.9.1 - личный дневник сна для Android 9 и новее. Для смены языка откройте «Настройки» и нажмите на глобус вверху. Доступны русский, английский, испанский, португальский, французский, немецкий, вьетнамский и упрощенный китайский. Можно выбрать язык телефона или найти язык по названию. Приложение помогает записывать сон, просматривать статистику и сравнивать длительность сна с выбранной нормой. Сайт содержит описание приложения и инструкции.',
+        'Somna Free 1.9.2 - личный дневник сна для Android 9 и новее. Для смены языка откройте «Настройки» и нажмите на глобус вверху. Доступны русский, английский, испанский, португальский, французский, немецкий, вьетнамский и упрощенный китайский. Можно выбрать язык телефона или найти язык по названию. Приложение помогает записывать сон, просматривать статистику и сравнивать длительность сна с выбранной нормой. Сайт содержит описание приложения и инструкции.',
         'Паузы в использовании телефона, записи с часов и расчет нормы дают ориентир. Проверяйте предложенные периоды и исправляйте ошибки. Приложение не предназначено для диагностики или лечения.'
       ]},
       {title:'Доступ и хранение', paragraphs:[
@@ -184,6 +185,7 @@ export const copy = {
         'A persistent notification shows when the schedule is active. The microphone stays off while waiting. At the scheduled time, Somna automatically saves clips of up to 15 seconds, skipping long silences. The screen can be off. Android power saving can delay the start.',
         'The microphone turns off at the end of the interval until the next session. Tap Stop in Somna or the notification to turn off both recording and the schedule. If Android stops Somna, you remove it from recent apps or you restart your phone, reopen Somna to resume an enabled schedule.',
         'After you stop recording, open the date the session ended. Play a clip and select its sound category. Daily and 7-day snoring totals count only audible time in saved clips you marked Snoring. Somna does not extrapolate to the whole night or change your sleep duration.',
+        'Somna saves space automatically. On Android 10 and later, Somna uses lossy Opus compression for new clips when the phone supports it. Otherwise it uses lossless compression or keeps the original audio. Somna uses only lossless compression for older clips and processes them in the background, a few at a time. Labels and retention periods stay the same.',
         'By default each clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.',
         'Tap Keep forever on any clip to exclude it from automatic cleanup. The Saved filter shows these clips across all dates. If you undo this choice, the original expiry still applies. If the clip has already expired, it is deleted as soon as you confirm.',
         'Somna stores encrypted recordings only on your phone. In Sounds you can delete one clip or the entire current archive, including labels. Clearing app data or uninstalling Somna also deletes clips marked Keep forever. You cannot restore them from the cloud.',
@@ -208,7 +210,7 @@ export const copy = {
         ['https://pubmed.ncbi.nlm.nih.gov/39603689/', 'Study of sleep regularity in adults aged 40 to 79']
       ]},
       {id:'widgets', title:'Add a home screen widget', paragraphs:[
-        'In Somna Free 1.9.1, open Settings, find Widgets, choose a widget and confirm you want to add it to your home screen. If your phone does not support adding widgets from an app, touch and hold an empty space on the home screen, open the widget list and find Somna.',
+        'In Somna Free 1.9.2, open Settings, find Widgets, choose a widget and confirm you want to add it to your home screen. If your phone does not support adding widgets from an app, touch and hold an empty space on the home screen, open the widget list and find Somna.',
         'Sleep today shows how much sleep you recorded today and your goal for the day. Tap it to open Sleep history.',
         'My week shows the current week starting on the day you chose in Settings. The average includes only recorded days, including days marked No sleep. Tap the widget to open Statistics.',
         'Under Preview shape, try Default, Wide, Square or Tall. This changes the preview only. On your home screen, touch and hold the widget and drag its edges horizontally or vertically. Available sizes depend on your launcher.',
@@ -247,7 +249,7 @@ export const copy = {
     ],
     termsSections: [
       {title:'Purpose of Somna',paragraphs:[
-        'Somna Free 1.9.1 is a personal sleep diary for Android 9 and later. Tap the globe at the top of Settings to follow your phone or search for a language. Choose English, Russian, Spanish, Portuguese, French, German, Vietnamese or Simplified Chinese. It helps you record sleep, review statistics and compare your sleep duration with a chosen goal. This site provides information and instructions for the app.',
+        'Somna Free 1.9.2 is a personal sleep diary for Android 9 and later. Tap the globe at the top of Settings to follow your phone or search for a language. Choose English, Russian, Spanish, Portuguese, French, German, Vietnamese or Simplified Chinese. It helps you record sleep, review statistics and compare your sleep duration with a chosen goal. This site provides information and instructions for the app.',
         'Screen activity, watch records and the goal calculator provide estimates. Review the suggested periods and correct any mistakes. Somna is not intended to diagnose or treat medical conditions.'
       ]},
       {title:'Access and storage',paragraphs:[
