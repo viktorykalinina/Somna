@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.somna.R
 import app.somna.data.Group
+import app.somna.data.Journal
 import app.somna.data.Part
 import app.somna.watch.WatchMatch
 import app.somna.watch.WatchSpan
@@ -26,10 +27,17 @@ import app.somna.watch.WatchSteps
 import java.time.LocalDate
 import java.time.ZoneId
 
+internal fun Journal.watchDate(record: WatchSession): LocalDate = record.wakeDate(this)
+
 // Only intervals explicitly accepted as diary entries are saved. Sleep stages
 // already mark sleep onset, so there is no second default latency.
 internal fun WatchSession.asSleep(): Group = Group(
-    "watch-$id", null, asleep.map { Part(it.start, it.end, delay = 0, selected = true) }, false
+    "watch-$id", null, asleep.mapIndexed { index, span ->
+        // A single flight must not produce a time-zone jump in each stage.
+        val endOffset = if (index == asleep.lastIndex) wakeOffset else onsetOffset
+        Part(span.start, span.end, delay = 0, selected = true,
+            startZone = onsetOffset?.id, endZone = endOffset?.id)
+    }, false
 )
 
 internal fun WatchSession.intersects(group: Group): Boolean = group.parts.any { part ->
@@ -49,6 +57,8 @@ internal fun WatchSuggestion(
     val chosen = remember(match, kept) { match.keeping(kept) }
     val duration = chosen.sumOf { it.end - it.start }
     val hasWakes = match.possibleWakes.isNotEmpty()
+    val onsetZone = proposal.onsetOffset ?: zone
+    val wakeZone = proposal.wakeOffset ?: zone
     val overlaps = match.available != proposal.asleep
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -56,7 +66,7 @@ internal fun WatchSuggestion(
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(proposal.label?.resolve(LocalContext.current) ?: proposal.source, fontWeight = FontWeight.SemiBold)
-                Hint(periodLabel(proposal.start, proposal.end, day, zone))
+                Hint(periodLabel(proposal.start, proposal.end, day, onsetZone, wakeZone))
             }
         }
         if (match.available.isEmpty()) {
@@ -84,7 +94,7 @@ internal fun WatchSuggestion(
                         }, verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(exclude, null, Modifier.size(48.dp))
                             Column {
-                                Text(periodLabel(span.start, span.end, day, zone))
+                                Text(periodLabel(span.start, span.end, day, onsetZone))
                                 Hint(stringResource(R.string.watch_exclude_wake))
                             }
                         }
@@ -93,8 +103,9 @@ internal fun WatchSuggestion(
                 }
                 Text(stringResource(R.string.health_suggestion_summary, duration.lengthText(), chosen.size),
                     fontWeight = FontWeight.SemiBold, color = Violet)
-                chosen.forEach {
-                    Text(periodLabel(it.start, it.end, day, zone))
+                chosen.forEachIndexed { index, span ->
+                    val finish = if (index == chosen.lastIndex) wakeZone else onsetZone
+                    Text(periodLabel(span.start, span.end, day, onsetZone, finish))
                 }
                 if (overlaps) Hint(stringResource(R.string.health_overlap))
                 Hint(stringResource(R.string.health_sleep_onset))

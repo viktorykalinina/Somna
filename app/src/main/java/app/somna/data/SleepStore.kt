@@ -9,6 +9,7 @@ import app.somna.sharing.SharingSync
 import app.somna.progressfile.ProgressFiles
 import java.io.File
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,9 +41,10 @@ object SleepStore {
         )
         // Drop answers collected in older versions before exposing the diary.
         // The profile timestamp and previously applied goals are preserved.
-        if (rewrite) vault.write(result.encode().toByteArray())
-        data.value = result
-        return result
+        val anchored = result.anchorLegacy(ZoneId.systemDefault())
+        if (rewrite || anchored !== result) vault.write(anchored.encode().toByteArray())
+        data.value = anchored
+        return anchored
     }
 
     private fun write(context: Context, diary: Diary) {
@@ -76,7 +78,10 @@ object SleepStore {
         }
     }
 
-    suspend fun record(context: Context, spans: List<ScreenSpan>) = update(context) { it.addSpans(spans) }
+    suspend fun record(context: Context, spans: List<ScreenSpan>) = update(context) { diary ->
+        val clock = TravelClock.observe(context)
+        diary.addSpans(spans.map(clock::annotate))
+    }
 
     suspend fun save(context: Context, original: List<Group>, draft: List<Group>,
                      validate: (Diary) -> Unit = {}) = update(context) {
@@ -121,7 +126,7 @@ object SleepStore {
         val incoming = Diary.decode(remote)
         mutex.withLock {
             val old = load(context)
-            val next = old.merged(incoming)
+            val next = old.merged(incoming).anchorLegacy(ZoneId.systemDefault())
             if (next != old) write(context, next)
             next.encode()
         }

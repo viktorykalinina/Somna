@@ -80,3 +80,18 @@ internal fun List<Period>.chartCeilingHours(average: Boolean): Int? {
     }.maxOrNull() ?: return null
     return ceil(peak / HOUR.toDouble() * 1.1 / 4).toInt().coerceAtLeast(1) * 4
 }
+
+internal class HistoryWeeks(private val today: LocalDate, weekStart: Int) {
+    private val earliest = LocalDate.of(1900, 1, 1)
+    private val first = earliest.with(TemporalAdjusters.previousOrSame(DayOfWeek.of(weekStart)))
+    val count = page(today) + 1
+
+    fun page(day: LocalDate) =
+        ((minOf(day, today).toEpochDay() - first.toEpochDay()).coerceAtLeast(0L) / 7).toInt()
+
+    fun move(selected: LocalDate, target: Int): LocalDate {
+        val day = selected.coerceIn(earliest, today)
+        val shift = target.coerceIn(0, count - 1) - page(day)
+        return day.plusWeeks(shift.toLong()).coerceIn(earliest, today)
+    }
+}

@@ -1,0 +1,10 @@
+<resources>
+    <string name="sky_north">With no location, north is up. Location adjusts the tilt of the Moon.</string>
+    <string name="sky_local">The tilt of the Moon uses your current approximate location, including for past dates.</string>
+    <string name="sky_privacy">Somna uses the location on this phone only, without saving or sharing it. The phase is available without permission.</string>
+    <string name="sky_use">Use approximate location</string>
+    <string name="sky_wait">Getting location…</string>
+    <string name="sky_denied">Location access is off. You can enable it in app permissions.</string>
+    <string name="sky_unavailable">Location unavailable. Check device location settings or try again later.</string>
+    <string name="sky_settings">App permissions</string>
+</resources>

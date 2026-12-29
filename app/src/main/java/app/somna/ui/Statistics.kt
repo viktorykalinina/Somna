@@ -20,7 +20,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -47,7 +46,6 @@ fun Statistics(journal: Journal, today: LocalDate, open: (LocalDate) -> Unit) {
     var choice by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     val day = historyDate(choice, today)
     var selected by rememberSaveable(journal.diary.weekStart.day) { mutableIntStateOf(-1) }
-    val context = LocalContext.current
     val periods = remember(mode, day, journal, today) { journal.chartPeriods(mode, day, today) }
     val summary = periods.chartSummary(selected, today)
     val averageMode = average && mode != 0
@@ -62,10 +60,15 @@ fun Statistics(journal: Journal, today: LocalDate, open: (LocalDate) -> Unit) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Title(stringResource(R.string.journal_statistics)) {
-                IconButton({
-                    if (section == 1) context.datePicker(routineEnd, latest) { routineChoice = historyChoice(it, latest) }
-                    else context.datePicker(day, today) { choice = historyChoice(it, today); selected = -1 }
-                },
+                val choose = rememberDatePicker(if (section == 1) routineEnd else day,
+                    if (section == 1) latest else today) {
+                    if (section == 1) routineChoice = historyChoice(it, latest)
+                    else {
+                        choice = historyChoice(it, today)
+                        selected = -1
+                    }
+                }
+                IconButton(choose,
                     Modifier.background(PanelColor, CircleShape)) { Icon(Icons.Rounded.CalendarMonth, stringResource(R.string.journal_choose_date)) }
             }
             Switcher(listOf(stringResource(R.string.journal_my_sleep), stringResource(R.string.routine_tab),

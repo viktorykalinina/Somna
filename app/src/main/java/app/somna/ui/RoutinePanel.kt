@@ -57,7 +57,8 @@ private fun PairValues(left: Int, a: String, right: Int, b: String) {
 }
 
 @Composable
-internal fun ContinuityPanel(row: SleepDay, zone: ZoneId) {
+internal fun ContinuityPanel(row: SleepDay, journal: Journal) {
+    val zone = journal.localZone(row.daily.day)
     val first = row.main.firstOrNull() ?: return
     val last = row.main.last()
     Panel {
@@ -65,7 +66,7 @@ internal fun ContinuityPanel(row: SleepDay, zone: ZoneId) {
             Section(stringResource(R.string.routine_continuity), Modifier.weight(1f))
             RoutineHelp()
         }
-        PairValues(R.string.routine_onset, first.start.clock(zone), R.string.routine_wake, last.end.clock(zone))
+        PairValues(R.string.routine_onset, first.start.clock(journal.onsetZone(first)), R.string.routine_wake, last.end.clock(journal.wakeZone(last)))
         PairValues(R.string.routine_main, row.mainTotal.lengthText(), R.string.routine_other, row.napTotal.lengthText())
         HorizontalDivider(color = Soft)
         Row {
@@ -153,7 +154,7 @@ internal fun RoutinePanel(journal: Journal, end: LocalDate, latest: LocalDate, p
                 if (r.recorded > 0) Hint(stringResource(R.string.routine_range, r.inRange, r.recorded), color = Violet)
             }
         }
-        item { RoutineChart(r, journal.zone, open) }
+        item { RoutineChart(r, journal, open) }
         item {
             Panel {
                 Section(stringResource(R.string.routine_debt))
@@ -176,7 +177,7 @@ internal fun RoutinePanel(journal: Journal, end: LocalDate, latest: LocalDate, p
 }
 
 @Composable
-private fun RoutineChart(r: SleepRoutine, zone: ZoneId, open: (LocalDate) -> Unit) {
+private fun RoutineChart(r: SleepRoutine, journal: Journal, open: (LocalDate) -> Unit) {
     val primary = Violet
     val other = if (Dark) Color(0xFFFFCD77) else Color(0xFFBE7309)
     val track = Mist
@@ -208,7 +209,7 @@ private fun RoutineChart(r: SleepRoutine, zone: ZoneId, open: (LocalDate) -> Uni
                     }
                     for (sleep in daily.sleeps) {
                         val color = if (sleep in row.main) primary else other
-                        for (part in sleep.clockBars(zone)) {
+                        for (part in sleep.clockBars(journal.wakeZone(sleep))) {
                             bar(part.start / (24f * HOUR), part.end / (24f * HOUR), color)
                         }
                     }

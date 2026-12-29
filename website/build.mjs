@@ -22,7 +22,7 @@ const nsf = 'National Sleep Foundation (NSF)'
 const accessible = p => escape(p)
   .replace(google, url('https://developers.google.com/terms/api-services-user-data-policy',google))
   .replace(nsf, url('https://doi.org/10.1016/j.sleh.2014.12.010', nsf))
-const policyIds = ['overview','diary','local','sounds','screen','health','drive','sharing','connections','google','storage','manage','delete']
+const policyIds = ['overview','diary','moon','local','sounds','screen','health','drive','sharing','connections','google','storage','manage','delete']
 function render(lang, page) {
   const t = copy[lang], path = route(lang, page)
   const root = '../'.repeat(path.split('/').length-1) || './'

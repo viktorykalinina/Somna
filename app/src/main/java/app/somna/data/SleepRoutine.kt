@@ -79,7 +79,7 @@ internal fun Journal.sleepDay(daily: Daily): SleepDay {
     val main = blocks.filter { group ->
         val total = group.sumOf { it.duration }
         total >= 3 * HOUR || total >= 30 * MINUTE && group.any {
-            it.start.local(zone).hour !in 8..19 || it.end.day(zone) != it.start.day(zone)
+            it.start.local(onsetZone(it)).hour !in 8..19 || it.end.day(wakeZone(it)) != it.start.day(onsetZone(it))
         }
     }.maxByOrNull { group -> group.sumOf { it.duration } }
     return SleepDay(daily, main.orEmpty(), blocks.filterNot { it === main }.flatten())
@@ -136,12 +136,17 @@ private fun clockShift(a: Long, b: Long, zone: ZoneId): Long {
 
 internal fun Journal.sleepRoutine(end: LocalDate): SleepRoutine {
     val rows = period(end.minusDays(6), end).days.map(::sleepDay)
-    fun boundary(date: LocalDate) = date.atTime(20, 0).atZone(zone).toInstant().toEpochMilli()
+    fun boundary(date: LocalDate, local: ZoneId) = date.atTime(20, 0).atZone(local).toInstant().toEpochMilli()
     var clockChange = false
-    val frames = rows.map { row ->
+    val zones = rows.map { localZone(it.daily.day) }
+    val frames = rows.mapIndexed { i, row ->
         val date = row.daily.day
-        val start = boundary(date.minusDays(1))
-        if (boundary(date) - start != DAY) {
+        val local = zones[i]
+        val start = boundary(date.minusDays(1), local)
+        // A flight does not represent an irregular night. Never align two
+        // different local clocks as though they were one continuous day.
+        val travel = confirmedEntries(date).any { entry -> entry.parts.any { it.selected } && entry.inTransit(zone) }
+        if (travel || boundary(date, local) - start != DAY) {
             clockChange = true
             null
         } else if (!row.daily.recorded) null else confirmedSleep.since(start)
@@ -154,14 +159,19 @@ internal fun Journal.sleepRoutine(end: LocalDate): SleepRoutine {
     for (i in 1..rows.lastIndex) {
         val a = frames[i-1] ?: continue
         val b = frames[i] ?: continue
+        val anchor = rows[i].daily.day.atStartOfDay(zones[i]).toInstant()
+        if (zones[i-1].rules.getOffset(anchor) != zones[i].rules.getOffset(anchor)) {
+            clockChange = true
+            continue
+        }
         if (a.isNotEmpty() || b.isNotEmpty()) anySleep = true
         pairs++
         different += mismatch(a, b)
         val x = rows[i-1].main
         val y = rows[i].main
         if (x.isNotEmpty() && y.isNotEmpty()) {
-            onsets += clockShift(x.first().start, y.first().start, zone)
-            wakes += clockShift(x.last().end, y.last().end, zone)
+            onsets += clockShift(x.first().start, y.first().start, zones[i])
+            wakes += clockShift(x.last().end, y.last().end, zones[i])
         }
     }
     // Phillips et al., 2017. Do not turn a week of wakefulness into a perfect score.

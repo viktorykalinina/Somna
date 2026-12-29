@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Zeitzone</string>
+    <string name="flight_search">Stadt oder UTC-Abstand</string>
+    <string name="flight_empty">Keine Zeitzone gefunden</string>
+    <string name="flight_phone">Zeitzone des Telefons</string>
+    <string name="flight_instant">Zeitpunkt und Dauer beibehalten</string>
+    <string name="flight_wall">Ortszeit beibehalten</string>
+    <string name="flight_gap">Diese Uhrzeit wird bei der Zeitumstellung übersprungen. Wähle eine andere Zeit.</string>
+    <string name="flight_fold">Diese Uhrzeit kommt zweimal vor. Wähle den UTC-Abstand.</string>
+</resources>

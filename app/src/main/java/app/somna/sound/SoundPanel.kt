@@ -341,7 +341,7 @@ private fun SnoreSummary(data: SoundCatalog, date: LocalDate, zone: ZoneId) {
 private fun ClipRow(clip: SoundClip, zone: ZoneId, ready: Boolean,
                     playing: Boolean, canKeep: Boolean, keep: () -> Unit,
                     play: () -> Unit, edit: () -> Unit, delete: () -> Unit) {
-    val stamp = DateTimeFormatter.ofPattern(if (clip.keepForever) "dd.MM.yyyy HH:mm:ss" else "dd.MM HH:mm:ss", Locale.ROOT).withZone(zone)
+    val stamp = DateTimeFormatter.ofPattern(if (clip.keepForever) "dd.MM.yyyy HH:mm:ss" else "dd.MM HH:mm:ss", Locale.ROOT).withZone(clip.recordedZone(zone))
     Panel {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(play, Modifier.background(Mist, CircleShape), enabled = ready) {

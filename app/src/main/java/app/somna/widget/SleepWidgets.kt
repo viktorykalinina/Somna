@@ -26,16 +26,24 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-class TodayWidget : SleepWidget()
-class WeekWidget : SleepWidget()
+class TodayWidget : SleepWidget(WidgetKind.TODAY)
+class WeekWidget : SleepWidget(WidgetKind.WEEK)
 
-abstract class SleepWidget : AppWidgetProvider() {
+abstract class SleepWidget internal constructor(private val kind: WidgetKind) : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == WidgetPins.PINNED) {
+            WidgetPins.acknowledged.value = intent.getStringExtra(WidgetPins.TOKEN) ?: return
+            // Reconcile the newly bound instance even on launchers omitting onUpdate.
+            SleepWidgets.refresh(context, goAsync())
+        } else super.onReceive(context, intent)
+    }
+
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        SleepWidgets.refresh(context, goAsync())
+        SleepWidgets.refresh(context, goAsync(), ids.map { it to kind })
     }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
-        SleepWidgets.refresh(context, goAsync())
+        SleepWidgets.refresh(context, goAsync(), listOf(id to kind))
     }
 }
 
@@ -59,13 +67,14 @@ internal object SleepWidgets {
         WidgetKind.WEEK -> WeekWidget::class.java
     })
 
-    fun refresh(context: Context, pending: BroadcastReceiver.PendingResult? = null) {
+    fun refresh(context: Context, pending: BroadcastReceiver.PendingResult? = null,
+                requested: List<Pair<Int, WidgetKind>>? = null) {
         val app = context.applicationContext
         scope.launch {
             try {
                 // Always read the latest snapshot inside the lock. A delayed
                 // periodic refresh cannot overwrite a subsequent local save.
-                lock.withLock { update(app) }
+                lock.withLock { update(app, requested) }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -76,9 +85,11 @@ internal object SleepWidgets {
         }
     }
 
-    private suspend fun update(app: Context) {
+    private suspend fun update(app: Context, requested: List<Pair<Int, WidgetKind>>?) {
         val manager = AppWidgetManager.getInstance(app) ?: return
-        val widgets = WidgetKind.entries.flatMap { kind ->
+        // Use the IDs supplied by Android immediately. While the launcher is
+        // pinning, enumerating all bound instances can miss the new one.
+        val widgets = requested ?: WidgetKind.entries.flatMap { kind ->
             manager.getAppWidgetIds(provider(app, kind)).map { id -> id to kind }
         }
         if (widgets.isEmpty()) return
@@ -118,10 +129,12 @@ internal object SleepWidgets {
                     options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT),
                     options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
                 val screen = app.resources.displayMetrics
-                fun tile(index: Int) = RemoteViews(app.packageName, R.layout.somna_widget).apply {
+                fun tile(index: Int, compact: Boolean = false) = RemoteViews(app.packageName, R.layout.somna_widget).apply {
                     setOnClickPendingIntent(R.id.somna_widget, tap)
                     if (art != null) {
-                        val pixels = sizes.pixels(index, screen.density, screen.widthPixels, screen.heightPixels)
+                        val pixels = if (compact) widgetPixels(sizes.items[index].width,
+                            sizes.items[index].height, screen.density, budget = 80_000)
+                        else sizes.pixels(index, screen.density, screen.widthPixels, screen.heightPixels)
                         setImageViewBitmap(R.id.somna_widget, art.render(kind, sizes.items[index], pixels))
                         setContentDescription(R.id.somna_widget, art.description(kind))
                     }
@@ -132,10 +145,14 @@ internal object SleepWidgets {
                         sizes.items.mapIndexed { i, size -> SizeF(size.width, size.height) to tile(i) }.toMap())
                     else -> RemoteViews(tile(1), tile(0))
                 }
-                manager.updateAppWidget(id, views)
+                try {
+                    manager.updateAppWidget(id, views)
+                } catch (_: IllegalArgumentException) {
+                    // Some hosts enforce a lower bitmap budget than the platform.
+                    manager.updateAppWidget(id, tile(0, compact = true))
+                }
             } catch (_: RuntimeException) {
-                // A removed widget or a launcher-specific bitmap limit must not
-                // prevent other instances from updating.
+                // A removed instance must not block updates to the remaining widgets.
             }
         }
     }

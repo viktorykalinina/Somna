@@ -248,4 +248,22 @@ class SoundArchiveTest {
         assertEquals(afterFailure + 2, indexReads)
         assertEquals(2, archive().read().clips.size)
     }
+
+    @Test fun legacyOffsetsArePersistedOnceInTheEncryptedIndexWithoutChangingAudio() {
+        val id = archive().add(now, snippet).clips.single().id
+        val audio = File(directory, "$id.sealed")
+        val original = audio.readBytes()
+        val index = File(directory, "index.sealed")
+        val legacy = """{"clips":[{"id":"$id","start":${snippet.start},"durationMs":1000,"activeMs":600,"keepForever":true}]}"""
+        index.writeBytes(RecordCipher { key }.encrypt("$SOUND_DIR/index", legacy.toByteArray()))
+        val upgraded = archive().read().clips.single()
+        assertNotNull(upgraded.startOffset)
+        assertNotNull(upgraded.endOffset)
+        assertTrue(upgraded.keepForever)
+        val persisted = index.readBytes()
+        assertEquals(upgraded, archive().read().clips.single())
+        assertArrayEquals(persisted, index.readBytes())
+        assertArrayEquals(original, audio.readBytes())
+        assertArrayEquals(snippet.pcm, archive().samples(id))
+    }
 }

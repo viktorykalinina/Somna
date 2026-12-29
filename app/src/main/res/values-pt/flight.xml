@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Fuso horário</string>
+    <string name="flight_search">Cidade ou diferença UTC</string>
+    <string name="flight_empty">Nenhum fuso horário encontrado</string>
+    <string name="flight_phone">Fuso do celular</string>
+    <string name="flight_instant">Manter o instante e a duração</string>
+    <string name="flight_wall">Manter a hora local</string>
+    <string name="flight_gap">Este horário não existe devido ao adiantamento do relógio. Escolha outro horário.</string>
+    <string name="flight_fold">Este horário ocorre duas vezes. Selecione a diferença em relação ao UTC.</string>
+</resources>

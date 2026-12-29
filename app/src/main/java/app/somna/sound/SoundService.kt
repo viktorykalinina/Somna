@@ -379,9 +379,11 @@ class SoundService : Service() {
             samples.fill(0)
             runCatching { recorder.stop() }
             recorder.release()
+            val finished = System.currentTimeMillis()
+            val wakeZone = ZoneId.systemDefault()
             detector.finish()
             writer.drain()
-            if (runCatching { archive.end(session) }.isFailure) message = R.string.sound_storage
+            if (runCatching { archive.end(session, finished, wakeZone) }.isFailure) message = R.string.sound_storage
         }
         return if (writer.failed) R.string.sound_storage else message
     }

@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">时区</string>
+    <string name="flight_search">城市或 UTC 偏移量</string>
+    <string name="flight_empty">未找到时区</string>
+    <string name="flight_phone">手机时区</string>
+    <string name="flight_instant">保持实际时刻和时长</string>
+    <string name="flight_wall">保持当地时间</string>
+    <string name="flight_gap">时钟拨快后此时间不存在。请选择其他时间。</string>
+    <string name="flight_fold">时钟拨慢后此时间会出现两次。请选择 UTC 偏移量。</string>
+</resources>

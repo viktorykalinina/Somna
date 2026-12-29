@@ -1,6 +1,5 @@
 package app.somna.ui
 
-import android.app.DatePickerDialog
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -18,25 +17,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import app.somna.R
 import app.somna.data.*
 import app.somna.tracking.*
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlinx.coroutines.delay
+import android.content.BroadcastReceiver
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.flow.StateFlow
 
 val Shape = RoundedCornerShape(22.dp)
@@ -82,23 +82,18 @@ fun Long.timeLabel(day: LocalDate, zone: ZoneId): String {
     return (if (date == day) "" else date.fmt("d MMM") + " ") + clock(zone)
 }
 @Composable
-internal fun periodLabel(start: Long, end: Long, day: LocalDate?, zone: ZoneId): String {
-    val from = if (day == null) start.clock(zone) else start.timeLabel(day, zone)
-    val until = if (day == null) end.clock(zone) else end.timeLabel(day, zone)
+internal fun periodLabel(start: Long, end: Long, day: LocalDate?, zone: ZoneId, endZone: ZoneId = zone): String {
+    val different = start.local(zone).offset != end.local(endZone).offset
+    val from = (if (day == null) start.clock(zone) else start.timeLabel(day, zone)) +
+        if (different) " " + start.local(zone).offset.utcLabel() else ""
+    val until = (if (day == null) end.clock(endZone) else end.timeLabel(day, endZone)) +
+        if (different) " " + end.local(endZone).offset.utcLabel() else ""
     return if (from == until && end - start in 1 until MINUTE) {
         from + " · " + (end - start).lengthText()
     } else stringResource(R.string.journal_range, from, until)
 }
 
 fun Context.tell(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
-fun Context.datePicker(day: LocalDate, latest: LocalDate = LocalDate.now(), pick: (LocalDate) -> Unit) {
-    DatePickerDialog(this, { _, y, m, d -> pick(LocalDate.of(y, m + 1, d)) },
-        day.year, day.monthValue - 1, day.dayOfMonth).apply {
-        datePicker.firstDayOfWeek = if (SleepStore.state.value?.weekStart?.day == 7)
-            java.util.Calendar.SUNDAY else java.util.Calendar.MONDAY
-        datePicker.maxDate = latest.plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() - 1
-    }.show()
-}
 
 @Composable
 fun Title(label: String, side: @Composable RowScope.() -> Unit = {}) {
@@ -162,11 +157,11 @@ internal fun LocalDate.historyLabel(today: LocalDate): String {
 
 @Composable
 fun DayPicker(day: LocalDate, today: LocalDate, onPick: (LocalDate) -> Unit) {
-    val context = LocalContext.current
+    val choose = rememberDatePicker(day, today, pick = onPick)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton({ onPick(day.minusDays(1)) }) { Icon(Icons.Rounded.ChevronLeft, stringResource(R.string.previous_day)) }
         Text(day.historyLabel(today),
-            Modifier.weight(1f).clip(ButtonShape).clickable { context.datePicker(day, today, onPick) }
+            Modifier.weight(1f).clip(ButtonShape).clickable(onClick = choose)
                 .padding(vertical = 12.dp), textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
         IconButton({ onPick(day.plusDays(1)) }, enabled = day < today) {
             Icon(Icons.Rounded.ChevronRight, stringResource(R.string.next_day))
@@ -215,15 +210,31 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
     val day = historyDate(choice, today)
     fun select(date: LocalDate) { choice = historyChoice(date, today) }
     val diaryDraft = remember { mutableStateOf(false) }
-    val owner = LocalLifecycleOwner.current
-    LaunchedEffect(owner, diaryDraft.value) {
-        owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (!diaryDraft.value) {
-                zone = ZoneId.systemDefault()
-                now = System.currentTimeMillis()
-                delay(15000)
+    val app = LocalContext.current.applicationContext
+    var revision by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(app, diaryDraft.value) {
+        // The system minute event runs only while this screen is visible.
+        // Catch up after pausing without waking the device in the background.
+        fun refresh(reset: Boolean) {
+            if (diaryDraft.value) return
+            val time = System.currentTimeMillis()
+            if (reset || time < now) revision++
+            zone = ZoneId.systemDefault()
+            now = time
+        }
+        refresh(false)
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                refresh(intent.action != Intent.ACTION_TIME_TICK)
             }
         }
+        val filter = IntentFilter(Intent.ACTION_TIME_TICK).apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            addAction(Intent.ACTION_TIME_CHANGED)
+        }
+        ContextCompat.registerReceiver(app, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onPauseOrDispose { app.unregisterReceiver(receiver) }
     }
     val labels = listOf(stringResource(R.string.journal_history), stringResource(R.string.journal_statistics), stringResource(R.string.settings))
     val icons = listOf(Icons.Rounded.Bedtime, Icons.Rounded.BarChart, Icons.Rounded.Settings)
@@ -238,7 +249,15 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
             }
             return@SomnaTheme
         }
-        val journal = remember(diary, zone, now / MINUTE) { Journal(diary, zone) }
+        // A clock tick should not regroup the entire archive. Only future
+        // entries (e.g. a corrected clock) can become visible without a write.
+        val pending = remember(diary, revision) {
+            (diary.reviews.values.asSequence().mapNotNull { it.parts.lastOrNull()?.end } +
+                diary.spans.asSequence().map { it.end }).filter { it > now }.sorted().toList()
+        }
+        val journal = remember(diary, zone, today, revision, pending.binarySearch(now)) {
+            Journal(diary, zone, now)
+        }
         val editor = androidx.lifecycle.viewmodel.compose.viewModel<EditState>()
         val editing = editor.session
         val incoming by invitation.collectAsState()
@@ -278,7 +297,7 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
                     key(widgetKey) {
                         when (tab) {
                             0 -> CompositionLocalProvider(LocalDiaryDraft provides diaryDraft) {
-                                History(journal, day, today, tracking, retry, ::select) {
+                                History(journal, day, today, now, tracking, retry, ::select) {
                                     editor.begin(journal, day)
                                 }
                             }

@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Часовой пояс</string>
+    <string name="flight_search">Город или смещение UTC</string>
+    <string name="flight_empty">Часовой пояс не найден</string>
+    <string name="flight_phone">Пояс телефона</string>
+    <string name="flight_instant">Сохранить момент и длительность</string>
+    <string name="flight_wall">Оставить время на часах</string>
+    <string name="flight_gap">При переводе часов вперед это время пропускается. Выберите другое время.</string>
+    <string name="flight_fold">При переводе часов назад это время встречается дважды. Выберите смещение UTC.</string>
+</resources>

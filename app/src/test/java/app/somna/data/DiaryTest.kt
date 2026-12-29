@@ -92,7 +92,7 @@ class DiaryTest {
         val parts = listOf(first, middle.copy(selected = false), last)
         val draft = original.single().copy(parts = parts)
         val saved = Diary.decode(diary.saveBatch(original, listOf(draft), now).encode())
-        assertEquals(parts, saved.groups().single().parts)
+        assertEquals(parts.map { it.copy(startZone = ZoneId.systemDefault().id, endZone = ZoneId.systemDefault().id) }, saved.groups().single().parts)
         assertEquals(listOf(Range(at(-2), at(-1)), Range(at(3, 35), at(7))), saved.daily().sleeps)
         assertFalse(Journal(saved, zone).daily(day.minusDays(1)).recorded)
     }

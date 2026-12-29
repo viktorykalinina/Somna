@@ -76,7 +76,7 @@ class SoundTest {
         val before = clip("a", now - 10_000).copy(kind = SoundKind.SNORE)
         val prior = clip("b", now - 7 * 86_400_000L).copy(kind = SoundKind.SNORE, session = now - 7 * 86_400_000L)
         val after = clip("c", now + 3_000).copy(kind = SoundKind.SNORE)
-        val ended = SoundCatalog(clips = listOf(before, prior, after)).ended(before.session, now + 12_000)
+        val ended = SoundCatalog(clips = listOf(before, prior, after)).ended(before.session, now + 12_000, zone)
         assertEquals(1_200L, ended.snoringMs(day, zone))
         assertEquals(0L, ended.snoringMs(day.minusDays(1), zone))
         assertEquals(1_200L, ended.snoringMs(day, zone, days = 7))
@@ -85,7 +85,7 @@ class SoundTest {
 
     @Test fun oldIndexDefaultsToTemporaryAndExpiresAtThirtyFullDaysFromStart() {
         val legacy = """{"clips":[{"id":"a","start":$now,"durationMs":1000,"activeMs":600,"kind":"SNORE"}]}"""
-        val data = Json.decodeFromString<SoundCatalog>(legacy).ended(now, now + 20_000L)
+        val data = Json.decodeFromString<SoundCatalog>(legacy).ended(now, now + 20_000L, zone)
         val item = data.clips.single()
         assertFalse(item.keepForever)
         val deadline = now + 30L * 24 * 60 * 60 * 1_000
@@ -111,5 +111,31 @@ class SoundTest {
         assertEquals(clips, kept)
         assertEquals("clip0", kept.first().id)
         assertEquals("clip185", kept.last().id)
+    }
+
+    @Test fun audioKeepsLocalRecordingTimeAndTheSessionEndDateAfterTravel() {
+        val offset = ZoneOffset.ofHoursMinutes(5, 30)
+        val arrival = ZoneOffset.ofHours(-8)
+        val item = clip("travel").copy(kind = SoundKind.SNORE,
+            startOffset = offset.totalSeconds, endOffset = offset.totalSeconds)
+        val finished = SoundCatalog(clips = listOf(item)).ended(item.session, now + 3_600_000L, arrival)
+        val reopened = finished.clips.single()
+        assertEquals(offset, reopened.recordedZone(zone))
+        assertEquals(day.minusDays(1), reopened.date(ZoneOffset.ofHours(12)))
+        assertEquals(600L, finished.snoringMs(day.minusDays(1), zone))
+        assertEquals(0L, finished.snoringMs(day, zone))
+        assertFalse(reopened.pastRetention(now + SOUND_RETENTION_MS - 1))
+        assertTrue(reopened.pastRetention(now + SOUND_RETENTION_MS))
+    }
+
+    @Test fun firstReadResolvesEarlierAudioUsingTheZoneRulesAtEachBoundaryOnlyOnce() {
+        val zoneAtRead = java.time.ZoneId.of("America/New_York")
+        val first = java.time.Instant.parse("2026-11-01T05:15:00Z").toEpochMilli()
+        val legacy = clip("legacy", first).copy(sessionEnd = first + 3_600_000L)
+        val upgraded = SoundCatalog(clips = listOf(legacy)).withOffsets(zoneAtRead)
+        val resolved = upgraded.clips.single()
+        assertEquals(-4 * 3600, resolved.startOffset)
+        assertEquals(-5 * 3600, resolved.endOffset)
+        assertSame(upgraded, upgraded.withOffsets(ZoneOffset.UTC))
     }
 }

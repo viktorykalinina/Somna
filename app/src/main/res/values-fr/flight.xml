@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Fuseau horaire</string>
+    <string name="flight_search">Ville ou décalage UTC</string>
+    <string name="flight_empty">Aucun fuseau horaire trouvé</string>
+    <string name="flight_phone">Fuseau du téléphone</string>
+    <string name="flight_instant">Garder le même instant et la durée</string>
+    <string name="flight_wall">Garder l’heure locale</string>
+    <string name="flight_gap">Cette heure est sautée lors du changement d’heure. Choisissez une autre heure.</string>
+    <string name="flight_fold">Cette heure se produit deux fois. Choisissez le décalage UTC.</string>
+</resources>

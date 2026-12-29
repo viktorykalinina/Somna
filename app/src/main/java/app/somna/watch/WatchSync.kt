@@ -303,7 +303,8 @@ private fun SleepSessionRecord.sample(): Sample<WatchSession>? {
     val id = sessionId(metadata.dataOrigin.packageName, metadata.clientRecordId, metadata.id, start)
     val device = metadata.label(source)
     val label = if (stages.isEmpty()) UiText(R.string.health_no_stages, device) else device
-    return Sample(WatchSession(start, end, asleep, source.label, id, label, phases),
+    return Sample(WatchSession(start, end, asleep, source.label, id, label, phases,
+        startZoneOffset = startZoneOffset, endZoneOffset = endZoneOffset),
         source, metadata.lastModifiedTime.toEpochMilli())
 }
 

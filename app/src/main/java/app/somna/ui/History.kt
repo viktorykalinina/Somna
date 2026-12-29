@@ -1,6 +1,10 @@
 package app.somna.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -36,20 +40,27 @@ import kotlin.random.Random
 import kotlinx.coroutines.launch
 
 @Composable
-fun History(journal: Journal, day: LocalDate, today: LocalDate, status: TrackingStatus?,
+fun History(journal: Journal, day: LocalDate, today: LocalDate, now: Long, status: TrackingStatus?,
             retry: () -> Unit, pick: (LocalDate) -> Unit, edit: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val watch by app.somna.watch.WatchSync.state.collectAsState()
     val fromWatch = watch.sessions.any { record ->
-        record.asleep.isNotEmpty() && journal.date(record.asleep.last().end) == day &&
+        record.asleep.isNotEmpty() && journal.watchDate(record) == day &&
             "watch-" + record.id !in journal.diary.reviews
     }
     var section by rememberSaveable { mutableIntStateOf(0) }
     val daily = remember(journal, day) { journal.daily(day) }
     val breakdown = remember(journal, daily) { journal.sleepDay(daily) }
-    val draft = remember(journal, day, watch.sessions) { journal.sleepDraft(day, watch.sessions.sleepWindows()) }
-    val candidates = draft.pendingIds.size
+    val draft = key(journal, day, watch.sessions, section == 0) {
+        produceState<SleepDraft?>(null) {
+            if (section == 0) value = withContext(Dispatchers.Default) {
+                journal.sleepDraft(day, watch.sessions.sleepWindows())
+            }
+        }.value
+    }
+    val candidates = draft?.pendingIds?.size ?: 0
+    val auto = draft?.autoIds.orEmpty()
     var mark by remember(day) { mutableStateOf<Set<String>?>(null) }
     fun changeMark(value: Boolean) {
         val pendingIds = mark
@@ -62,17 +73,17 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
     LazyColumn(Modifier.fillMaxSize(), contentPadding = Pad, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Title(stringResource(R.string.journal_history)) {
-                IconButton({ context.datePicker(day, today, pick) },
+                IconButton(rememberDatePicker(day, today, pick = pick),
                     Modifier.background(PanelColor, CircleShape)) { Icon(Icons.Rounded.CalendarMonth, stringResource(R.string.journal_choose_date)) }
             }
         }
         item {
             Column(Modifier.fillMaxWidth().clip(Shape).background(PanelColor).padding(8.dp, 2.dp, 8.dp, 12.dp)) {
                 DayPicker(day, today, pick)
+                HistoryWeeks(journal, day, today, pick)
                 if (day != today) TextButton({ pick(today) }, Modifier.align(Alignment.CenterHorizontally)) {
                     Text(stringResource(R.string.journal_today))
                 }
-                WeekStrip(journal, day, today, pick, showMarks = true)
             }
         }
         item {
@@ -87,14 +98,14 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
             item { app.somna.sound.SoundPanel(day) }
             return@LazyColumn
         }
-        item { NightCard(daily, journal.defaultGuide) }
-        item { Action(stringResource(R.string.journal_edit_sleep), Icons.Rounded.Edit, onClick = edit) }
-        if (draft.autoIds.isNotEmpty()) item {
+        item { NightCard(daily, journal.defaultGuide, journal.zone, now) }
+        item { Action(stringResource(R.string.journal_edit_sleep), Icons.Rounded.Edit, enabled = draft != null, onClick = edit) }
+        if (auto.isNotEmpty()) item {
             Row(Modifier.fillMaxWidth().clip(ButtonShape).background(Mist).clickable(onClick = edit).padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.Bedtime, null, tint = Violet)
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.auto_sleep_preview, draft.autoIds.size), Modifier.weight(1f), color = Violet)
+                Text(stringResource(R.string.auto_sleep_preview, auto.size), Modifier.weight(1f), color = Violet)
                 Icon(Icons.Rounded.ChevronRight, null, tint = Violet)
             }
         }
@@ -108,7 +119,7 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
             }
         }
         if (status != TrackingStatus.READY && status != null) item { AccessPanel(status, retry) }
-        if (breakdown.main.isNotEmpty()) item { ContinuityPanel(breakdown, journal.zone) }
+        if (breakdown.main.isNotEmpty()) item { ContinuityPanel(breakdown, journal) }
         if (daily.total > 0) item { SleepStagesPanel(journal, day, watch.sessions) }
         if (daily.sleeps.isNotEmpty()) {
             item {
@@ -120,7 +131,7 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
             if (daily.overlaps) item { Hint(stringResource(R.string.journal_overlap_counted)) }
             items(daily.sleeps) { sleep ->
                 val extra = sleep in breakdown.naps
-                val daytime = extra && sleep.start.local(journal.zone).hour in 8..19
+                val daytime = extra && sleep.start.local(journal.onsetZone(sleep)).hour in 8..19
                 Row(Modifier.fillMaxWidth().clip(Shape).background(PanelColor).clickable(onClick = edit).padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     if (daytime) Token(Icons.Rounded.WbSunny,
@@ -128,7 +139,7 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
                         if (Dark) Color(0xFF503B24) else Color(0xFFFFF1CF))
                     else Token(Icons.Rounded.Bedtime)
                     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                        Text(periodLabel(sleep.start, sleep.end, null, journal.zone),
+                        Text(periodLabel(sleep.start, sleep.end, null, journal.onsetZone(sleep), journal.wakeZone(sleep)),
                             fontWeight = FontWeight.Bold, fontSize = 17.sp)
                         Hint(when {
                             daytime -> stringResource(R.string.journal_nap)
@@ -136,8 +147,8 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
                             sleep != breakdown.main.firstOrNull() -> stringResource(R.string.routine_continue)
                             else -> stringResource(R.string.routine_main)
                         })
-                        if (sleep.start.day(journal.zone) != day) Hint(stringResource(R.string.journal_started_on,
-                            sleep.start.day(journal.zone).fmt()))
+                        if (sleep.start.day(journal.onsetZone(sleep)) != day) Hint(stringResource(R.string.journal_started_on,
+                            sleep.start.day(journal.onsetZone(sleep)).fmt()))
                     }
                     Text(sleep.duration.lengthText(), color = Violet, fontWeight = FontWeight.SemiBold)
                 }
@@ -151,11 +162,11 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
                 })
                 Hint(when {
                     daily.recorded -> stringResource(R.string.journal_zero_average)
-                    draft.autoIds.isNotEmpty() -> stringResource(R.string.auto_sleep_review)
+                    auto.isNotEmpty() -> stringResource(R.string.auto_sleep_review)
                     candidates > 0 -> stringResource(R.string.journal_review_pauses, candidates)
                     else -> stringResource(R.string.journal_manual_hint)
                 })
-                TextButton({ if (daily.recorded) changeMark(false) else mark = draft.pendingIds },
+                TextButton({ if (daily.recorded) changeMark(false) else mark = draft?.pendingIds }, enabled = draft != null,
                     contentPadding = PaddingValues(0.dp)) {
                     Icon(if (daily.recorded) Icons.AutoMirrored.Rounded.Undo else Icons.Rounded.DoNotDisturbOn, null, Modifier.size(19.dp))
                     Spacer(Modifier.width(8.dp))
@@ -172,6 +183,27 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, status: Tracking
         text = { Text(stringResource(R.string.journal_confirm_zero_details, day.fmt())) },
         confirmButton = { TextButton({ changeMark(true) }) { Text(stringResource(R.string.journal_record_zero)) } },
         dismissButton = { TextButton({ mark = null }) { Text(stringResource(R.string.journal_cancel)) } })
+}
+
+@Composable
+private fun HistoryWeeks(journal: Journal, day: LocalDate, today: LocalDate, pick: (LocalDate) -> Unit) {
+    val weeks = remember(today, journal.diary.weekStart.day) { HistoryWeeks(today, journal.diary.weekStart.day) }
+    val page = weeks.page(day)
+    // Calendar jumps and external date changes start a fresh viewport. Only
+    // the weekday row moves during a drag; the diary changes once on settle.
+    key(weeks, page) {
+        val pager = rememberPagerState(initialPage = page, pageCount = { weeks.count })
+        val selected by rememberUpdatedState(day)
+        val select by rememberUpdatedState(pick)
+        LaunchedEffect(pager) {
+            snapshotFlow { pager.settledPage }.collect { target ->
+                if (target != page) select(weeks.move(selected, target))
+            }
+        }
+        HorizontalPager(pager, modifier = Modifier.fillMaxWidth()) { i ->
+            WeekStrip(journal, weeks.move(day, i), today, pick, showMarks = true)
+        }
+    }
 }
 
 @Composable
@@ -236,7 +268,11 @@ fun AccessPanel(status: TrackingStatus, retry: () -> Unit) {
 }
 
 @Composable
-private fun NightCard(daily: Daily, fallback: Boolean) {
+private fun NightCard(daily: Daily, fallback: Boolean, zone: java.time.ZoneId, now: Long) {
+    val sky = rememberSkyPosition()
+    val lunar = rememberMoon(daily.day, zone, sky.location, now)
+    val label = lunar.description()
+    SkyDialog(sky, lunar)
     val tint = daily.rating?.let { Color(SleepColors.night[it]) } ?: Color.White
     val gold = Color(0xFFFFE4A5)
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp))
@@ -251,17 +287,7 @@ private fun NightCard(daily: Daily, fallback: Boolean) {
                 val point = Offset((.44f + .55f * random.nextFloat()) * w, random.nextFloat() * .8f * h)
                 drawCircle(Color.White.copy(.35f + random.nextFloat() * .6f), (.4f + random.nextFloat() * .75f).dp.toPx(), point)
             }
-            drawCircle(Brush.radialGradient(listOf(gold.copy(.25f), Color.Transparent), moon, radius * 2.1f),
-                radius * 2.1f, moon)
-            val moonPath = Path().apply {
-                moveTo(moon.x + radius * .02f, moon.y - radius)
-                cubicTo(moon.x - radius * 1.43f, moon.y - radius * .92f, moon.x - radius * 1.25f,
-                    moon.y + radius * 1.15f, moon.x + radius * .02f, moon.y + radius)
-                quadraticTo(moon.x + radius * .83f, moon.y + radius * .90f, moon.x + radius, moon.y + radius * .22f)
-                cubicTo(moon.x + radius * .14f, moon.y + radius * .53f, moon.x - radius * .40f,
-                    moon.y - radius * .29f, moon.x + radius * .02f, moon.y - radius)
-            }
-            drawPath(moonPath, gold)
+            drawMoon(moon, radius, lunar)
             fun star(x: Float, y: Float, s: Float) {
                 drawPath(Path().apply {
                     moveTo(x, y-s)
@@ -272,7 +298,7 @@ private fun NightCard(daily: Daily, fallback: Boolean) {
                 }, gold)
             }
             star(w*.635f, h*.33f, 7.dp.toPx())
-            star(w*.868f, h*.214f, 9.dp.toPx())
+            star(w*.916f, h*.137f, 7.dp.toPx())
             star(w*.94f, h*.41f, 5.dp.toPx())
             fun hills(color: Color, a: Float, b: Float, c: Float) {
                 drawPath(Path().apply {
@@ -317,6 +343,12 @@ private fun NightCard(daily: Daily, fallback: Boolean) {
             }
             Spacer(Modifier.height(5.dp))
             SleepGuideInfo(daily.guide, fallback, Color.White)
+        }
+        Box(Modifier.matchParentSize()) {
+            Box(Modifier.align(Alignment.TopEnd).fillMaxWidth(.36f).fillMaxHeight(.69f)
+                .clip(RoundedCornerShape(30.dp))
+                .semantics { contentDescription = label }
+                .clickable(role = Role.Button) { sky.show() })
         }
     }
 }

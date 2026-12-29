@@ -13,7 +13,7 @@ const guideSources = {
     'https://pubmed.ncbi.nlm.nih.gov/39603689/'
   ]
 }
-const guideIds = ['diary','continuity','habits','sounds','stats','routine','widgets','drive','files','sharing','receive','watch']
+const guideIds = ['diary','zones','moon','continuity','habits','sounds','stats','routine','widgets','drive','files','sharing','receive','watch']
 const guideText = {
   ru: {
     widgets: ['Сон сегодня','Моя неделя'],
@@ -51,7 +51,7 @@ for(const lang of ['ru','en']){
     assert.doesNotMatch(page==='invite/' ? s.replace(script,'') : s,/<form|<script|mailto:|\b[\w.-]+@[\w.-]+\.[a-z]+|\/Users\/|client_secret|[Ёё]|—/)
     assert.match(s,/Somna/)
     assert.match(s,/<title>[^<]*Somna Free[^<]*<\/title>/)
-    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.9.2'),path+' version')
+    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.10.0'),path+' version')
     assert.ok(s.includes('href="https://github.com/viktorykalinina/Somna/releases/latest"'))
     const addr = new URL(path,base)
     html.set(addr.pathname,s)
@@ -61,6 +61,19 @@ for(const lang of ['ru','en']){
     if(page==='privacy/' || page==='terms/') assert.ok(s.includes('datetime="2026-12-29"'),path+' update date')
     if(page==='privacy/') for(const item of ['drive.appdata','drive.file','Limited Use','Health Connect','Android Keystore','AES-256-GCM','Google API Services User Data Policy','GitHub Pages','id="delete"','id="contact"'])assert.ok(s.includes(item),item)
     if(page==='privacy/' || page==='guide/') {
+      const moon = s.match(/<section id="moon">([\s\S]*?)<\/section>/)?.[1]
+      const moonLabels = lang==='ru' ? ['Использовать примерное местоположение','прошлых дат','памяти'] : ['Use approximate location','past dates','memory']
+      if(page==='privacy/') moonLabels.push(...(lang==='ru'?['0,5 градуса','шести часов','восьми секунд','GPS']:['0.5 degree','six hours','eight seconds','GPS']))
+      assert.ok(s.includes('href="#moon"'),path+' moon navigation')
+      for(const label of moonLabels) assert.ok(moon?.includes(label),path+' moon information '+label)
+      const zones = s.split('<section id="'+(page==='guide/'?'zones':'diary')+'">')[1]?.split('</section>')[0]
+      assert.ok(zones?.includes('UTC'),path+' time zones')
+      if(page==='guide/') {
+        const zoneLabels = lang==='ru'?['Сохранить момент и длительность','Оставить время на часах']:['Keep the same instant and duration','Keep the local clock time']
+        for(const label of zoneLabels) assert.ok(zones.includes(label),path+' zone selector '+label)
+        assert.ok(s.includes(lang==='ru'?'Открыть главный экран':'Open home screen'),path+' widget placement')
+        assert.ok(s.includes(lang==='ru'?'календарь Somna':'Somna calendar'),path+' date selection')
+      }
       const sound = s.match(/<section id="sounds">([\s\S]*?)<\/section>/)?.[1]
       const soundText = lang==='ru'
         ? ['12 часов','15 секунд','30 суток','23:00','07:00','Автозапись','микрофон выключен','Сохранить навсегда','Сохраненные','за все даты','после подтверждения','Android 10','Opus','с потерями','без потерь']

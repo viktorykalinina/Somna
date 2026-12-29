@@ -1,0 +1,10 @@
+<resources>
+    <string name="sky_north">Nếu không có vị trí, hướng bắc thiên cầu nằm ở trên. Vị trí giúp điều chỉnh độ nghiêng của Mặt Trăng.</string>
+    <string name="sky_local">Độ nghiêng của Mặt Trăng dựa vào vị trí gần đúng hiện tại của bạn, kể cả cho những ngày đã qua.</string>
+    <string name="sky_privacy">Somna chỉ dùng vị trí trên điện thoại, không lưu hoặc chia sẻ. Bạn vẫn xem được pha trăng khi không cấp quyền.</string>
+    <string name="sky_use">Dùng vị trí gần đúng</string>
+    <string name="sky_wait">Đang xác định vị trí…</string>
+    <string name="sky_denied">Quyền truy cập vị trí đang tắt. Bạn có thể bật trong phần quyền của ứng dụng.</string>
+    <string name="sky_unavailable">Không xác định được vị trí. Hãy kiểm tra cài đặt vị trí hoặc thử lại sau.</string>
+    <string name="sky_settings">Quyền của ứng dụng</string>
+</resources>

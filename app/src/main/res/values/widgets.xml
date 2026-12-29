@@ -19,4 +19,9 @@
     <string name="widget_square">Square</string>
     <string name="widget_tall">Tall</string>
     <string name="widget_resize">This changes the preview only. To resize a widget on your home screen, press and hold it, then drag its edges. Available sizes depend on your launcher.</string>
+    <string name="widget_waiting">Confirm placement on your home screen.</string>
+    <string name="widget_placed">Widget added. Check the other home screen pages if you cannot see it.</string>
+    <string name="widget_unconfirmed">No new widget was confirmed. Check for free space, unlock the home screen layout and try again.</string>
+    <string name="widget_unsupported">This launcher cannot add widgets from Somna. Press and hold an empty area on the home screen, open Widgets and choose Somna.</string>
+    <string name="widget_home">Open home screen</string>
 </resources>

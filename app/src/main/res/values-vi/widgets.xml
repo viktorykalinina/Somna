@@ -19,4 +19,9 @@
     <string name="widget_square">Vuông</string>
     <string name="widget_tall">Cao</string>
     <string name="widget_resize">Thay đổi này chỉ áp dụng cho bản xem trước. Để đổi kích thước tiện ích trên màn hình chính, hãy nhấn giữ tiện ích rồi kéo các cạnh. Kích thước hỗ trợ tùy theo trình khởi chạy.</string>
+    <string name="widget_waiting">Xác nhận thêm tiện ích vào màn hình chính.</string>
+    <string name="widget_placed">Đã thêm tiện ích. Nếu chưa thấy, hãy kiểm tra các trang khác của màn hình chính.</string>
+    <string name="widget_unconfirmed">Chưa xác nhận thêm tiện ích. Hãy kiểm tra chỗ trống, mở khóa bố cục màn hình chính và thử lại.</string>
+    <string name="widget_unsupported">Không thể thêm từ ứng dụng. Nhấn giữ khoảng trống trên màn hình chính, mở Tiện ích và chọn Somna.</string>
+    <string name="widget_home">Mở màn hình chính</string>
 </resources>

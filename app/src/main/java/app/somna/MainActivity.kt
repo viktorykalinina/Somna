@@ -71,6 +71,7 @@ class SomnaApplication : Application() {
     }
 
     private fun startServices() {
+        app.somna.data.TravelClock.observe(this)
         WatchSync.init(this)
         GoogleSync.init(this)
         DocumentSync.init(this)

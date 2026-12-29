@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Time zone</string>
+    <string name="flight_search">City or UTC offset</string>
+    <string name="flight_empty">No time zones found</string>
+    <string name="flight_phone">Phone time zone</string>
+    <string name="flight_instant">Keep the same instant and duration</string>
+    <string name="flight_wall">Keep the local clock time</string>
+    <string name="flight_gap">This local time is skipped when clocks move forward. Choose another time.</string>
+    <string name="flight_fold">Clocks move back. Choose which occurrence you mean by its UTC offset.</string>
+</resources>

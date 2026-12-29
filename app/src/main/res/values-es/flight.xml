@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Zona horaria</string>
+    <string name="flight_search">Ciudad o diferencia con UTC</string>
+    <string name="flight_empty">No se encontraron zonas horarias</string>
+    <string name="flight_phone">Zona del teléfono</string>
+    <string name="flight_instant">Mantener el instante y la duración</string>
+    <string name="flight_wall">Mantener la hora local</string>
+    <string name="flight_gap">Esta hora no existe por el adelanto del reloj. Elige otra hora.</string>
+    <string name="flight_fold">Esta hora se repite al atrasar el reloj. Elige la diferencia con UTC.</string>
+</resources>

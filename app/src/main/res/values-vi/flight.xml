@@ -1,0 +1,10 @@
+<resources>
+    <string name="flight_zone">Múi giờ</string>
+    <string name="flight_search">Thành phố hoặc độ lệch UTC</string>
+    <string name="flight_empty">Không tìm thấy múi giờ</string>
+    <string name="flight_phone">Múi giờ điện thoại</string>
+    <string name="flight_instant">Giữ nguyên thời điểm và thời lượng</string>
+    <string name="flight_wall">Giữ nguyên giờ địa phương</string>
+    <string name="flight_gap">Giờ này bị bỏ qua khi chỉnh đồng hồ tiến lên. Hãy chọn giờ khác.</string>
+    <string name="flight_fold">Giờ này xuất hiện hai lần khi chỉnh lùi đồng hồ. Chọn độ lệch UTC.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="sky_north">Sin ubicación, el norte celeste queda arriba. Con la ubicación se ajusta la inclinación de la Luna.</string>
+    <string name="sky_local">La inclinación de la Luna se basa en tu ubicación aproximada actual, incluso para fechas pasadas.</string>
+    <string name="sky_privacy">Somna usa la ubicación solo en el teléfono, sin guardarla ni compartirla. La fase se muestra incluso sin permiso.</string>
+    <string name="sky_use">Usar ubicación aproximada</string>
+    <string name="sky_wait">Obteniendo ubicación…</string>
+    <string name="sky_denied">El acceso a la ubicación está desactivado. Puedes activarlo en los permisos de la aplicación.</string>
+    <string name="sky_unavailable">Ubicación no disponible. Comprueba los ajustes de ubicación o vuelve a intentarlo más tarde.</string>
+    <string name="sky_settings">Permisos de la aplicación</string>
+</resources>

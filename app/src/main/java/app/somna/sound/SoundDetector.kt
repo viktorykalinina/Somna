@@ -1,5 +1,7 @@
 package app.somna.sound
 
+import java.time.Instant
+import java.time.ZoneId
 import kotlin.math.sqrt
 
 internal const val SAMPLE_RATE = 16_000
@@ -7,7 +9,8 @@ internal const val FRAME_SIZE = SAMPLE_RATE / 10
 private const val MAX_FRAMES = 150
 
 internal data class Snippet(
-    val start: Long, val pcm: ShortArray, val activeMs: Long, val hint: SoundHint
+    val start: Long, val pcm: ShortArray, val activeMs: Long, val hint: SoundHint,
+    val startOffset: Int = ZoneId.systemDefault().rules.getOffset(Instant.ofEpochMilli(start)).totalSeconds
 ) {
     val durationMs = pcm.size * 1000L / SAMPLE_RATE
 }
@@ -21,6 +24,7 @@ internal class SoundDetector(private val emit: (Snippet) -> Unit) {
     private var lastSound = 0
     private var active = 0
     private var start = 0L
+    private var startOffset = 0
     private val pulses = mutableListOf<Int>()
 
     fun frame(samples: ShortArray, time: Long) {
@@ -33,6 +37,8 @@ internal class SoundDetector(private val emit: (Snippet) -> Unit) {
         if (count == 0) {
             if (!audible) return
             start = time
+            // A zone change may arrive before this clip reaches the asynchronous writer.
+            startOffset = ZoneId.systemDefault().rules.getOffset(Instant.ofEpochMilli(time)).totalSeconds
         }
         if (audible) {
             if (count == 0 || count - lastSound >= 3) pulses.add(count)
@@ -57,7 +63,7 @@ internal class SoundDetector(private val emit: (Snippet) -> Unit) {
                     active >= 35 -> SoundHint.STEADY
                     else -> SoundHint.SOUND
                 }
-                emit(Snippet(start, audio.copyOf(lastSound * FRAME_SIZE), active * 100L, hint))
+                emit(Snippet(start, audio.copyOf(lastSound * FRAME_SIZE), active * 100L, hint, startOffset))
             }
         } finally {
             audio.fill(0, 0, count * FRAME_SIZE)

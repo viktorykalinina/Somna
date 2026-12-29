@@ -1,0 +1,10 @@
+<resources>
+    <string name="sky_north">Ohne Standort zeigt der Himmelsnordpol nach oben. Mit Standort passt sich die Neigung des Mondes an.</string>
+    <string name="sky_local">Die Neigung des Mondes basiert auch für frühere Tage auf deinem aktuellen ungefähren Standort.</string>
+    <string name="sky_privacy">Somna nutzt den Standort nur auf diesem Gerät. Er wird weder gespeichert noch geteilt. Die Mondphase ist auch ohne Erlaubnis sichtbar.</string>
+    <string name="sky_use">Ungefähren Standort verwenden</string>
+    <string name="sky_wait">Standort wird ermittelt…</string>
+    <string name="sky_denied">Der Standortzugriff ist aus. Du kannst ihn in den App-Berechtigungen aktivieren.</string>
+    <string name="sky_unavailable">Standort nicht verfügbar. Prüfe die Standorteinstellungen oder versuche es später erneut.</string>
+    <string name="sky_settings">App-Berechtigungen</string>
+</resources>

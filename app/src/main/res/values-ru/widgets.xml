@@ -19,4 +19,9 @@
     <string name="widget_square">Квадрат</string>
     <string name="widget_tall">Высокая</string>
     <string name="widget_resize">Здесь меняется только образец. На главном экране удерживайте виджет и потяните за края рамки. Доступные размеры зависят от рабочего стола.</string>
+    <string name="widget_waiting">Подтвердите добавление виджета на главный экран.</string>
+    <string name="widget_placed">Виджет добавлен. Если его не видно, проверьте соседние страницы главного экрана.</string>
+    <string name="widget_unconfirmed">Добавление не подтверждено. Проверьте свободное место, снимите блокировку расположения значков и попробуйте еще раз.</string>
+    <string name="widget_unsupported">Добавление из приложения недоступно. Удерживайте палец на пустом месте главного экрана, откройте «Виджеты» и выберите Somna.</string>
+    <string name="widget_home">Открыть главный экран</string>
 </resources>

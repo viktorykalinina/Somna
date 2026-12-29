@@ -3,6 +3,7 @@ package app.somna.sound
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZoneOffset
 import kotlinx.serialization.Serializable
 
 internal const val SOUND_RETENTION_MS = 30L * 24 * 60 * 60 * 1_000
@@ -21,13 +22,25 @@ internal data class SoundClip(
     val hint: SoundHint = SoundHint.SOUND,
     val session: Long = start,
     val sessionEnd: Long = 0,
-    val keepForever: Boolean = false
+    val keepForever: Boolean = false,
+    // Seconds east of UTC at the two instants. No location is stored.
+    val startOffset: Int? = null,
+    val endOffset: Int? = null
 ) {
     // Based on elapsed time from the clip, independent of the wake date and zone.
     fun pastRetention(now: Long) = start <= now - SOUND_RETENTION_MS
 
+    fun recordedZone(fallback: ZoneId): ZoneId = startOffset?.let(ZoneOffset::ofTotalSeconds) ?: fallback
+
+    private val wakeInstant get() = Instant.ofEpochMilli(maxOf(sessionEnd, start + durationMs))
+
     fun date(zone: ZoneId): LocalDate =
-        Instant.ofEpochMilli(maxOf(sessionEnd, start + durationMs)).atZone(zone).toLocalDate()
+        wakeInstant.atZone(endOffset?.let(ZoneOffset::ofTotalSeconds) ?: zone).toLocalDate()
+
+    fun withOffsets(zone: ZoneId) = if (startOffset != null && endOffset != null) this else copy(
+        startOffset = startOffset ?: zone.rules.getOffset(Instant.ofEpochMilli(start)).totalSeconds,
+        endOffset = endOffset ?: zone.rules.getOffset(wakeInstant).totalSeconds
+    )
 }
 
 @Serializable
@@ -40,9 +53,17 @@ internal data class SoundCatalog(val clips: List<SoundClip> = emptyList()) {
         return copy(clips = clips.map { if (it.id == id) it.copy(keepForever = keepForever) else it })
     }
 
-    fun ended(session: Long, time: Long) = copy(clips = clips.map {
-        if (it.session == session) it.copy(sessionEnd = time) else it
-    })
+    fun withOffsets(zone: ZoneId): SoundCatalog {
+        if (clips.none { it.startOffset == null || it.endOffset == null }) return this
+        return copy(clips = clips.map { it.withOffsets(zone) })
+    }
+
+    fun ended(session: Long, time: Long, zone: ZoneId): SoundCatalog {
+        val offset = zone.rules.getOffset(Instant.ofEpochMilli(time)).totalSeconds
+        return copy(clips = clips.map {
+            if (it.session == session) it.copy(sessionEnd = time, endOffset = offset) else it
+        })
+    }
 
     fun snoringMs(day: LocalDate, zone: ZoneId, days: Int = 1): Long {
         val from = day.minusDays(days - 1L)

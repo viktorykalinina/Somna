@@ -133,7 +133,7 @@ class JoinedIntervalsTest {
         val restored = Diary.decode(saved.encode()).addSpans(pair.spans + off(32, 58))
         val reviewed = restored.idle().first()
         assertEquals(2, restored.idle().size)
-        assertEquals(split, reviewed.parts)
+        assertEquals(split.map { it.copy(startZone = zone.id, endZone = zone.id) }, reviewed.parts)
         assertEquals(off(0, 31), reviewed.source)
         assertEquals(18 * MINUTE, Journal(restored, zone).daily(day).total)
         val removed = saved.save(false)

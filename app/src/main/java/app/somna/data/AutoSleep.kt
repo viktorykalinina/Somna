@@ -18,7 +18,7 @@ internal fun Journal.validateAutoSleep(day: LocalDate, ids: Set<String>, latest:
     val newZero = latest.noSleep[yesterday.toString()]?.checked == true &&
         diary.noSleep[yesterday.toString()]?.checked != true
     if (latest.latency.minutes != diary.latency.minutes || !draft.autoIds.containsAll(ids) ||
-        newZero && draft.original.any { it.id in ids && it.parts.first().end.day(zone) == yesterday }
+        newZero && draft.original.any { it.id in ids && it.parts.first().let { part -> part.end.day(part.endZone.orZone(zone)) == yesterday } }
     ) throw EditingConflict()
 }
 
@@ -27,8 +27,9 @@ internal fun Journal.validateAutoSleep(day: LocalDate, ids: Set<String>, latest:
 internal fun Journal.sleepDraft(day: LocalDate, watch: List<Range> = emptyList()): SleepDraft {
     val current = groups(day)
     fun Group.eveningOf(date: LocalDate): Boolean {
-        val end = parts.first().end.local(zone)
-        return !reviewed && source?.active == false && end.hour >= 20 && end.toLocalDate() == date
+        val end = parts.first().let { it.end.local(it.endZone.orZone(zone)) }
+        return !reviewed && source?.active == false && !parts.first().inTransit(zone) &&
+            end.hour >= 20 && end.toLocalDate() == date
     }
 
     // Before a night's first save, Journal.date cannot yet see its morning
@@ -71,7 +72,9 @@ private fun Journal.autoSleepIds(day: LocalDate, groups: List<Group>, watch: Lis
     val run = mutableListOf<Group>()
     fun finish() {
         val last = run.lastOrNull()?.parts?.first() ?: return
-        if (date(last.end) == day) {
+        val local = last.endZone.orZone(zone)
+        val wakeDay = if (last.inTransit(zone)) last.end.day(local) else date(last.end, local)
+        if (wakeDay == day) {
             val total = run.sumOf { group -> group.parts.first().let { it.end - it.start } }
             if (run.size >= 2 && total >= MIN_TOTAL) result.addAll(run.map { it.id })
             // Two large intervals can already be one editable suggestion

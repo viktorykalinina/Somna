@@ -19,4 +19,9 @@
     <string name="widget_square">正方形</string>
     <string name="widget_tall">纵向</string>
     <string name="widget_resize">此设置仅更改预览。如需调整主屏幕上小组件的大小，请长按小组件并拖动边缘。可用尺寸取决于主屏幕启动器。</string>
+    <string name="widget_waiting">请确认将小组件添加到主屏幕。</string>
+    <string name="widget_placed">已添加小组件。如果没有看到，请查看主屏幕的其他页面。</string>
+    <string name="widget_unconfirmed">尚未确认添加。请检查是否有空位，解锁主屏幕布局后重试。</string>
+    <string name="widget_unsupported">无法直接从应用添加。请长按主屏幕空白处，打开“小组件”并选择 Somna。</string>
+    <string name="widget_home">打开主屏幕</string>
 </resources>

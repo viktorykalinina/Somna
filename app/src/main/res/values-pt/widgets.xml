@@ -19,4 +19,9 @@
     <string name="widget_square">Quadrado</string>
     <string name="widget_tall">Alto</string>
     <string name="widget_resize">Isso só muda a prévia. Para redimensionar um widget na tela inicial, toque nele e segure, depois arraste as bordas. Os tamanhos disponíveis dependem do app da tela inicial.</string>
+    <string name="widget_waiting">Confirme a adição do widget à tela inicial.</string>
+    <string name="widget_placed">Widget adicionado. Se não estiver visível, confira as outras páginas da tela inicial.</string>
+    <string name="widget_unconfirmed">Adição não confirmada. Verifique o espaço livre, desbloqueie o layout da tela inicial e tente de novo.</string>
+    <string name="widget_unsupported">Não é possível adicionar pelo app. Toque e segure uma área vazia da tela inicial, abra Widgets e escolha Somna.</string>
+    <string name="widget_home">Abrir tela inicial</string>
 </resources>

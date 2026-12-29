@@ -8,7 +8,9 @@ import app.somna.R
 import app.somna.data.Journal
 import app.somna.i18n.UiText
 import java.security.MessageDigest
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.Base64
 import java.util.TreeMap
 
@@ -22,7 +24,21 @@ data class WatchSession(
     val id: String,
     val label: UiText? = null,
     val stages: List<Stage> = emptyList(),
-)
+    val startZoneOffset: ZoneOffset? = null,
+    val endZoneOffset: ZoneOffset? = null,
+) {
+    // Health Connect supplies offsets for session boundaries, not each stage.
+    // Use one available offset throughout if its counterpart is missing.
+    internal val onsetOffset get() = startZoneOffset ?: endZoneOffset
+    internal val wakeOffset get() = endZoneOffset ?: startZoneOffset
+
+    internal fun wakeDate(journal: Journal): LocalDate {
+        val wake = asleep.last().end
+        val zone = wakeOffset ?: journal.zone
+        return if (onsetOffset != wakeOffset) Instant.ofEpochMilli(wake).atZone(zone).toLocalDate()
+        else journal.date(wake, zone)
+    }
+}
 
 data class WatchSteps(val start: Long, val end: Long, val count: Long, val source: String)
 
@@ -32,7 +48,8 @@ internal fun newestSuggestion(
     sessions: List<WatchSession>, journal: Journal, today: LocalDate,
 ): LocalDate? = sessions.asSequence()
     .filter { "watch-" + it.id !in journal.diary.reviews }
-    .mapNotNull { session -> session.asleep.lastOrNull()?.let { journal.date(it.end) } }
+    .filter { it.asleep.isNotEmpty() }
+    .map { it.wakeDate(journal) }
     .filter { it <= today }
     .maxOrNull()
 

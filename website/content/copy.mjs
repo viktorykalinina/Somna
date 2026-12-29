@@ -25,6 +25,8 @@ export const copy = {
     hostLink: 'Конфиденциальность на GitHub',
     guideSections: [
       {id:'diary', title:'Как записать сон', paragraphs:[
+        'Проведите по полосе дней в «Истории сна» вправо для перехода к предыдущей неделе или влево для перехода к следующей. В «Настройках» можно выбрать начало недели в понедельник или воскресенье.',
+        'Чтобы перейти к другой дате, откройте календарь Somna. Нажмите на заголовок с месяцем и годом для выбора месяца, затем на год для выбора года. Выберите день и нажмите «Применить».',
         'В «Истории сна» откройте «Сон», выберите день и нажмите «Редактировать сон». Отметьте все периоды, когда вы спали, и нажмите «Сохранить». Остальные предложения за этот день перейдут в архив. Кнопка «Просмотреть архивные» открывает все периоды, включая отмеченные. Там можно изменить выбор.',
         'Проверьте дату над списком. В редакторе и архиве рядом с датой видны «Сегодня» или «Вчера». Для перехода с прошлого дня на текущий нажмите «Сегодня». Если время окончания записи еще не наступило по часам телефона, Somna сохранит запись и учтет ее только после окончания. Для разделенной записи важен конец последней части.',
         'Чтобы получать подсказки, разрешите доступ к истории использования телефона. Somna предложит паузы дольше 15 минут. Паузы от 15 минут каждая можно объединить, если между ними прошло меньше двух минут. Несколько коротких включений и выключений экрана внутри этого промежутка не мешают объединению. Работа распознанного будильника считается бездействием. История до обновления не пересчитывается.',
@@ -32,6 +34,15 @@ export const copy = {
         'Если вы уснули с включенным экраном, выберите «Экран включен» и укажите границы сна. Если нужного периода нет, нажмите «Добавить сон вручную». Кнопка «Добавить пробуждение» делит период на две части. Время засыпания по умолчанию составляет 10 минут. Для каждой части его можно изменить от нуля до полной длительности этой части.',
         'Чтобы считать сон с самого начала периода, нажмите «0 минут» на его карточке, затем «Сохранить». В окне редактирования под полем времени засыпания тоже есть кнопка «0 минут». В этом случае сначала нажмите «Применить». Другие периоды и настройка по умолчанию не изменятся.',
         'Чтобы сразу считать сон с начала всех новых периодов, в «Настройках» выберите «Засыпание», нажмите «0 минут» и «Сохранить». Уже записанный сон не изменится.'
+      ]},
+      {id:'zones', title:'Сон в разных часовых поясах', paragraphs:[
+        'Если вы уснули и проснулись в разных часовых поясах, ищите сон на местную дату пробуждения. Somna вычитает время засыпания из фактически прошедшего времени. После смены пояса телефона сохраненные периоды не сдвигаются.',
+        'В «Редактировать сон» откройте период и проверьте пояс отдельно у начала и конца. В поиске укажите город или смещение UTC. «Сохранить момент и длительность» меняет показания часов в выбранном поясе. «Оставить время на часах» сохраняет местное время и может изменить длительность. Если при переводе часов время повторяется, выберите нужное смещение UTC.',
+        'В авиарежиме телефон может определить новый пояс с задержкой. При первом чтении старых периодов без пояса Somna применяет текущий пояс телефона. Проверьте время сна в поездках вручную.'
+      ]},
+      {id:'moon', title:'Фаза Луны на карточке сна', paragraphs:[
+        'Фаза Луны зависит от выбранной даты. Somna рассчитывает ее на телефоне без разрешений. Без координат небесный север на изображении находится сверху.',
+        'Чтобы уточнить наклон Луны, нажмите на нее и выберите «Использовать примерное местоположение». Разрешите доступ при использовании приложения. Для прошлых дат Somna тоже использует текущее место наблюдения. Координаты обрабатываются только в памяти телефона и не попадают в дневник.'
       ]},
       {id:'continuity', title:'Основной сон и пробуждения', paragraphs:[
         'Somna автоматически определяет основной сон за день. Это самый длинный период сна с учетом перерывов. Части сна с перерывами до 60 минут включительно относятся к одному периоду. Если вы добавили пробуждение внутри одной записи, ее части остаются вместе и при более долгом перерыве. Время бодрствования вычитается. Короткий дневной сон вне основного периода учитывается отдельно.',
@@ -52,6 +63,7 @@ export const copy = {
         'В конце интервала микрофон выключается до следующего сеанса. «Стоп» в приложении или уведомлении отключает и запись, и расписание. Если Android остановил Somna, вы убрали ее из списка недавних приложений или перезагрузили телефон, откройте Somna для восстановления включенного расписания.',
         'После остановки откройте дату окончания сеанса. Прослушайте фрагмент и выберите категорию звука. В статистику храпа за день и 7 дней входит только время звучания в сохраненных фрагментах, которые вы отметили как «Храп». Somna не переносит их на всю ночь и не меняет длительность сна.',
         'Somna автоматически экономит место. На Android 10 и новее Somna может сжимать новые фрагменты с потерями качества в формате Opus. Если Opus недоступен, приложение использует сжатие без потерь или оставляет исходный звук. Старые записи текущего архива Somna постепенно сжимает в фоне без потерь. Метки и сроки хранения сохраняются.',
+        'Somna запоминает местное время начала фрагмента и дату окончания сеанса. Для старых записей без смещения UTC Somna при первом чтении использует текущий пояс телефона. После смены пояса дата и время в архиве не сдвигаются.',
         'По умолчанию каждый фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.',
         'Нажмите «Сохранить навсегда» у любого фрагмента, чтобы исключить его из автоматической очистки. Фильтр «Сохраненные» покажет такие записи за все даты. При отмене сохранения действует исходный срок. Если он уже истек, фрагмент будет удален сразу после подтверждения.',
         'Somna хранит записи в зашифрованном виде только на телефоне. В «Звуках» можно удалить отдельный фрагмент или весь текущий архив вместе с метками. При очистке данных или удалении приложения будут удалены и бессрочно сохраненные записи. Восстановить их из облака нельзя.',
@@ -69,20 +81,22 @@ export const copy = {
         'В «Статистике» откройте «Режим». По умолчанию показаны последние семь полных дней, включая вчерашний. Перелистывайте недели или выберите последнюю дату периода в календаре.',
         'Дефицит за 7 дней показывает, сколько минут суммарно не хватило до личной нормы. Somna считает нехватку отдельно по норме каждой даты и складывает только положительные значения. Если вы отметили «Сна не было», учитывается вся норма. Пропуски исключаются. Более долгий сон в другие дни не уменьшает дефицит.',
         'Индекс регулярности сна (SRI) показывает, как часто вы спите или бодрствуете в одно и то же время в соседние дни. Somna сравнивает отметки с разницей в 24 часа, включая дневной сон и пробуждения. Чем чаще состояние совпадает, тем выше индекс. Длительность сна оценивается отдельно.',
-        'Для этого расчета сутки идут с 20:00 накануне до 20:00 выбранной даты. Somna сравнивает только соседние отмеченные дни. Пропуски и сутки с переводом часов исключаются. Отметка «Сна не было» учитывается как бодрствование. Если нет соседних дней для сравнения или в них совсем не было сна, оценки нет.',
+        'Для этого расчета сутки идут с 20:00 накануне до 20:00 выбранной даты. Somna сравнивает только соседние отмеченные дни. Somna пропускает дни без отметок, сутки с переводом часов и дни со сменой пояса во время сна. Соседние дни с разными смещениями UTC на их границе также не сравниваются. Отметка «Сна не было» учитывается как бодрствование. Если нет соседних дней для сравнения или в них совсем не было сна, оценки нет.',
         'При неполных данных индекс предварительный. За полную неделю его можно сравнить с результатами исследования взрослых 40-79 лет. Значения ниже 71,6 относятся к низкой регулярности, от 71,6 до 87,3 включительно - к средней, выше 87,3 - к высокой. Эти границы отражают результаты участников исследования. Они не задают медицинскую норму и не применяются к несовершеннолетним.'
       ], sources:[
         ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8503839/', 'Как рассчитывают индекс регулярности сна'],
         ['https://pubmed.ncbi.nlm.nih.gov/39603689/', 'Исследование регулярности сна у взрослых 40-79 лет']
       ]},
       {id:'widgets', title:'Как добавить виджет', paragraphs:[
-        'В Somna Free 1.9.2 откройте «Настройки», найдите «Виджеты» и выберите виджет. Подтвердите добавление на главный экран. Если телефон не поддерживает добавление из приложения, нажмите и удерживайте свободное место на главном экране, откройте список виджетов и найдите Somna.',
+        'В Somna Free 1.10.0 откройте «Настройки», затем «Виджеты». Выберите виджет и нажмите «Добавить на главный экран». Подтвердите размещение в окне приложения главного экрана. Somna проверит, появился ли новый виджет. Нажмите «Открыть главный экран» и проверьте соседние страницы.',
+        'Если добавление не подтверждено, проверьте свободное место и блокировку раскладки. Если добавление из приложения не поддерживается, удерживайте палец на свободном месте главного экрана, откройте «Виджеты» и выберите Somna вручную.',
         '«Сон сегодня» показывает подтвержденную длительность сна и вашу норму на сегодня. Нажмите на виджет, чтобы открыть историю сна.',
         '«Моя неделя» показывает график за текущую неделю. Она начинается с понедельника или воскресенья по вашему выбору в настройках. Среднее учитывает только отмеченные дни, включая дни с отметкой «Сна не было». Нажмите на виджет, чтобы открыть статистику.',
         'В разделе «Форма образца» выберите исходные пропорции, широкий, квадратный или высокий вид. Это меняет только образец. На главном экране удерживайте виджет и потяните рамку по горизонтали или вертикали. Доступные размеры зависят от приложения рабочего стола.',
         'Итоги можно увидеть, не открывая Somna. Чтобы скрыть их, удерживайте виджет и удалите его с главного экрана. Записи останутся в дневнике.'
       ]},
       {id:'drive', title:'Как синхронизировать личный дневник', paragraphs:[
+        'Перед синхронизацией через аккаунт или файл обновите Somna на всех устройствах до 1.10.0 или новее. В личную копию входят пояса или смещения UTC для начала и конца периодов. В общие итоги они не попадают. Ранние версии Somna могут не прочитать обновленную копию.',
         'Откройте первый раздел «Синхронизация» в «Настройках» или нажмите кнопку аккаунта справа вверху любой основной вкладки. На ней видно «Без аккаунта» или первую букву адреса Google.',
         'Нажмите «Войти через Google». Если аккаунт уже подключен для приглашений, нажмите «Синхронизировать дневник». Проверьте адрес и подтвердите объединение. На другом телефоне подключите тот же аккаунт. Somna найдет копию в скрытой папке Диска. Можно также оставить дневник только на телефоне.',
         'Личная копия включает записи сна, архив, историю экрана, нормы и анкету расчета нормы. Отметки о самочувствии и привычках, звуки и их метки остаются только на телефоне. Это относится и к копии в отдельном файле.',
@@ -105,6 +119,7 @@ export const copy = {
         'В «Статистике» откройте «Сравнение». Выберите одного человека, который открыл вам доступ, и сравните свой сон с его итогами по дням, неделям, месяцам или календарным годам. Чтобы посмотреть другие итоги, выберите другого человека.'
       ]},
       {id:'watch', title:'Как добавить сон с часов', paragraphs:[
+        'Somna учитывает смещения UTC начала и конца сеанса, если Health Connect их передает. Проверьте местное время сна в поездке перед сохранением.',
         'В приложении часов включите передачу сна в Health Connect. В «Настройках» Somna откройте «Умные часы» и нажмите «Подключить часы». Подтвердите чтение сна. Для подсказок о движении можно отдельно включить «Также читать шаги».',
         'В «Истории сна» откройте «Сон» и выберите день с сохраненным сном. Пока приложение открыто, Somna показывает фазы сна за последние 14 суток, если часы передали их в Health Connect. Рядом на отдельной ленте видна активность экрана телефона. По ней нельзя определить фазы сна. Somna не сохраняет и не передает исходные данные о фазах.',
         'Когда вы открываете Somna, приложение автоматически сравнивает записи сна с часов и активность телефона, если вы разрешили доступ к истории использования. Включенный экран, фоновое видео или случайное переключение трека с наушников сами по себе не сокращают сон.',
@@ -115,7 +130,7 @@ export const copy = {
     ],
     termsSections: [
       {title:'Для чего нужна Somna', paragraphs:[
-        'Somna Free 1.9.2 - личный дневник сна для Android 9 и новее. Для смены языка откройте «Настройки» и нажмите на глобус вверху. Доступны русский, английский, испанский, португальский, французский, немецкий, вьетнамский и упрощенный китайский. Можно выбрать язык телефона или найти язык по названию. Приложение помогает записывать сон, просматривать статистику и сравнивать длительность сна с выбранной нормой. Сайт содержит описание приложения и инструкции.',
+        'Somna Free 1.10.0 - личный дневник сна для Android 9 и новее. Для смены языка откройте «Настройки» и нажмите на глобус вверху. Доступны русский, английский, испанский, португальский, французский, немецкий, вьетнамский и упрощенный китайский. Можно выбрать язык телефона или найти язык по названию. Приложение помогает записывать сон, просматривать статистику и сравнивать длительность сна с выбранной нормой. Сайт содержит описание приложения и инструкции.',
         'Паузы в использовании телефона, записи с часов и расчет нормы дают ориентир. Проверяйте предложенные периоды и исправляйте ошибки. Приложение не предназначено для диагностики или лечения.'
       ]},
       {title:'Доступ и хранение', paragraphs:[
@@ -159,6 +174,8 @@ export const copy = {
     hostLink: 'GitHub Privacy Statement',
     guideSections: [
       {id:'diary', title:'Record your sleep', paragraphs:[
+        'In Sleep history, swipe right on the row of dates for the previous week or left for the next week. Choose Monday or Sunday as the first day of the week in Settings.',
+        'To jump to a date, open the Somna calendar. Tap the month and year heading to choose a month, then tap the year to choose a year. Select a day and tap Apply.',
         'In Sleep history, open Sleep, pick a date and tap Edit sleep. Select all the periods you slept through and tap Save. Somna archives the remaining suggestions for that day. Tap View archive to review every period, including those already selected, and change your choices.',
         'Check the date above the list. The editor and archive label today and yesterday. Tap Today to return from a past date. If a record ends in the future according to your phone clock, Somna keeps it and waits until it ends before including it in sleep totals. For a split record this means the end of the last segment.',
         'For suggestions, grant usage access on your phone. Somna suggests breaks in screen activity longer than 15 minutes. Somna can combine breaks lasting at least 15 minutes each if the gap between them is under two minutes, even if the screen turned on and off several times during that gap. Time in a recognized alarm app counts as inactivity. The update leaves earlier history unchanged.',
@@ -166,6 +183,15 @@ export const copy = {
         'If you left the screen on, choose Screen on and enter your sleep times. If the period is missing, tap Add sleep manually. Use Add awake time to split a period in two. The default time to fall asleep is 10 minutes. You can set it for each part from zero up to the length of that part.',
         'To count sleep from the start of a period, tap 0 minutes on its card, then Save. You can also tap 0 minutes below the time to fall asleep field in the editor, then Apply and Save. Other periods and your default stay unchanged.',
         'To use zero minutes for all new periods, open Settings, choose Time to fall asleep, then tap 0 minutes and Save. Existing records stay unchanged.'
+      ]},
+      {id:'zones', title:'Sleep across time zones', paragraphs:[
+        'If you went to sleep and woke up in different time zones, look for your sleep on the local date you woke up. Somna subtracts your time to fall asleep from the actual elapsed time. Changing the phone time zone does not shift saved periods.',
+        'In Edit sleep, open the period and check the start and end time zones separately. Search by city or UTC offset. Keep the same instant and duration shows the same moment in the chosen zone. Keep the local clock time preserves the time shown on the clock and may change the duration. If a clock change repeats a local time, choose the UTC offset you meant.',
+        'In airplane mode, the phone may detect a new time zone late. When Somna first reads older periods without a zone, it uses the current phone time zone. Check your travel dates manually.'
+      ]},
+      {id:'moon', title:'Moon phase on the sleep card', paragraphs:[
+        'Somna calculates the Moon phase for the selected date on your phone without needing permission. Without a location, the image shows celestial north at the top.',
+        'To adjust the tilt, tap the Moon and choose Use approximate location. Allow access while using the app. Somna uses your current viewing location even for past dates. It handles the coordinates only in memory and leaves them out of your diary.'
       ]},
       {id:'continuity', title:'Main sleep and awakenings', paragraphs:[
         'Somna automatically identifies your longest sleep period as your main sleep. It combines sleep segments separated by up to 60 minutes. If you add an awakening within a single entry, the segments stay together even when that break lasts longer. Time awake is excluded from sleep duration. Short naps outside the main sleep period are counted separately.',
@@ -186,6 +212,7 @@ export const copy = {
         'The microphone turns off at the end of the interval until the next session. Tap Stop in Somna or the notification to turn off both recording and the schedule. If Android stops Somna, you remove it from recent apps or you restart your phone, reopen Somna to resume an enabled schedule.',
         'After you stop recording, open the date the session ended. Play a clip and select its sound category. Daily and 7-day snoring totals count only audible time in saved clips you marked Snoring. Somna does not extrapolate to the whole night or change your sleep duration.',
         'Somna saves space automatically. On Android 10 and later, Somna uses lossy Opus compression for new clips when the phone supports it. Otherwise it uses lossless compression or keeps the original audio. Somna uses only lossless compression for older clips and processes them in the background, a few at a time. Labels and retention periods stay the same.',
+        'Somna keeps the local start time of a clip and the local date the session ended. For older clips without UTC offsets, it uses the phone time zone when it first reads them. Later time zone changes do not shift these dates and times.',
         'By default each clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.',
         'Tap Keep forever on any clip to exclude it from automatic cleanup. The Saved filter shows these clips across all dates. If you undo this choice, the original expiry still applies. If the clip has already expired, it is deleted as soon as you confirm.',
         'Somna stores encrypted recordings only on your phone. In Sounds you can delete one clip or the entire current archive, including labels. Clearing app data or uninstalling Somna also deletes clips marked Keep forever. You cannot restore them from the cloud.',
@@ -203,20 +230,22 @@ export const copy = {
         'In Statistics, open Routine. By default, you see the seven completed days ending yesterday. Browse earlier weeks or pick the last date of the period on the calendar.',
         'The 7-day shortfall adds up the minutes you fell short of your personal goal on each recorded date. A day marked No sleep contributes its entire goal. Missing days are skipped. Extra sleep on other days does not reduce the total.',
         'The Sleep Regularity Index (SRI) measures how often you are in the same state, asleep or awake, at points 24 hours apart on consecutive days. It includes naps and awakenings. More matches mean a higher index. Sleep duration is assessed separately.',
-        'For this calculation, a day runs from 8 pm the previous evening to 8 pm on the selected date. Somna compares consecutive recorded days only. It skips missing days and days with a clock change. A day marked No sleep counts as time awake. There is no score without consecutive recorded days or if there was no sleep in the days compared.',
+        'For this calculation, a day runs from 8 pm the previous evening to 8 pm on the selected date. Somna compares consecutive recorded days only. It skips missing days, days with a clock change and days when you changed time zones during sleep. It also skips pairs with different UTC offsets at the boundary between days. A day marked No sleep counts as time awake. There is no score without consecutive recorded days or if there was no sleep in the days compared.',
         'A partial week gives a preliminary index. For a complete week, you can compare the index with results from a study of adults aged 40 to 79. Regularity was low below 71.6, moderate from 71.6 through 87.3 and high above 87.3. These research categories are not medical standards and do not apply to anyone under 18.'
       ], sources:[
         ['https://pmc.ncbi.nlm.nih.gov/articles/PMC8503839/', 'How the Sleep Regularity Index is calculated'],
         ['https://pubmed.ncbi.nlm.nih.gov/39603689/', 'Study of sleep regularity in adults aged 40 to 79']
       ]},
       {id:'widgets', title:'Add a home screen widget', paragraphs:[
-        'In Somna Free 1.9.2, open Settings, find Widgets, choose a widget and confirm you want to add it to your home screen. If your phone does not support adding widgets from an app, touch and hold an empty space on the home screen, open the widget list and find Somna.',
+        'In Somna Free 1.10.0, open Settings, then Widgets. Choose a widget and tap Add to home screen. Confirm placement in your launcher. Somna checks whether a new widget appeared. Tap Open home screen and check the other pages too.',
+        'If placement was not confirmed, check for free space and unlock the home screen layout. If your launcher cannot add widgets from Somna, press and hold an empty area on your home screen, open Widgets and choose Somna manually.',
         'Sleep today shows how much sleep you recorded today and your goal for the day. Tap it to open Sleep history.',
         'My week shows the current week starting on the day you chose in Settings. The average includes only recorded days, including days marked No sleep. Tap the widget to open Statistics.',
         'Under Preview shape, try Default, Wide, Square or Tall. This changes the preview only. On your home screen, touch and hold the widget and drag its edges horizontally or vertically. Available sizes depend on your launcher.',
         'Anyone who can see your home screen can see these totals. To hide them, touch and hold the widget and remove it from the home screen. Your diary entries stay in Somna.'
       ]},
       {id:'drive', title:'Sync your private diary', paragraphs:[
+        'Before syncing by account or file, update every device to Somna 1.10.0 or later. Personal copies include time zone IDs or UTC offsets at the start and end of each period. Shared totals exclude them. Older versions may be unable to read the updated copy.',
         'Open Sync at the top of Settings or tap the account button at the top right of any main tab. It shows No account or the first letter of your Google email address.',
         'Tap Sign in with Google. If you already use this account for invitations, tap Sync my diary. Check the address and confirm the merge. Use the same account on your other phone. Somna finds the copy in its hidden Drive folder. You can also keep the diary on your phone only.',
         'Your private copy includes sleep records, archived periods, screen history, goals and the goal questionnaire. Your check-ins, sounds and labels stay only on your phone. The same exclusions apply to file backups.',
@@ -239,6 +268,7 @@ export const copy = {
         'In Statistics, open Comparison. Choose one person who shared their totals with you. Compare your sleep with theirs by day, week, month or calendar year. To see another person’s totals, select their name.'
       ]},
       {id:'watch', title:'Add sleep from your watch', paragraphs:[
+        'Somna uses the UTC offsets for the start and end of the session when Health Connect provides them. Check local times before saving sleep recorded during travel.',
         'Enable sleep sync with Health Connect in your watch app. In Somna settings, open Smartwatch and tap Connect watch. Allow read access to sleep. To see movement hints, you can separately select Also read steps.',
         'In Sleep history, open Sleep and select a day with saved sleep. While the app is open, Somna shows matching sleep stages from the last 14 days if your watch shared them with Health Connect. A separate timeline shows phone screen activity. Screen activity alone cannot identify sleep stages. Somna does not save or share raw sleep stages.',
         'With usage access, Somna automatically compares sleep from your watch with phone activity while Somna is open. Leaving the screen on, playing a video or accidentally skipping a track with your headphones does not by itself shorten your sleep.',
@@ -249,7 +279,7 @@ export const copy = {
     ],
     termsSections: [
       {title:'Purpose of Somna',paragraphs:[
-        'Somna Free 1.9.2 is a personal sleep diary for Android 9 and later. Tap the globe at the top of Settings to follow your phone or search for a language. Choose English, Russian, Spanish, Portuguese, French, German, Vietnamese or Simplified Chinese. It helps you record sleep, review statistics and compare your sleep duration with a chosen goal. This site provides information and instructions for the app.',
+        'Somna Free 1.10.0 is a personal sleep diary for Android 9 and later. Tap the globe at the top of Settings to follow your phone or search for a language. Choose English, Russian, Spanish, Portuguese, French, German, Vietnamese or Simplified Chinese. It helps you record sleep, review statistics and compare your sleep duration with a chosen goal. This site provides information and instructions for the app.',
         'Screen activity, watch records and the goal calculator provide estimates. Review the suggested periods and correct any mistakes. Somna is not intended to diagnose or treat medical conditions.'
       ]},
       {title:'Access and storage',paragraphs:[

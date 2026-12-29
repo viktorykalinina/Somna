@@ -19,4 +19,9 @@
     <string name="widget_square">Quadratisch</string>
     <string name="widget_tall">Hoch</string>
     <string name="widget_resize">Dies ändert nur die Vorschau. Um die Größe eines Widgets auf dem Startbildschirm anzupassen, halte es gedrückt und ziehe an den Rändern. Die verfügbaren Größen hängen vom Launcher ab.</string>
+    <string name="widget_waiting">Bestätige das Hinzufügen zum Startbildschirm.</string>
+    <string name="widget_placed">Widget hinzugefügt. Wenn du es nicht siehst, prüfe auch die anderen Seiten des Startbildschirms.</string>
+    <string name="widget_unconfirmed">Kein neues Widget bestätigt. Prüfe, ob Platz frei ist, entsperre das Startbildschirmlayout und versuche es erneut.</string>
+    <string name="widget_unsupported">Direktes Hinzufügen ist nicht möglich. Halte eine freie Stelle auf dem Startbildschirm gedrückt, öffne „Widgets“ und wähle Somna.</string>
+    <string name="widget_home">Startbildschirm öffnen</string>
 </resources>

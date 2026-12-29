@@ -1,0 +1,11 @@
+<resources>
+    <string name="moon_new">Trăng non đầu tháng</string>
+    <string name="moon_waxing_crescent">Trăng lưỡi liềm đầu tháng</string>
+    <string name="moon_first_quarter">Trăng thượng huyền</string>
+    <string name="moon_waxing_gibbous">Trăng khuyết đầu tháng</string>
+    <string name="moon_full">Trăng tròn</string>
+    <string name="moon_waning_gibbous">Trăng khuyết cuối tháng</string>
+    <string name="moon_last_quarter">Trăng hạ huyền</string>
+    <string name="moon_waning_crescent">Trăng lưỡi liềm cuối tháng</string>
+    <string name="moon_illumination">%1$s, độ chiếu sáng %2$s</string>
+</resources>

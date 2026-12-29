@@ -3,6 +3,7 @@ package app.somna.sound
 import app.somna.security.ProtectedRecord
 import java.io.File
 import java.io.IOException
+import java.time.ZoneId
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,7 +68,10 @@ internal class SoundArchive(
             require(UUID.fromString(clip.id).toString() == clip.id)
             require(clip.durationMs in 1..15_000 && clip.activeMs in 1..clip.durationMs)
         }
-        return publish(catalog, write = false)
+        // Before 1.9.3 the encrypted index had only instants. Pin their local
+        // presentation once using the rules at the original recording times.
+        val anchored = catalog.withOffsets(ZoneId.systemDefault())
+        return publish(anchored, write = anchored !== catalog)
     }
 
     @Synchronized fun add(session: Long, snippet: Snippet): SoundCatalog {
@@ -75,6 +79,7 @@ internal class SoundArchive(
         appending = null
         val id = UUID.randomUUID().toString()
         val clip = SoundClip(id, snippet.start, snippet.durationMs, snippet.activeMs,
+            startOffset = snippet.startOffset, endOffset = snippet.startOffset,
             session = session, hint = snippet.hint)
         val bytes = ClipAudio.encode(snippet.pcm)
         try { record(id).write(bytes) } finally { bytes.fill(0) }
@@ -145,7 +150,8 @@ internal class SoundArchive(
 
     @Synchronized fun keep(id: String, keepForever: Boolean) = publish(read().keep(id, keepForever))
 
-    @Synchronized fun end(session: Long) = publish(read().ended(session, now()))
+    @Synchronized fun end(session: Long, time: Long = now(), zone: ZoneId = ZoneId.systemDefault()) =
+        publish(read().ended(session, time, zone))
 
     @Synchronized fun delete(id: String): SoundCatalog {
         val catalog = read()

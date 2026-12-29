@@ -15,26 +15,29 @@ internal const val IDLE_THRESHOLD = 15 * MINUTE
 internal const val JOIN_GAP_LIMIT = 2 * MINUTE
 
 @Serializable
-data class ScreenSpan(val start: Long, val end: Long, val active: Boolean) {
+data class ScreenSpan(val start: Long, val end: Long, val active: Boolean,
+                      val startZone: String? = null, val endZone: String? = null) {
     val id get() = (if (active) "on" else "off") + "_${start}_${end}"
     val suggested get() = !active && end - start > IDLE_THRESHOLD
-    fun valid() = start > 0 && end in (start + 1)..MAX_TIMESTAMP
+    fun valid() = start > 0 && end in (start + 1)..MAX_TIMESTAMP &&
+        validZone(startZone) && validZone(endZone)
 }
 
 private const val MAX_TIMESTAMP = 253402300799999L
 
 @Serializable
-data class Part(val start: Long, val end: Long, val delay: Int, val selected: Boolean) {
+data class Part(val start: Long, val end: Long, val delay: Int, val selected: Boolean,
+                val startZone: String? = null, val endZone: String? = null) {
     val sleepStart get() = start + delay * MINUTE
     val duration get() = end - sleepStart
     val maxDelay get() = ((end - start) / MINUTE).toInt()
-    fun valid() = start in 1 until end && end <= MAX_TIMESTAMP && delay in 0..maxDelay
+    fun valid() = start in 1 until end && end <= MAX_TIMESTAMP && delay in 0..maxDelay && validZone(startZone) && validZone(endZone)
 
     fun split(from: Long, until: Long, defaultDelay: Int): List<Part> {
         require(from > start && until < end && from < until)
         return listOf(
-            copy(end = from, delay = minOf(delay, ((from - start) / MINUTE).toInt())),
-            create(until, end, defaultDelay, selected)
+            copy(end = from, endZone = startZone, delay = minOf(delay, ((from - start) / MINUTE).toInt())),
+            create(until, end, defaultDelay, selected).copy(startZone = endZone, endZone = endZone)
         )
     }
 
@@ -101,7 +104,9 @@ data class Diary(
         return Diary(
             spans = (spans + other.spans).ordered(),
             reviews = mergeMap(reviews, other.reviews,
-                compareBy<Entry> { it.changed }.thenBy { json.encodeToString(it.parts) }),
+                compareBy<Entry> { it.changed }
+                    .thenBy { entry -> entry.parts.count { it.startZone != null && it.endZone != null } }
+                    .thenBy { json.encodeToString(it.parts) }),
             goals = mergeMap(goals, other.goals, settingOrder),
             noSleep = mergeMap(noSleep, other.noSleep,
                 compareBy<NoSleep> { it.changed }.thenBy { it.checked }),
@@ -117,9 +122,25 @@ data class Diary(
     }
 }
 
-private fun List<ScreenSpan>.ordered() = distinct().sortedWith(
-    compareBy<ScreenSpan> { it.start }.thenBy { it.end }.thenBy { it.active }
-)
+// Endpoint identity stays the same across devices and older backups.
+private val orderSpans = compareBy<ScreenSpan> { it.start }.thenBy { it.end }.thenBy { it.active }
+    .thenByDescending { it.startZone != null && it.endZone != null && it.startZone != it.endZone }
+    .thenByDescending { it.endZone }.thenByDescending { it.startZone }
+
+private fun List<ScreenSpan>.ordered(): List<ScreenSpan> {
+    var ordered = true
+    for (i in 1 until size) {
+        val a = this[i-1]
+        val b = this[i]
+        if (a.start > b.start || a.start == b.start && (a.end > b.end ||
+            a.end == b.end && (a.active || !b.active))) {
+            ordered = false
+            break
+        }
+    }
+    if (ordered) return this
+    return sortedWith(orderSpans).distinctBy { it.id }
+}
 
 private fun <T : Any> mergeMap(a: Map<String, T>, b: Map<String, T>, order: Comparator<T>) =
     a.toMutableMap().also { map ->
@@ -248,7 +269,7 @@ private fun Diary.freshSources(now: Long): List<Source> {
         if (eligible && previous != null && span.start - previous.span.end in 0L until JOIN_GAP_LIMIT &&
             reserved.overlap(previous.span.end, span.start) == null
         ) {
-            result[tail] = Source(previous.span.copy(end = span.end), previous.count + 1)
+            result[tail] = Source(previous.span.copy(end = span.end, endZone = span.endZone), previous.count + 1)
         } else {
             result.add(Source(span))
             tail = if (eligible) result.lastIndex else -1
@@ -268,27 +289,46 @@ class Journal(val diary: Diary, val zone: ZoneId, val now: Long = System.current
     // expose only a prefix that could overwrite the rest when saved.
     private val completed = diary.reviews.filterValues { it.parts.last().end <= now }
     private val today = now.day(zone)
+    // Health Connect may give a UTC offset while a phone supplies a city.
+    private fun nightKey(day: LocalDate, local: ZoneId) = day to day.atStartOfDay(local).offset
     private val early = completed.values.flatMap { it.parts }.filter { it.selected }.mapNotNull {
-        val start = it.start.local(zone)
-        val end = it.end.day(zone)
+        val wakeZone = it.endZone.orZone(zone)
+        val start = it.start.local(it.startZone.orZone(wakeZone))
+        val end = it.end.day(wakeZone)
         when {
-            end > start.toLocalDate() -> end
-            start.hour < 8 -> start.toLocalDate()
+            end > start.toLocalDate() -> nightKey(end, wakeZone)
+            start.hour < 8 && end == start.toLocalDate() -> nightKey(end, wakeZone)
             else -> null
         }
     }.toSet()
 
-    fun date(end: Long): LocalDate {
-        val time = end.local(zone)
+    fun date(end: Long, zoneAtEnd: ZoneId = zone): LocalDate {
+        val time = end.local(zoneAtEnd)
         val day = time.toLocalDate()
-        return if (time.hour >= 20 && day.plusDays(1) in early) day.plusDays(1) else day
+        return if (time.hour >= 20 && nightKey(day.plusDays(1), zoneAtEnd) in early) day.plusDays(1) else day
     }
+
+    private fun Entry.wakeDate(): LocalDate {
+        val last = parts.lastOrNull { it.selected } ?: parts.last()
+        val local = last.endZone.orZone(zone)
+        return if (inTransit(zone)) last.end.day(local) else date(last.end, local)
+    }
+
+    // A union may take its first and last boundaries from different entries.
+    private val savedParts by lazy { completed.values.flatMap { it.parts }.filter { it.selected } }
+    private val starts by lazy { savedParts.associateBy { it.sleepStart } }
+    private val ends by lazy { savedParts.associateBy { it.end } }
+    internal fun onsetZone(range: Range) = starts[range.start]?.startZone.orZone(zone)
+    internal fun wakeZone(range: Range) = ends[range.end]?.endZone.orZone(zone)
+    internal fun localZone(day: LocalDate): ZoneId =
+        totals[day]?.maxByOrNull { it.end }?.let(::wakeZone) ?: zone
 
     // Find the final wake-up for each connected set before assigning dates.
     // An earlier, overlapping manual entry must remain editable with the rest
     // of its night even when its own end falls on the preceding date.
     private val intervals = completed.values.flatMap { entry ->
-        entry.parts.filter { it.selected }.map { Range(it.sleepStart, it.end) to date(entry.parts.last().end) }
+        val day = entry.wakeDate()
+        entry.parts.filter { it.selected }.map { Range(it.sleepStart, it.end) to day }
     }
     private val connected = intervals.map { it.first }.filter { it.duration > 0 }.union()
     private val wakeDays = intervals.groupBy { it.first.end }.mapValues { (_, items) -> items.maxOf { it.second } }
@@ -301,7 +341,7 @@ class Journal(val diary: Diary, val zone: ZoneId, val now: Long = System.current
     private val entries by lazy {
         completed.entries.groupBy { (_, entry) ->
             val selected = entry.parts.lastOrNull { it.selected }
-            if (selected == null) date(entry.parts.last().end)
+            if (selected == null) entry.wakeDate()
             else wakeDay(Range(selected.sleepStart, selected.end))
         }
     }
@@ -309,7 +349,12 @@ class Journal(val diary: Diary, val zone: ZoneId, val now: Long = System.current
     internal fun confirmedEntries(day: LocalDate) = entries[day].orEmpty().map { it.value }
 
     private val sources by lazy { diary.spans.associateBy { it.id } }
-    private val byDay by lazy { diary.freshSources(now).groupBy { date(it.span.end) } }
+    private val byDay by lazy { diary.freshSources(now).groupBy {
+        val span = it.span
+        val wakeZone = span.endZone.orZone(zone)
+        if (span.startZone != null && span.startZone != span.endZone) span.end.day(wakeZone)
+        else date(span.end, wakeZone)
+    } }
 
     fun groups(day: LocalDate): List<Group> {
         val reviewed = entries[day].orEmpty().map { (id, entry) ->
@@ -320,6 +365,7 @@ class Journal(val diary: Diary, val zone: ZoneId, val now: Long = System.current
         val fresh = byDay[day].orEmpty().map { source ->
             val span = source.span
             val part = Part.create(span.start, span.end, diary.latency.minutes)
+                .copy(startZone = span.startZone, endZone = span.endZone)
             Group(source.id, span, listOf(part), false, source.count)
         }
         return (reviewed + fresh).sortedBy { it.parts.first().start }
@@ -362,7 +408,12 @@ fun Diary.saveBatch(original: List<Group>, edited: List<Group>, now: Long, zone:
             if (!group.reviewed && group.source != null && group.id !in available) throw EditingConflict()
             val current = reviews[group.id]
             if (current?.parts != previous?.takeIf { it.reviewed }?.parts) throw EditingConflict()
-            updates[group.id] = Entry(group.parts, maxOf(now, (current?.changed ?: 0) + 1)).also {
+            val anchored = group.parts.mapIndexed { index, part ->
+                val old = current?.parts?.getOrNull(index)
+                part.copy(startZone = part.startZone ?: old?.startZone ?: zone.id,
+                    endZone = part.endZone ?: old?.endZone ?: zone.id)
+            }
+            updates[group.id] = Entry(anchored, maxOf(now, (current?.changed ?: 0) + 1)).also {
                 require(it.valid())
             }
         }

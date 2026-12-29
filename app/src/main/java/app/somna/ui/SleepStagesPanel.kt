@@ -70,12 +70,12 @@ internal fun SleepStagesPanel(journal: Journal, day: LocalDate, sessions: List<W
         }
         Hint(stringResource(if (stages.isEmpty()) R.string.stages_unavailable else R.string.stages_watch))
         if (stages.isNotEmpty()) {
-            SignalChart(timelines, keys, day, journal.zone, stages)
+            SignalChart(timelines, keys, day, journal.localZone(day), stages)
         }
         if (screen.isNotEmpty()) {
             if (stages.isNotEmpty()) HorizontalDivider(color = Soft)
             Text(stringResource(R.string.stages_screen), fontWeight = FontWeight.SemiBold)
-            SignalChart(timelines, keys, day, journal.zone, screen, phone = true)
+            SignalChart(timelines, keys, day, journal.localZone(day), screen, phone = true)
             if (stages.isNotEmpty()) Hint(stringResource(R.string.stages_screen_hint))
         }
     }
@@ -92,7 +92,7 @@ internal fun SleepStagesPanel(journal: Journal, day: LocalDate, sessions: List<W
                     }
                     items(data) { part ->
                         Column(Modifier.semantics(mergeDescendants = true) {}) {
-                            Hint(periodLabel(part.start, part.end, day, journal.zone))
+                            Hint(periodLabel(part.start, part.end, day, journal.localZone(day)))
                             SignalLabel(keys.getValue(part.type), part.end - part.start)
                         }
                     }

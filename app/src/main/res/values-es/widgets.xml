@@ -19,4 +19,9 @@
     <string name="widget_square">Cuadrada</string>
     <string name="widget_tall">Alta</string>
     <string name="widget_resize">Esto solo cambia la vista previa. Para cambiar el tamaño de un widget en la pantalla de inicio, mantenlo pulsado y arrastra los bordes. Los tamaños disponibles dependen de la aplicación de inicio.</string>
+    <string name="widget_waiting">Confirma que quieres añadir el widget a la pantalla de inicio.</string>
+    <string name="widget_placed">Widget añadido. Si no lo ves, revisa las otras páginas de la pantalla de inicio.</string>
+    <string name="widget_unconfirmed">No se confirmó la adición. Comprueba si hay espacio libre, desbloquea el diseño de la pantalla de inicio e inténtalo de nuevo.</string>
+    <string name="widget_unsupported">No se puede añadir desde la aplicación. Mantén pulsada una zona vacía de la pantalla de inicio, abre Widgets y elige Somna.</string>
+    <string name="widget_home">Abrir pantalla de inicio</string>
 </resources>

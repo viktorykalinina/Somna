@@ -36,7 +36,7 @@ class AutoSleepTest {
         assertEquals(parts, session.original.single().parts)
         val saved = diary.saveBatch(session.original, session.groups, now, zone)
         val restored = Diary.decode(saved.encode())
-        assertEquals(listOf(parts[0], parts[1].copy(delay = 0)), restored.open().groups.single().parts)
+        assertEquals(listOf(parts[0], parts[1].copy(delay = 0)).map { it.copy(startZone = zone.id, endZone = zone.id) }, restored.open().groups.single().parts)
         assertEquals(175 * MINUTE, Journal(restored, zone).daily(day).total)
         assertEquals(diary.latency, restored.latency)
         val unchanged = restored.open()
@@ -226,5 +226,21 @@ class AutoSleepTest {
         }
         assertThrows(EditingConflict::class.java) { journal.validateAutoSleep(day, ids, phone, listOf(watch).sleepWindows()) }
         journal.validateAutoSleep(day, ids, phone.addSpans(listOf(off(720, 740))), emptyList())
+    }
+
+    @Test fun confirmedZeroIsProtectedWhenPhoneZoneChanges() {
+        val yesterday = day.minusDays(1)
+        val evening = off(-140, -20).copy(startZone = zone.id, endZone = zone.id)
+        val morning = off(10, 70).copy(startZone = zone.id, endZone = zone.id)
+        val phone = Diary(spans = listOf(evening, morning))
+        val zero = phone.markNoSleep(yesterday, zone, true, now)
+        val abroad = Journal(zero, ZoneOffset.ofHours(9), now)
+        val draft = abroad.sleepDraft(day)
+        val session = Session(day, draft.original, zero.latency.minutes, abroad, draft.autoIds)
+        assertEquals(setOf(evening.id, morning.id), session.autoIds)
+        session.replace(morning.id, 0, listOf(session.groups.last().parts.single().copy(selected = false)))
+        assertTrue(session.groups.none { it.selected })
+        val trip = zero.copy(spans = listOf(evening.copy(startZone = "Asia/Tokyo"), morning))
+        assertFalse(evening.id in trip.draft().autoIds)
     }
 }

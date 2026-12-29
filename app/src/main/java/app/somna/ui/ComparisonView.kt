@@ -64,7 +64,7 @@ internal fun Comparison(journal: Journal, mode: Int, day: LocalDate, today: Loca
                         3 -> day.fmt("yyyy")
                         else -> day.fmt("LLLL yyyy").replaceFirstChar { it.uppercase() }
                     }
-                    Text(datesText, Modifier.weight(1f).clickable { context.datePicker(day, today, pick) }
+                    Text(datesText, Modifier.weight(1f).clickable(onClick = rememberDatePicker(day, today, pick = pick))
                         .padding(vertical = 10.dp), fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center, fontSize = 15.sp)
                     IconButton({ navigate(1) }, enabled = end < today) { Icon(Icons.Rounded.ChevronRight, stringResource(R.string.journal_later)) }

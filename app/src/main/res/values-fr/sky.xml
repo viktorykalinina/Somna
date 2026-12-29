@@ -1,0 +1,10 @@
+<resources>
+    <string name="sky_north">Sans localisation, le nord céleste est en haut. La localisation ajuste l’inclinaison de la Lune.</string>
+    <string name="sky_local">L’inclinaison de la Lune dépend de votre position approximative actuelle, même pour les dates passées.</string>
+    <string name="sky_privacy">Somna utilise votre position sur ce téléphone, sans la conserver ni la partager. La phase reste visible sans autorisation.</string>
+    <string name="sky_use">Utiliser ma position approximative</string>
+    <string name="sky_wait">Localisation en cours…</string>
+    <string name="sky_denied">La localisation est désactivée. Activez-la dans les autorisations de l’application.</string>
+    <string name="sky_unavailable">Position indisponible. Vérifiez les paramètres de localisation ou réessayez plus tard.</string>
+    <string name="sky_settings">Autorisations de l’application</string>
+</resources>

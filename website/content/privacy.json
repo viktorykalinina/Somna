@@ -3,7 +3,7 @@
     {
       "title": "Как работает Somna",
       "paragraphs": [
-        "Somna Free 1.9.2 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
+        "Somna Free 1.10.0 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
         "Вы сами решаете, разрешать ли доступ к истории использования телефона и Health Connect, записывать ли звуки, синхронизировать ли дневник и делиться ли итогами. Каждую функцию можно отключить отдельно."
       ]
     },
@@ -11,9 +11,18 @@
       "title": "Дневник и расчет нормы",
       "paragraphs": [
         "Somna сохраняет на устройстве периоды сна и бодрствования, пробуждения, время засыпания, отметки дней без сна, архив, историю норм и выбранное начало недели. Эти данные нужны для истории и статистики. После вычета времени засыпания пересекающиеся части сна учитываются один раз, включая добавленные вручную.",
+        "При смене часового пояса Somna относит сон к местной дате пробуждения. В дневнике хранятся идентификаторы часовых поясов или смещения UTC для начала и конца интервалов. Идентификатор пояса может содержать название города. Для старых записей без пояса при первом чтении используется текущий пояс телефона.",
         "На телефоне Somna определяет основной сон, оценивает его непрерывность, рассчитывает дефицит за неделю и индекс регулярности сна. Для расчетов нужны записи дневника. Дополнительных разрешений не требуется. Сами показатели не передаются при синхронизации или обмене итогами.",
         "В необязательной анкете можно указать возраст, способ расчета, привычную длительность сна и даты полноценного отдыха. При закрытии сохраняются и незавершенные ответы. Somna использует возраст из сохраненной анкеты для выбора возрастного диапазона и подсветки итогов сна в истории, статистике и виджетах. Расчет выполняется на телефоне. Сохраненные ответы входят в личную копию дневника.",
         "При чтении старых копий Somna отбрасывает ответы на удаленные вопросы. Они могут оставаться в прежних файлах и их сохраненных версиях."
+      ]
+    },
+    {
+      "title": "Луна и примерное местоположение",
+      "paragraphs": [
+        "Фаза Луны рассчитывается на телефоне по выбранной дате и доступна без разрешений. По желанию нажмите на Луну и выберите «Использовать примерное местоположение». Оно нужно только для наклона изображения. Для прошлых дат используется текущее место наблюдения.",
+        "Если доступ уже разрешен, во время использования приложения Somna может прочитать последнюю известную Android примерную позицию не старше шести часов. Если свежей позиции нет, только по нажатию кнопки Somna делает один запрос к сетевому провайдеру Android и ждет до восьми секунд. Somna не запрашивает GPS и не отслеживает местоположение в фоне.",
+        "Somna округляет координаты до 0,5 градуса и использует их только в памяти телефона. Somna не записывает их в файлы, не передает и не синхронизирует. Разрешение можно отозвать в системных настройках приложения. Без координат небесный север на изображении находится сверху."
       ]
     },
     {
@@ -31,6 +40,7 @@
         "По умолчанию автозапись выключена. Включив «Автозапись», вы разрешаете ежедневную запись в выбранные часы по местному времени телефона. Исходное расписание с 23:00 до 07:00 можно изменить. Каждый сеанс длится до 12 часов, в том числе с выключенным экраном. В режиме энергосбережения Android может задержать запуск.",
         "Пока расписание активно, Somna показывает постоянное уведомление. В ожидании микрофон выключен. «Стоп» в приложении или уведомлении отключает запись и расписание. Если система остановила приложение, вы убрали его из недавних или перезагрузили телефон, включенное расписание возобновится при открытии Somna.",
         "Somna обрабатывает звук на телефоне и сохраняет отдельные фрагменты до 15 секунд без длительной тишины. Вместе с ними хранятся время записи и сеанса, длительность, время звучания и категория звука. Эти данные нужны для прослушивания фрагментов и подсчета времени храпа по вашим отметкам.",
+        "Для отображения местного времени и даты в архиве Somna хранит смещения UTC на момент начала фрагмента и окончания сеанса. При смене пояса срок хранения не меняется.",
         "Фрагменты, метки и статистика храпа остаются только на телефоне. Сохраненные данные зашифрованы с помощью AES-GCM. Somna не передает их на Google Диск, в файлы дневника или общие итоги.",
         "Somna сжимает звук на телефоне перед шифрованием. На Android 10 и новее Somna использует сжатие с потерями для новых записей, если телефон поддерживает Opus. Для старых записей текущего архива и при недоступности Opus Somna использует только сжатие без потерь. Перед заменой старой записи приложение проверяет, что звук после распаковки полностью совпадает с исходным.",
         "По умолчанию каждый фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.",
@@ -45,7 +55,8 @@
         "С вашего разрешения Somna при открытии и в фоне проверяет системную историю использования. При первой загрузке или после долгого перерыва приложение запрашивает до 10 суток. Оно учитывает включение и выключение экрана, запуск и выключение телефона, переходы приложений на передний план и их приостановку.",
         "Чтобы исключить время работы будильника из активности, Somna временно сверяет идентификаторы приложений с известными программами будильников и обработчиками сигналов Android. Эта проверка идет в памяти телефона. Somna не сохраняет и не передает список программ, их названия или идентификаторы. Она не записывает изображение экрана, касания и содержимое сообщений.",
         "Если подключены часы и разрешен доступ к истории использования, Somna сравнивает записи сна с активностью телефона, пока приложение открыто. Она учитывает переходы между приложениями, появление и скрытие экрана блокировки. Somna проверяет, какое приложение отвечает за главный экран, чтобы исключить его из сравнения. Периоды возможных пробуждений остаются в памяти телефона на время проверки. Somna не запрашивает доступ к плееру или командам наушников.",
-        "В дневнике сохраняются интервалы активности и бездействия. Somna показывает их на отдельной ленте и может заранее отметить длинные паузы в редакторе. Выбор сохраняется только после вашего подтверждения. Для следующих проверок на устройстве остаются временные границы обработки и состояние экрана. Вы сами решаете, какие периоды считать сном."
+        "В дневнике сохраняются интервалы активности и бездействия. Somna показывает их на отдельной ленте и может заранее отметить длинные паузы в редакторе. Выбор сохраняется только после вашего подтверждения. Для следующих проверок на устройстве остаются временные границы обработки и состояние экрана. Вы сами решаете, какие периоды считать сном.",
+        "Для импорта экрана Somna хранит в зашифрованных настройках телефона недавние изменения системного часового пояса и их время, а также последний известный пояс до начала этого периода. Этот журнал остается на телефоне. Somna не записывает маршрут. Для учета сна в поездке доступ к местоположению не нужен."
       ]
     },
     {
@@ -53,13 +64,15 @@
       "paragraphs": [
         "Когда Somna открыта, она может с вашего разрешения читать завершенные записи за последние 14 суток. При подключении часов по умолчанию запрашивается чтение сна. Somna использует сеансы и фазы сна, чтобы предложить интервалы и показать фазы в истории сна. Приложение не определяет фазы по активности телефона. Доступ к шагам запрашивается отдельно. Время и количество шагов помогают заметить возможное пробуждение.",
         "Чтобы различать источники и повторы, Somna проверяет сведения об устройстве, приложении-источнике, идентификаторах и времени изменения записей. Somna не сохраняет и не передает исходные фазы сна. При уходе из приложения временные списки сна и шагов очищаются. Somna не меняет записи в Health Connect.",
-        "В дневник попадают подтвержденные вами интервалы, время засыпания и технический код для распознавания повторов. Данные о шагах, стадии сна, модель устройства и исходные идентификаторы записей в него не входят. Сохраненный сон входит в личную копию при синхронизации и учитывается в дневных итогах при обмене."
+        "В дневник попадают подтвержденные вами интервалы, время засыпания и технический код для распознавания повторов. Данные о шагах, стадии сна, модель устройства и исходные идентификаторы записей в него не входят. Сохраненный сон входит в личную копию при синхронизации и учитывается в дневных итогах при обмене.",
+        "Если Health Connect передает смещения UTC в начале и в конце сеанса, Somna использует их для записи местного времени подтвержденного сна."
       ]
     },
     {
       "title": "Личная копия дневника",
       "paragraphs": [
         "При прямом подключении Google Диска разрешение drive.appdata позволяет Somna читать, создавать и обновлять сжатые копии дневника в скрытой папке приложения. Каждая установка создает свою копию. После подтверждения Somna объединяет записи с разных устройств. При смене аккаунта в новый аккаунт попадут все записи на телефоне, включая полученные из прежнего.",
+        "Личные копии на Google Диске и в отдельном файле включают часовые пояса или смещения UTC у границ интервалов. Локальный журнал смены пояса и координаты в эти копии не входят. Перед синхронизацией обновите Somna на всех устройствах до 1.10.0 или новее.",
         "При синхронизации через файл Android предоставляет Somna постоянный доступ на чтение и запись выбранного документа. Он может находиться на телефоне или в облачном хранилище. Новые файлы Somna.somna шифруются с помощью AES-256-GCM с ключом, полученным из вашего пароля. Хранилищу могут быть видны имя файла, размер и время изменения.",
         "Somna не сохраняет пароль файла и не может его восстановить. Для автоматических обновлений на телефоне хранится защищенный ключ файла. При отключении документа Somna удаляет этот ключ и освобождает разрешение на доступ. Сам файл остается в хранилище.",
         "Обновление старого JSON приостановлено до отдельного подтверждения синхронизации без шифрования. Любой, у кого есть доступ к такому файлу, может прочитать полный дневник, включая историю экрана и анкету. Создание новой защищенной копии не изменяет старый JSON."
@@ -68,7 +81,7 @@
     {
       "title": "Приглашения и общие итоги",
       "paragraphs": [
-        "Получателям доступны даты и общая длительность сна за каждый отмеченный день, включая дни без сна. Пока обмен включен, изменения передаются автоматически. В сводке нет границ сна, времени засыпания, пробуждений, активности экрана, шагов, анкеты или норм. Вы можете пригласить несколько человек. В статистике можно сравнить свой сон с итогами одного человека за раз.",
+        "Получателям доступны даты и общая длительность сна за каждый отмеченный день, включая дни без сна. Пока обмен включен, изменения передаются автоматически. В сводке нет границ сна, времени засыпания, пробуждений, активности экрана, шагов, анкеты или норм. Вы можете пригласить несколько человек. В статистике можно сравнить свой сон с итогами одного человека за раз. Часовые пояса, смещения UTC и координаты в общие итоги не входят.",
         "Для приглашений Somna отдельно запрашивает разрешение drive.file на файлы, созданные приложением или выбранные вами для него. После подтверждения получателя Somna передает Google его адрес и открывает этому аккаунту чтение отдельной сводки на вашем Диске. Для нового получателя Google Диск отправляет письмо со ссылкой на приглашение. Текст приглашения не содержит итогов сна.",
         "Ссылка содержит идентификатор файла. Для чтения нужны права на Диске. При принятии приглашения Somna передает идентификатор в окно выбора Google и проверяет аккаунт, владельца и выбранную сводку. Для сравнения Somna читает доступные вам итоги и сведения об их владельцах. Доступ ко всему Диску не запрашивается. Прием приглашения не открывает отправителю ваши итоги.",
         "При ручном обмене вы сами назначаете читателей в хранилище. В файл итогов также входит случайный идентификатор установки. Для чужих сводок Somna запрашивает только чтение. В обоих режимах получатели могут увидеть имя и адрес владельца в хранилище и сохранить копии."
@@ -121,7 +134,7 @@
     {
       "title": "How Somna works",
       "paragraphs": [
-        "Somna Free 1.9.2 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
+        "Somna Free 1.10.0 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
         "You decide separately whether to grant usage access, connect Health Connect, record sounds, sync your diary or share your totals. You can turn off each feature independently."
       ]
     },
@@ -129,9 +142,18 @@
       "title": "Your diary and sleep goal",
       "paragraphs": [
         "Somna saves sleep and waking periods, awakenings, time to fall asleep, days marked as having no sleep, archived periods, past goals and the first day of your week on your phone. It uses these records for your history and statistics. After accounting for time to fall asleep, Somna counts overlapping sleep only once, including manual entries.",
+        "When the time zone changes during sleep, Somna uses the local date you woke up. Your diary stores time zone IDs or UTC offsets at the start and end of each interval. A zone ID can include a city name. Somna uses the current phone time zone when it first reads an older entry with no zone.",
         "Somna uses your diary to identify your main sleep period and estimate continuity, weekly sleep shortfall and the Sleep Regularity Index on your phone. These calculations need no additional permissions. The resulting measures are excluded from sync and shared totals.",
         "The optional questionnaire covers your age, calculation method, usual sleep duration and dates when you felt rested. Closing it saves even unfinished answers. Somna uses the age in your saved questionnaire to select the age range for color coding your sleep totals in history, statistics and widgets. Calculations run on your phone. Saved answers are included in your private diary copy.",
         "When reading older backups, Somna discards answers to questions that have been removed. Those answers may remain in older files and saved versions."
+      ]
+    },
+    {
+      "title": "Moon and approximate location",
+      "paragraphs": [
+        "Somna calculates the Moon phase for the selected date on your phone without needing permission. To adjust the tilt of the image, tap the Moon and choose Use approximate location. This optional setting uses your current viewing location even for past dates.",
+        "If you have granted permission, Somna can read the last approximate location known to Android while you use the app. It accepts locations up to six hours old. If no recent location is available, Somna makes a single request to the Android network location provider only when you tap the button. It waits up to eight seconds. Somna does not request GPS or track your location in the background.",
+        "Somna rounds the coordinates to the nearest 0.5 degree and uses them only in memory. Somna does not save, transmit or sync them. You can revoke access in your phone’s app settings. Without a location, the image shows celestial north at the top."
       ]
     },
     {
@@ -149,6 +171,7 @@
         "Automatic recording is off by default. Turning it on allows Somna to record every day during your chosen hours, using your phone’s local time. You can change the preset interval of 23:00 to 07:00. Each session lasts up to 12 hours, including when the screen is off. Android power saving may delay the start.",
         "Somna displays a persistent notification while the schedule is active. The microphone stays off while waiting. Tap Stop in Somna or the notification to disable both recording and the schedule. If Android stops the app, you remove it from recent apps or you restart the phone, an enabled schedule resumes when you reopen Somna.",
         "Somna processes audio on your phone and saves clips up to 15 seconds long, leaving out long silences. It saves clip and session times, duration, audible time and sound category. This lets you play clips and total the time you marked as snoring.",
+        "To show local times and dates in the archive, Somna stores UTC offsets for the start of the clip and the end of the session. A time zone change does not affect retention.",
         "Clips, labels and snoring statistics stay only on your phone. Saved data is encrypted using AES-GCM. Somna excludes it from Google Drive, diary files and shared totals.",
         "Somna compresses audio on your phone before encryption. On Android 10 and later, it uses lossy Opus compression for new clips when supported. Somna uses only lossless compression for older clips in the current archive or when Opus is unavailable. Before replacing an older clip, Somna checks that the decompressed audio matches the original exactly.",
         "By default each clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.",
@@ -163,7 +186,8 @@
         "With your permission, Somna checks Android usage history when you open the app and in the background. It requests up to 10 days on first use or after a long gap. It uses screen state changes, phone startup and shutdown events, and events indicating when apps come to the foreground or pause.",
         "To exclude alarm activity, Somna temporarily compares app identifiers with known alarm apps and Android alarm handlers in your phone’s memory. It does not save or transmit the list of apps, their names or their identifiers. It does not record screen images, taps or message contents.",
         "If you connect a watch and grant usage access, Somna compares sleep with app switches and lock screen events while Somna is open. It checks which app handles your home screen to exclude it from the comparison. Possible awakenings stay in phone memory during this check. Somna does not request access to your media player or headphone controls.",
-        "Somna saves periods of screen activity and inactivity in the diary. It shows them on a separate timeline and may preselect long breaks in the editor. It saves your selection only when you confirm it. It keeps the time range already checked and the screen state on your phone for the next check. You decide which periods count as sleep."
+        "Somna saves periods of screen activity and inactivity in the diary. It shows them on a separate timeline and may preselect long breaks in the editor. It saves your selection only when you confirm it. It keeps the time range already checked and the screen state on your phone for the next check. You decide which periods count as sleep.",
+        "To import screen activity, Somna keeps recent system time zone changes with their times and the last known zone before this period in encrypted settings on the phone. This log stays on the device. Somna does not track your route. Recording sleep across time zones does not require location access."
       ]
     },
     {
@@ -171,13 +195,15 @@
       "paragraphs": [
         "With your permission, Somna reads completed records from the last 14 days while the app is open. Connecting a watch requests read access to sleep by default. Somna uses sleep sessions and stages to suggest sleep periods and display stages in your history. It does not infer sleep stages from phone activity. Step access is separate. Step counts and times help you spot possible awakenings.",
         "To identify sources and avoid duplicates, Somna checks device details, the source app, record identifiers and modification times. Somna does not save or share raw sleep stages. It clears temporary sleep and step lists when you leave the app. Somna does not change records in Health Connect.",
-        "The diary stores periods you confirm, your time to fall asleep and a code for detecting repeat records. It excludes raw step records, sleep stages, device models and original record IDs. Saved sleep is included in your private copy if you sync and contributes to daily totals if you share them."
+        "The diary stores periods you confirm, your time to fall asleep and a code for detecting repeat records. It excludes raw step records, sleep stages, device models and original record IDs. Saved sleep is included in your private copy if you sync and contributes to daily totals if you share them.",
+        "When available, Somna uses the UTC offsets supplied by Health Connect at the start and end of a session to record local times for sleep you confirm."
       ]
     },
     {
       "title": "Your private diary copy",
       "paragraphs": [
         "If you connect Google Drive directly, the drive.appdata permission lets Somna read, create and update compressed diary copies in its hidden app folder. Each installation creates its own copy. Once you confirm, Somna merges records from different devices. If you switch accounts, the new account will receive all records on your phone, including those from the previous account.",
+        "Personal copies on Google Drive and in a separate file include time zone IDs or UTC offsets at interval boundaries. They exclude the local time zone change log and coordinates. Update every device to Somna 1.10.0 or later before syncing.",
         "When you sync using a file, Android gives Somna ongoing read and write access to the document you select on your phone or in cloud storage. Somna encrypts new Somna.somna files using AES-256-GCM with a key derived from your password. Your storage provider may see the file name, size and modification time.",
         "Somna does not save your file password and cannot recover it. While the file is connected, Somna stores a protected file key on your phone for automatic updates. Disconnecting removes that key and releases the file permission. The file stays in your storage.",
         "Sync with an older JSON file is paused until you separately confirm unencrypted sync. Anyone with access to that file can read your whole diary, including screen history and questionnaire answers. Creating a protected copy leaves the old JSON file unchanged."
@@ -186,7 +212,7 @@
     {
       "title": "Invitations and shared totals",
       "paragraphs": [
-        "Recipients can see dates and total sleep for each recorded day, including days marked as having no sleep. Changes sync automatically while sharing is on. The summary excludes bedtimes, time to fall asleep, awakenings, screen activity, steps, questionnaire answers and goals. You can invite several people. In Statistics, you can compare your sleep with one other person’s totals at a time.",
+        "Recipients can see dates and total sleep for each recorded day, including days marked as having no sleep. Changes sync automatically while sharing is on. The summary excludes bedtimes, time to fall asleep, awakenings, screen activity, steps, questionnaire answers and goals. You can invite several people. In Statistics, you can compare your sleep with one other person’s totals at a time. Shared totals exclude time zone IDs, UTC offsets and coordinates.",
         "For invitations, Somna separately requests drive.file access to files it creates or you select for it. After you confirm a recipient, Somna sends their email address to Google and gives that account read access to a separate summary in your Drive. Google Drive emails new recipients a Somna invitation link. The invitation text contains no sleep totals.",
         "The link contains a file ID. Reading the file requires permission in Drive. When you accept, Somna passes the ID to Google Picker and checks the account, owner and selected summary. For comparisons, Somna reads available totals and their owners’ details. It does not request access to your entire Drive. Accepting an invitation keeps your own totals private.",
         "With manual file sharing, you assign viewers through your storage service. The totals file also contains a random installation ID. Somna requests read-only access to other people’s summaries. In both modes, recipients may see the owner’s name and email address in the storage service and can save copies."
