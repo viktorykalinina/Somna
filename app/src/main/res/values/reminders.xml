@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Sleep reminders</string>
+    <string name="reminder_hint">Review sleep times and rate how you feel. One reminder a day at most, even if there is no sleep record.</string>
+    <string name="reminder_allow">Allow notifications</string>
+    <string name="reminder_later">No thanks</string>
+    <string name="reminder_found">Check your sleep times</string>
+    <string name="reminder_empty">No sleep logged today</string>
+    <string name="reminder_message">Check your sleep times and tell us how you feel.</string>
+    <string name="reminder_rated">Check your sleep times for today.</string>
+    <string name="reminder_review">Review sleep</string>
+    <string name="reminder_rate">Rate how I feel</string>
+</resources>

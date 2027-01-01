@@ -3,7 +3,7 @@
     {
       "title": "Как работает Somna",
       "paragraphs": [
-        "Somna Free 1.10.0 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
+        "Somna Free 1.11.3 для Android помогает вести дневник сна, считать его длительность и сравнивать результаты с личной нормой. Записи можно добавлять вручную без регистрации и интернета. По умолчанию дневник остается на телефоне. У Somna нет своего сервера для хранения дневников.",
         "Вы сами решаете, разрешать ли доступ к истории использования телефона и Health Connect, записывать ли звуки, синхронизировать ли дневник и делиться ли итогами. Каждую функцию можно отключить отдельно."
       ]
     },
@@ -29,21 +29,40 @@
       "title": "Самочувствие и привычки",
       "paragraphs": [
         "Личные оценки и отметки о привычках хранятся в зашифрованном виде только на телефоне. Они не входят в личную копию дневника на Google Диске или в файле, общие итоги и виджеты. После удаления приложения восстановить их из копии дневника нельзя.",
+        "После ручного сохранения сна можно сразу оценить самочувствие от 1 до 5 за дату пробуждения. Если вы уже ответили, вопрос не повторится. Кнопка «Пропустить» закрывает вопрос. Сон уже сохранен.",
         "За выбранную дату можно сохранить оценку утреннего самочувствия и качества сна, отметить кофеин, алкоголь, тренировки, стресс и лекарства. Пояснения, названия, количество, дозы и другие детали необязательны.",
         "В разделе «Дневник» можно изменить или удалить отметки за отдельный день. Удаление отметок не меняет записи сна. До удаления эти сведения остаются на телефоне."
+      ]
+    },
+    {
+      "title": "Напоминания о сне",
+      "paragraphs": [
+        "При включенных напоминаниях и разрешенных уведомлениях Somna проверяет на телефоне, есть ли запись за сегодня или подсказка о сне от телефона или часов. Для ограничения повторов и паузы при неактивности на телефоне сохраняются настройка напоминаний, дата последнего открытия приложения или новой подсказки и время последнего напоминания. Сервер рассылки не используется.",
+        "Somna напоминает о сегодняшнем сне не чаще одного раза в день по местному времени. Если телефон или часы предложили периоды сна, проверка возможна с 07:00. Если записи и подсказок нет, напоминание возможно с 10:00. С 21:00 уведомления о сне не приходят. Пока приложение открыто, напоминания не приходят. Между ними проходит не меньше 10 часов. Энергосбережение может задержать проверку.",
+        "Коснитесь уведомления, чтобы сверить время сна. Кнопка оценки самочувствия видна, если за сегодня вы еще не ответили. Если вы сохранили сон или отметили «Сна не было» за сегодня, напоминание отменяется.",
+        "Прошлые даты пропускаются. После паузы больше трех дней без открытий приложения и новых подсказок напоминания прекращаются до следующего открытия Somna. Отключить их можно в «Настройках» в разделе «Напоминания о сне»."
       ]
     },
     {
       "title": "Микрофон и звуки сна",
       "paragraphs": [
         "Запись может включать речь и личные сведения людей рядом. Получите согласие всех, кто может попасть на запись. Для ручной и автоматической записи нужны доступ к микрофону и уведомления с кнопкой «Стоп».",
-        "По умолчанию автозапись выключена. Включив «Автозапись», вы разрешаете ежедневную запись в выбранные часы по местному времени телефона. Исходное расписание с 23:00 до 07:00 можно изменить. Каждый сеанс длится до 12 часов, в том числе с выключенным экраном. В режиме энергосбережения Android может задержать запуск.",
-        "Пока расписание активно, Somna показывает постоянное уведомление. В ожидании микрофон выключен. «Стоп» в приложении или уведомлении отключает запись и расписание. Если система остановила приложение, вы убрали его из недавних или перезагрузили телефон, включенное расписание возобновится при открытии Somna.",
+        "После подтверждения ручная запись начнется, когда экран погаснет. Включение экрана завершает ручную запись. Она не возобновляется автоматически. Нажмите «Стоп», чтобы отменить ожидание или завершить сеанс.",
+        "Без часов во всех режимах экран должен полностью погаснуть. Если запись не начинается, попробуйте отключить постоянное отображение информации на экране (Always On Display).",
+        "При первом запуске выбран режим «Круглые сутки». Автозапись выключена. Откройте приложение, выберите режим, включите «Автозапись» и подтвердите «Все согласны. Включить».",
+        "В режиме «По расписанию» Somna записывает звуки только при выключенном экране в выбранные часы по местному времени телефона. Когда экран загорается, микрофон выключается. Когда экран снова гаснет, запись возобновляется, если выбранный период еще не закончился. Интервал с 23:00 до 07:00 можно изменить.",
+        "Чтобы записывать звуки днем и ночью без часов, выберите «Круглые сутки». Если расписание уже включено, нажмите «Включить режим „Круглые сутки“». Переход требует отдельного согласия. До подтверждения действует прежнее расписание.",
+        "В режиме «Круглые сутки» Somna начинает запись, когда экран гаснет. При включенном экране запись возможна, только если телефон заблокирован и часы передали свежий сигнал покоя. При разблокировке Somna ставит автозапись на паузу, даже если часы по-прежнему показывают покой. В ожидании микрофон выключен.",
+        "В обоих автоматических режимах Somna сразу начинает обрабатывать звук. Если записываемая пауза короче 15 минут, Somna удаляет все ее фрагменты. Когда пройдет ровно 15 минут, сохранятся фрагменты с самого начала паузы. Важна длительность всей паузы. Каждый звук может длиться всего несколько секунд.",
+        "Первые 15 минут Somna хранит временные фрагменты в зашифрованном виде только на телефоне. В архиве и статистике храпа их пока нет. Если процесс прервется раньше, Somna удалит оставшиеся временные файлы при следующем чтении архива. Ручные записи, старые фрагменты, журнал активности экрана и дневник сна не меняются.",
+        "Один сеанс длится до 12 часов. После этого в режиме «Круглые сутки» Somna ждет окончания паузы и начала новой. Android может задержать запуск в режиме энергосбережения.",
+        "При записи Somna показывает индикатор. Смахивание уведомления не останавливает запись само по себе. При включении экрана действуют правила выбранного режима. Somna обновляет уведомление с кнопкой «Стоп». Нажмите «Стоп» в приложении или уведомлении, чтобы прекратить запись и отключить автозапись. Если Android остановил приложение или вы перезагрузили телефон, откройте Somna для восстановления ранее включенного режима. Проверьте разрешения и уведомление.",
+        "Фильтр уменьшает число записей с тихим фоновым шумом и короткими шорохами. Когда Android сообщает о звуке уведомления, звонка или будильника, Somna пропускает этот участок. Приложение не запрашивает доступ к чтению уведомлений и не сохраняет их содержимое. Некоторые сигналы могут попасть в архив, а тихие звуки сна могут остаться незамеченными.",
         "Somna обрабатывает звук на телефоне и сохраняет отдельные фрагменты до 15 секунд без длительной тишины. Вместе с ними хранятся время записи и сеанса, длительность, время звучания и категория звука. Эти данные нужны для прослушивания фрагментов и подсчета времени храпа по вашим отметкам.",
         "Для отображения местного времени и даты в архиве Somna хранит смещения UTC на момент начала фрагмента и окончания сеанса. При смене пояса срок хранения не меняется.",
         "Фрагменты, метки и статистика храпа остаются только на телефоне. Сохраненные данные зашифрованы с помощью AES-GCM. Somna не передает их на Google Диск, в файлы дневника или общие итоги.",
         "Somna сжимает звук на телефоне перед шифрованием. На Android 10 и новее Somna использует сжатие с потерями для новых записей, если телефон поддерживает Opus. Для старых записей текущего архива и при недоступности Opus Somna использует только сжатие без потерь. Перед заменой старой записи приложение проверяет, что звук после распаковки полностью совпадает с исходным.",
-        "По умолчанию каждый фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.",
+        "По умолчанию каждый сохраненный фрагмент доступен 30 суток с момента его начала. Новые записи не вытесняют старые. По истечении срока файл становится недоступен. Somna удалит его при обращении к архиву или ближайшей фоновой очистке. Android может отложить очистку.",
         "Нажмите «Сохранить навсегда» у любого фрагмента, чтобы исключить его из автоматической очистки. Фильтр «Сохраненные» покажет такие записи за все даты. При отмене сохранения действует исходный срок. Если он уже истек, фрагмент будет удален сразу после подтверждения.",
         "В «Звуках» можно удалить отдельный фрагмент или весь текущий архив вместе с метками. При очистке данных или удалении приложения будут удалены и бессрочно сохраненные записи. Восстановить их из облака нельзя.",
         "При переходе с версии до 1.9.0 прежний локальный архив звуков остается отдельно на телефоне. Somna Free не может открыть или автоматически очистить его. Удалите ненужные фрагменты до перехода."
@@ -63,6 +82,8 @@
       "title": "Сон и шаги из Health Connect",
       "paragraphs": [
         "Когда Somna открыта, она может с вашего разрешения читать завершенные записи за последние 14 суток. При подключении часов по умолчанию запрашивается чтение сна. Somna использует сеансы и фазы сна, чтобы предложить интервалы и показать фазы в истории сна. Приложение не определяет фазы по активности телефона. Доступ к шагам запрашивается отдельно. Время и количество шагов помогают заметить возможное пробуждение.",
+        "На поддерживаемых устройствах в «Умных часах» можно отдельно разрешить фоновое чтение Health Connect. Для остановки фоновых проверок выключите «Фоновый доступ». Системное разрешение можно отозвать в Health Connect. Somna использует его только при включенных напоминаниях или автозаписи в режиме «Круглые сутки». Для проверки сна при открытом приложении это разрешение не нужно. В фоне Somna может читать сеансы сна за последние 36 часов и в режиме «Круглые сутки» проверять свежие стадии сна и шаги примерно раз в две минуты.",
+        "Сигнал покоя от часов или браслета действует до трех минут без обновления. Нужна актуальная стадия сна или явная запись с нулем шагов за интервал от 1 до 10 минут. Для второго варианта разрешите чтение шагов. Отсутствие данных не означает покой.",
         "Чтобы различать источники и повторы, Somna проверяет сведения об устройстве, приложении-источнике, идентификаторах и времени изменения записей. Somna не сохраняет и не передает исходные фазы сна. При уходе из приложения временные списки сна и шагов очищаются. Somna не меняет записи в Health Connect.",
         "В дневник попадают подтвержденные вами интервалы, время засыпания и технический код для распознавания повторов. Данные о шагах, стадии сна, модель устройства и исходные идентификаторы записей в него не входят. Сохраненный сон входит в личную копию при синхронизации и учитывается в дневных итогах при обмене.",
         "Если Health Connect передает смещения UTC в начале и в конце сеанса, Somna использует их для записи местного времени подтвержденного сна."
@@ -134,7 +155,7 @@
     {
       "title": "How Somna works",
       "paragraphs": [
-        "Somna Free 1.10.0 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
+        "Somna Free 1.11.3 for Android helps you keep a sleep diary, calculate sleep duration and compare your results with a personal goal. You can record sleep manually without signing in or going online. By default, your diary stays on your phone. Somna has no server of its own for storing diaries.",
         "You decide separately whether to grant usage access, connect Health Connect, record sounds, sync your diary or share your totals. You can turn off each feature independently."
       ]
     },
@@ -160,21 +181,40 @@
       "title": "Wellbeing and habits",
       "paragraphs": [
         "Your ratings and habit check-ins are encrypted and stored only on your phone. They are excluded from private Google Drive and file backups, shared totals and widgets. You cannot recover them from a diary backup after uninstalling the app.",
+        "After you manually save sleep, rate your wellbeing from 1 to 5 for the date you woke up. If you already rated that day, Somna skips the question. Tap Skip to leave it for later. Your sleep is already saved.",
         "For each date, you can rate morning wellbeing and sleep quality and log caffeine, alcohol, exercise, stress and medication. Names, amounts, doses and other details are optional.",
         "In Diary, you can edit or delete a check-in for a specific day. Deleting a check-in keeps your sleep entries intact. These details stay on your phone until removed."
+      ]
+    },
+    {
+      "title": "Sleep reminders",
+      "paragraphs": [
+        "If reminders are enabled and you allow notifications, Somna checks your phone for a sleep entry or a phone or watch suggestion for today. To prevent duplicates and pause reminders after inactivity, Somna stores the reminder setting, the date of the latest app visit or new suggestion and the time of the last reminder on your phone. There is no messaging server.",
+        "Somna sends at most one reminder per local day. When your phone or watch suggests sleep periods, you may get a reminder from 07:00. If there is no entry or suggestion, reminders start at 10:00. The window closes at 21:00. Reminders are at least 10 hours apart. They stop while the app is open. Power saving may delay the check.",
+        "Tap the notification to review sleep times. A separate button opens your wellbeing check-in if you have not rated today yet. Saving sleep or marking No sleep for today cancels the reminder.",
+        "Somna skips past days. After more than three consecutive days without opening the app or receiving new suggestions, reminders pause until you open Somna again. You can turn off Sleep reminders in Settings."
       ]
     },
     {
       "title": "Microphone and sleep sounds",
       "paragraphs": [
         "Recordings may include speech and personal information about people nearby. Get consent from everyone who could be recorded. Both manual and automatic recording require microphone access and notifications with a Stop button.",
-        "Automatic recording is off by default. Turning it on allows Somna to record every day during your chosen hours, using your phone’s local time. You can change the preset interval of 23:00 to 07:00. Each session lasts up to 12 hours, including when the screen is off. Android power saving may delay the start.",
-        "Somna displays a persistent notification while the schedule is active. The microphone stays off while waiting. Tap Stop in Somna or the notification to disable both recording and the schedule. If Android stops the app, you remove it from recent apps or you restart the phone, an enabled schedule resumes when you reopen Somna.",
+        "Once you confirm, manual recording starts when the screen turns off. Turning on the screen ends the session. It will not restart automatically. Tap Stop to cancel while waiting or end the session.",
+        "Without a watch, the screen must be fully off in every mode. If recording does not start, try turning off Always On Display.",
+        "On first use, All day is selected. Automatic recording is off by default. With the app open, choose a mode, turn on Automatic recording and tap “Everyone agrees. Enable”.",
+        "In Schedule mode, Somna records only while the screen is off during the hours you choose in local phone time. Turning on the screen switches off the microphone. When the screen turns off again, recording resumes if the scheduled period is still in progress. You can change the preset interval of 23:00 to 07:00.",
+        "Choose All day to record during the day and at night without a watch. If Schedule is already on, tap Enable all-day mode. The change requires separate consent. Your existing schedule stays in effect until you confirm.",
+        "In All day mode, Somna starts recording when the screen turns off. With the screen on, Somna can record only if the phone is locked and your watch has sent a fresh rest signal. Unlocking the phone pauses automatic recording even if your watch still reports rest. The microphone stays off while waiting.",
+        "Both automatic modes start processing sound immediately. If a recorded break lasts less than 15 minutes, Somna deletes all clips from that break. At exactly 15 minutes, Somna keeps the clips from the start of the break. The 15-minute rule applies to the whole break. Individual sounds can last just seconds.",
+        "For the first 15 minutes, temporary clips are encrypted and stored only on your phone. They stay out of the archive and snoring statistics. If the app stops before then, Somna removes any temporary files the next time it reads the archive. Manual recordings, earlier clips, screen history and the sleep diary remain unchanged.",
+        "Each session lasts up to 12 hours. After that, Somna waits in All day mode for the current break to end and a new one to begin. Android power saving may delay the start.",
+        "Somna shows an indicator during recording. Swiping away the notification does not stop recording by itself. The screen rules for your recording mode still apply. Somna restores the notification with a Stop button. Tap Stop in Somna or the notification to end the session and turn off automatic recording. After a phone restart or if Android stops the app, open Somna to resume a previously enabled mode. Check the permissions and notification.",
+        "The filter reduces clips of quiet background noise and brief rustling. When Android reports a notification sound, ringtone or alarm, Somna skips that part of the audio. Somna does not request permission to read notifications and does not store their contents. Some alerts may still be recorded and quiet sleep sounds may be missed.",
         "Somna processes audio on your phone and saves clips up to 15 seconds long, leaving out long silences. It saves clip and session times, duration, audible time and sound category. This lets you play clips and total the time you marked as snoring.",
         "To show local times and dates in the archive, Somna stores UTC offsets for the start of the clip and the end of the session. A time zone change does not affect retention.",
         "Clips, labels and snoring statistics stay only on your phone. Saved data is encrypted using AES-GCM. Somna excludes it from Google Drive, diary files and shared totals.",
         "Somna compresses audio on your phone before encryption. On Android 10 and later, it uses lossy Opus compression for new clips when supported. Somna uses only lossless compression for older clips in the current archive or when Opus is unavailable. Before replacing an older clip, Somna checks that the decompressed audio matches the original exactly.",
-        "By default each clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.",
+        "By default each saved clip is available for 30 days from its start. New clips do not displace older ones. Expired clips are no longer accessible. Somna deletes the files the next time it accesses the archive or runs a background cleanup. Android may delay cleanup.",
         "Tap Keep forever on any clip to exclude it from automatic cleanup. The Saved filter shows these clips across all dates. If you undo this choice, the original expiry still applies. If the clip has already expired, it is deleted as soon as you confirm.",
         "In Sounds you can delete one clip or the entire current archive, including labels. Clearing app data or uninstalling Somna also deletes clips marked Keep forever. You cannot restore them from the cloud.",
         "When you upgrade from a version before 1.9.0, the old sound archive stays separate on your phone. Somna Free cannot open or automatically clear it. Delete unwanted clips before switching."
@@ -194,6 +234,8 @@
       "title": "Sleep and steps from Health Connect",
       "paragraphs": [
         "With your permission, Somna reads completed records from the last 14 days while the app is open. Connecting a watch requests read access to sleep by default. Somna uses sleep sessions and stages to suggest sleep periods and display stages in your history. It does not infer sleep stages from phone activity. Step access is separate. Step counts and times help you spot possible awakenings.",
+        "On supported devices, you can separately allow Health Connect background reading in Smartwatch settings. Turn off Background access to stop these checks. You can revoke the system permission in Health Connect. Somna uses this access only for enabled reminders or automatic recording in All day mode. Reviewing sleep while the app is open does not require this permission. In the background, Somna can read sleep sessions from the past 36 hours. When All day is enabled, Somna can check for recent sleep stages and step records about every two minutes.",
+        "A rest signal from a watch or fitness band lasts up to three minutes without an update. It requires a current sleep stage or an explicit record of zero steps over a period of 1 to 10 minutes. The latter requires step access. Missing data does not indicate rest.",
         "To identify sources and avoid duplicates, Somna checks device details, the source app, record identifiers and modification times. Somna does not save or share raw sleep stages. It clears temporary sleep and step lists when you leave the app. Somna does not change records in Health Connect.",
         "The diary stores periods you confirm, your time to fall asleep and a code for detecting repeat records. It excludes raw step records, sleep stages, device models and original record IDs. Saved sleep is included in your private copy if you sync and contributes to daily totals if you share them.",
         "When available, Somna uses the UTC offsets supplied by Health Connect at the start and end of a session to record local times for sleep you confirm."

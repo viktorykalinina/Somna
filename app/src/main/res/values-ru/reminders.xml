@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Напоминания о сне</string>
+    <string name="reminder_hint">Сверьте часы сна и оцените самочувствие. Напомним не чаще раза в день, даже если записей нет.</string>
+    <string name="reminder_allow">Разрешить уведомления</string>
+    <string name="reminder_later">Нет, спасибо</string>
+    <string name="reminder_found">Проверьте найденные периоды сна</string>
+    <string name="reminder_empty">За сегодня нет записи о сне</string>
+    <string name="reminder_message">Сверьте часы сна и отметьте, как вы себя чувствуете.</string>
+    <string name="reminder_rated">Проверьте часы сна за сегодня.</string>
+    <string name="reminder_review">Сверить сон</string>
+    <string name="reminder_rate">Самочувствие</string>
+</resources>

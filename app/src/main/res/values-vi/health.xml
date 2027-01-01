@@ -77,7 +77,7 @@
     <string name="health_permissions">Quyền trong Health Connect</string>
     <string name="health_disconnect">Ngắt kết nối đồng hồ</string>
     <string name="health_data_use">Cách sử dụng dữ liệu của bạn</string>
-    <string name="health_temporary">Gợi ý chỉ hiển thị trên điện thoại này. Somna xóa chúng khỏi bộ nhớ khi bạn rời ứng dụng.</string>
+    <string name="health_temporary">Gợi ý chỉ hiển thị trên điện thoại này. Sau khi kết nối, bạn có thể cấp riêng quyền truy cập trong nền.</string>
     <string name="health_open_permissions">Mở mục quyền của Health Connect trong cài đặt điện thoại</string>
     <string name="health_restricted">Điện thoại đã hạn chế quyền truy cập Health Connect</string>
     <string name="health_continue">Tiếp tục</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Dữ liệu sức khỏe</string>
     <string name="health_privacy_purpose">Vì sao Somna cần quyền truy cập</string>
     <string name="health_privacy_source">Somna đánh dấu các bản ghi giấc ngủ không xác định được là từ đồng hồ. Ước tính của đồng hồ có thể không chính xác.</string>
-    <string name="health_privacy_read">Somna chỉ yêu cầu quyền đọc dữ liệu khi ứng dụng đang mở và không bao giờ ghi vào Health Connect.</string>
+    <string name="health_privacy_read">Theo mặc định, Somna chỉ đọc dữ liệu Health Connect khi bạn mở ứng dụng. Bạn có thể bật riêng quyền truy cập trong nền. Somna không ghi dữ liệu vào Health Connect.</string>
+    <string name="health_background_label">Truy cập trong nền</string>
+    <string name="health_background_use">Ngay cả khi ứng dụng đã đóng, Somna có thể đọc dữ liệu giấc ngủ và số bước gần đây mà bạn cho phép. Dữ liệu giấc ngủ giúp đưa ra lời nhắc. Nếu bạn bật riêng chế độ “Cả ngày”, thông tin đồng hồ vừa gửi về một giai đoạn ngủ hoặc khoảng thời gian không có bước đi chỉ có thể kích hoạt ghi âm khi điện thoại đang khóa.</string>
+    <string name="health_background_stop">Tắt tùy chọn này để dừng đọc trong nền. Bạn có thể thu hồi quyền hệ thống trong Health Connect.</string>
+    <string name="health_background_denied">Đã tắt truy cập trong nền. Bạn vẫn có thể cập nhật dữ liệu đồng hồ tại đây.</string>
+    <string name="health_background_failed">Không thể lưu thay đổi. Kiểm tra quyền trong Health Connect và thử lại.</string>
+    <string name="health_background_unavailable">Thiết bị này không hỗ trợ đọc trong nền. Bạn vẫn có thể cập nhật dữ liệu đồng hồ tại đây.</string>
     <string name="health_privacy_storage">Lưu trữ và chia sẻ</string>
-    <string name="health_privacy_raw">Gợi ý được giữ trong bộ nhớ cho đến khi ứng dụng chạy nền. Somna không chia sẻ dữ liệu gốc về giai đoạn ngủ, số bước, thông tin thiết bị hay nguồn dữ liệu.</string>
+    <string name="health_privacy_raw">Gợi ý chỉ nằm trên điện thoại này. Somna không chia sẻ dữ liệu gốc về các giai đoạn ngủ, số bước, thiết bị hay nguồn dữ liệu.</string>
     <string name="health_privacy_identifier">Mỗi mục đã xác nhận có mã nhận dạng để tránh trùng lặp. Mã này được lưu cùng mục đó trong bản sao lưu riêng tư. Hãy lưu tệp trong thư mục riêng tư.</string>
     <string name="health_privacy_delete">Cách xóa dữ liệu</string>
     <string name="health_privacy_disconnect">Ngắt kết nối đồng hồ trong cài đặt Somna để xóa gợi ý và yêu cầu thu hồi quyền. Bạn vẫn có thể quản lý bản ghi gốc trong cài đặt Health Connect.</string>

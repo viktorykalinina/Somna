@@ -1,0 +1,9 @@
+<resources>
+    <string name="check_in_question">醒来后感觉怎么样？</string>
+    <string name="check_in_low">很差</string>
+    <string name="check_in_fair">较差</string>
+    <string name="check_in_ok">一般</string>
+    <string name="check_in_good">良好</string>
+    <string name="check_in_great">很好</string>
+    <string name="check_in_skip">跳过</string>
+</resources>

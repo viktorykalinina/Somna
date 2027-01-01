@@ -122,7 +122,7 @@ private data class Choice(val group: Group, val index: Int, val part: Part)
 
 @Composable
 fun Editor(model: EditState, session: Session, today: LocalDate, zone: ZoneId, now: Long,
-           openToday: () -> Unit, finished: (LocalDate) -> Unit) {
+           openToday: () -> Unit, finished: (LocalDate, Boolean) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var archive by rememberSaveable { mutableStateOf(false) }
@@ -187,12 +187,12 @@ fun Editor(model: EditState, session: Session, today: LocalDate, zone: ZoneId, n
         val autoIds = session.autoIds
         scope.launch {
             try {
-                SleepStore.save(context, session.original, draft) { latest ->
+                val wakeDay = SleepStore.save(context, session.original, draft) { latest ->
                     session.journal.validateAutoSleep(day, autoIds, latest, WatchSync.state.value.sessions.sleepWindows())
                 }
                 model.session = null
                 val last = chosen.lastOrNull { it.group.source == null && !it.group.reviewed }
-                finished(last?.part?.let { it.end.day(it.endZone.orZone(zone)) } ?: day)
+                finished(wakeDay ?: last?.part?.let { it.end.day(it.endZone.orZone(zone)) } ?: day, wakeDay != null)
             } catch (_: EditingConflict) {
                 context.tell(context.getString(if (autoIds.isEmpty()) R.string.journal_edit_conflict else R.string.auto_sleep_conflict))
             } catch (_: Exception) {

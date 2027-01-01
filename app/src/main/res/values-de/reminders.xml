@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Schlaferinnerungen</string>
+    <string name="reminder_hint">Prüfe deine Schlafzeiten und bewerte dein Befinden. Höchstens eine Erinnerung pro Tag, auch ohne Eintrag.</string>
+    <string name="reminder_allow">Mitteilungen erlauben</string>
+    <string name="reminder_later">Nein, danke</string>
+    <string name="reminder_found">Erkannte Schlafzeiten prüfen</string>
+    <string name="reminder_empty">Heute fehlt der Schlafeintrag</string>
+    <string name="reminder_message">Prüfe deine Schlafzeiten und gib an, wie du dich fühlst.</string>
+    <string name="reminder_rated">Prüfe deine heutigen Schlafzeiten.</string>
+    <string name="reminder_review">Schlaf prüfen</string>
+    <string name="reminder_rate">Mein Befinden</string>
+</resources>

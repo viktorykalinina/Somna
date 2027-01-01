@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
+import androidx.health.connect.client.permission.HealthPermission
 import app.somna.R
 import app.somna.SomnaActivity
 import app.somna.data.Journal
@@ -41,6 +42,9 @@ import app.somna.data.SleepStore
 import app.somna.ui.*
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private enum class Request { CONNECT, SLEEP, STEPS }
 
@@ -122,6 +126,7 @@ fun WatchPanel(onReview: ((LocalDate) -> Unit)? = null) {
                 }
             }
         }
+        BackgroundWatchControl(state)
         if (!state.busy && (state.enabled || state.status == WatchStatus.SAVE_FAILED ||
                 state.status == WatchStatus.REVOKE_FAILED || state.status == WatchStatus.DISCONNECT_FAILED)) {
             TextButton({ WatchSync.disconnect(context) }) { Text(stringResource(R.string.health_disconnect), color = Red) }
@@ -143,6 +148,94 @@ fun WatchPanel(onReview: ((LocalDate) -> Unit)? = null) {
                 context.tell(context.getString(R.string.health_restricted))
             }
         }
+    }
+}
+
+@Composable
+private fun BackgroundWatchControl(state: WatchState) {
+    val context = LocalContext.current
+    val consent by BackgroundWatch.enabled.collectAsState()
+    val supported by produceState<Boolean?>(null, state.connected) {
+        value = if (state.connected) withContext(Dispatchers.IO) {
+            BackgroundWatch.supported(context.applicationContext)
+        } else null
+    }
+    val scope = rememberCoroutineScope()
+    var confirm by rememberSaveable { mutableStateOf(false) }
+    var pending by rememberSaveable { mutableStateOf(false) }
+    var saving by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<Int?>(null) }
+
+    fun save(enabled: Boolean) {
+        saving = true
+        error = null
+        scope.launch {
+            try {
+                if (!BackgroundWatch.setEnabled(context.applicationContext, enabled)) {
+                    error = R.string.health_background_failed
+                }
+            } finally {
+                saving = false
+            }
+        }
+    }
+
+    // Keep this launcher mounted during WatchSync refreshes. Its result must never
+    // grant access to sleep or steps, or reconnect a disconnected watch.
+    val permission = HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND
+    val launcher = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) {
+        if (pending) {
+            pending = false
+            if (permission in it && WatchSync.state.value.enabled) save(true)
+            else error = R.string.health_background_denied
+        }
+    }
+    val canAsk = state.connected && supported == true && !consent && !state.busy
+    if (consent || canAsk) {
+        val editable = !saving && !pending
+        Row(
+            Modifier.fillMaxWidth().toggleable(consent, enabled = editable, role = Role.Switch) {
+                if (it) confirm = true else save(false)
+            },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.health_background_label), Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+            Switch(consent, onCheckedChange = null, enabled = editable)
+        }
+        Hint(stringResource(R.string.health_background_use))
+        if (consent) Hint(stringResource(R.string.health_background_stop))
+    }
+    if (state.connected && supported == false) Hint(stringResource(R.string.health_background_unavailable))
+    error?.let { Hint(stringResource(it), color = Red) }
+    if (confirm && canAsk) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text(stringResource(R.string.health_background_label)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.health_privacy_read))
+                    Text(stringResource(R.string.health_background_use))
+                    Text(stringResource(R.string.health_background_stop))
+                }
+            },
+            confirmButton = {
+                TextButton({
+                    confirm = false
+                    error = null
+                    pending = true
+                    try {
+                        launcher.launch(setOf(permission))
+                    } catch (_: ActivityNotFoundException) {
+                        pending = false
+                        error = R.string.health_open_permissions
+                    } catch (_: SecurityException) {
+                        pending = false
+                        error = R.string.health_restricted
+                    }
+                }) { Text(stringResource(R.string.health_continue)) }
+            },
+            dismissButton = { TextButton({ confirm = false }) { Text(stringResource(R.string.health_cancel)) } },
+        )
     }
 }
 
@@ -288,6 +381,8 @@ class HealthPrivacyActivity : SomnaActivity() {
                         Text(stringResource(R.string.health_use))
                         Text(stringResource(R.string.health_privacy_source))
                         Text(stringResource(R.string.health_privacy_read))
+                        Text(stringResource(R.string.health_background_use))
+                        Text(stringResource(R.string.health_background_stop))
                     }
                     Panel {
                         Section(stringResource(R.string.health_privacy_storage))

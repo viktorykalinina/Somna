@@ -77,7 +77,7 @@
     <string name="health_permissions">Health Connect 权限</string>
     <string name="health_disconnect">断开手表连接</string>
     <string name="health_data_use">数据使用方式</string>
-    <string name="health_temporary">建议仅在此手机上可见。离开应用时，Somna 会从内存中清除建议。</string>
+    <string name="health_temporary">建议仅在这部手机上显示。连接手表后，你可以单独允许后台访问。</string>
     <string name="health_open_permissions">在手机设置中打开 Health Connect 权限</string>
     <string name="health_restricted">手机限制了对 Health Connect 的访问</string>
     <string name="health_continue">继续</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">健康数据</string>
     <string name="health_privacy_purpose">Somna 需要访问权限的原因</string>
     <string name="health_privacy_source">Somna 会标出未注明来自手表的睡眠记录。手表的估算可能不准确。</string>
-    <string name="health_privacy_read">Somna 仅请求在应用打开时读取数据的权限，绝不会向 Health Connect 写入数据。</string>
+    <string name="health_privacy_read">默认情况下，Somna 仅在打开应用时读取 Health Connect 数据。你可以单独开启后台访问。Somna 不会向 Health Connect 写入数据。</string>
+    <string name="health_background_label">后台访问</string>
+    <string name="health_background_use">即使应用已关闭，Somna 也能读取你授权的近期睡眠和步数数据。睡眠数据用于提醒。如果你单独开启了“全天”模式，手表刚刚传来的睡眠阶段或零步数时段信息只有在手机锁定时才能触发录音。</string>
+    <string name="health_background_stop">关闭此开关即可停止后台读取。你还可以在 Health Connect 中撤销系统权限。</string>
+    <string name="health_background_denied">后台访问已关闭。你仍可在此刷新手表数据。</string>
+    <string name="health_background_failed">无法保存更改。请检查 Health Connect 权限并重试。</string>
+    <string name="health_background_unavailable">此设备不支持后台读取。你仍可在此刷新手表数据。</string>
     <string name="health_privacy_storage">存储与共享</string>
-    <string name="health_privacy_raw">应用转入后台时，内存中的建议会被清除。Somna 不会分享原始睡眠阶段、步数、设备详情或数据来源。</string>
+    <string name="health_privacy_raw">建议仅保留在这部手机上。Somna 不会分享原始睡眠阶段、步数、设备详情或数据来源。</string>
     <string name="health_privacy_identifier">每条已确认的记录都有防止重复的标识符。该标识符会随记录一起保存到私人备份中。请将文件放在私人文件夹内。</string>
     <string name="health_privacy_delete">如何删除数据</string>
     <string name="health_privacy_disconnect">在 Somna 设置中断开手表连接，即可清除建议并请求撤销权限。你仍可在 Health Connect 设置中管理原始记录。</string>

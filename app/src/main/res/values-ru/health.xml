@@ -77,7 +77,7 @@
     <string name="health_permissions">Разрешения Health Connect</string>
     <string name="health_disconnect">Отключить часы</string>
     <string name="health_data_use">Как используются данные</string>
-    <string name="health_temporary">Подсказки видны только на этом телефоне. Somna удалит их из памяти при выходе из приложения.</string>
+    <string name="health_temporary">Подсказки видны только на этом телефоне. После подключения можно отдельно разрешить фоновый доступ.</string>
     <string name="health_open_permissions">Откройте разрешения Health Connect в настройках телефона</string>
     <string name="health_restricted">Телефон ограничил доступ к Health Connect</string>
     <string name="health_continue">Продолжить</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Данные о здоровье</string>
     <string name="health_privacy_purpose">Для чего нужен доступ</string>
     <string name="health_privacy_source">Если источник сна не помечен как часы, Somna покажет это в подсказке. Оценки часов могут быть неточными.</string>
-    <string name="health_privacy_read">Somna запрашивает только чтение при открытом приложении и ничего не записывает в Health Connect.</string>
+    <string name="health_privacy_read">По умолчанию Somna читает данные Health Connect только при открытом приложении. Фоновый доступ включается отдельно. Somna ничего не записывает в Health Connect.</string>
+    <string name="health_background_label">Фоновый доступ</string>
+    <string name="health_background_use">Даже при закрытом приложении Somna сможет читать свежие данные о сне и шагах, к которым вы разрешили доступ. Сон учитывается в напоминаниях. Если вы отдельно включите режим «Круглые сутки», свежие данные часов о фазе сна или периоде без шагов могут запустить запись звука только на заблокированном телефоне.</string>
+    <string name="health_background_stop">Выключите этот переключатель, чтобы прекратить чтение в фоне. Системное разрешение можно отозвать в Health Connect.</string>
+    <string name="health_background_denied">Фоновый доступ выключен. Данные часов по-прежнему можно обновить здесь.</string>
+    <string name="health_background_failed">Не удалось сохранить изменение. Проверьте разрешения Health Connect и повторите попытку.</string>
+    <string name="health_background_unavailable">Это устройство не поддерживает чтение в фоне. Данные часов можно обновить здесь.</string>
     <string name="health_privacy_storage">Хранение и передача</string>
-    <string name="health_privacy_raw">Подсказки хранятся в памяти телефона до ухода приложения в фон. Somna не передает исходные сведения о фазах сна, шагах, устройстве и источнике.</string>
+    <string name="health_privacy_raw">Подсказки остаются на телефоне. Somna не передает исходные данные о фазах сна, шагах, устройстве и источнике.</string>
     <string name="health_privacy_identifier">У подтвержденной записи есть технический код для защиты от повторного добавления. Вместе с записью он попадает в личную копию. Храните файл в закрытой папке.</string>
     <string name="health_privacy_delete">Как удалить данные</string>
     <string name="health_privacy_disconnect">В настройках Somna отключите часы. Это удалит подсказки и запросит отзыв разрешений. Исходные записи останутся в Health Connect. Управлять ими можно в его настройках.</string>

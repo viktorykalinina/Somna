@@ -45,6 +45,7 @@ fun Settings(diary: Diary, today: LocalDate, status: TrackingStatus?, retry: () 
         item { AccountPanel() }
         item { SharingEntry() }
         item { WidgetsPanel(diary, today) }
+        item { app.somna.reminder.ReminderPanel() }
         item { app.somna.watch.WatchPanel(onReview) }
         item { AppearancePanel() }
         item {

@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 
 private val stores = mutableMapOf<String, PrivatePreferences>()
 private val names = setOf("somna.drive", "somna.sharing", "somna.document", "somna.progressfile",
-    "somna.comparison", "screen_tracking", "watch", "somna.appearance", "somna.sounds")
+    "somna.comparison", "screen_tracking", "watch", "somna.appearance", "somna.sounds", "somna.reminders")
 
 internal fun preparePreferences(context: Context) {
     names.forEach { privatePreferences(context, it) }

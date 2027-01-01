@@ -12,8 +12,8 @@ android {
         applicationId = "app.somna"
         minSdk = 28
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.10.0"
+        versionCode = 26
+        versionName = "1.11.3"
     }
     val keys = file(System.getProperty("user.home") + "/.android/somna")
     val hasSigningKey = keys.resolve("app.p12").isFile && keys.resolve("key.pass").isFile

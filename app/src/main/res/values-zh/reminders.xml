@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">睡眠提醒</string>
+    <string name="reminder_hint">核对睡眠时间并评价身体感受。每天最多提醒一次，即使没有睡眠记录也会提醒。</string>
+    <string name="reminder_allow">允许通知</string>
+    <string name="reminder_later">不用了，谢谢</string>
+    <string name="reminder_found">请核对检测到的睡眠时段</string>
+    <string name="reminder_empty">今天还没有睡眠记录</string>
+    <string name="reminder_message">请核对睡眠时间并记录你的感受。</string>
+    <string name="reminder_rated">请核对今天的睡眠时间。</string>
+    <string name="reminder_review">核对睡眠</string>
+    <string name="reminder_rate">记录感受</string>
+</resources>

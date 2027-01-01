@@ -218,8 +218,9 @@ object ScreenTracker {
 
 class ScreenWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result = if (!app.somna.privateStorageReady(applicationContext)) Result.retry()
-    else when (ScreenTracker.refresh(applicationContext)) {
-        TrackingStatus.UNAVAILABLE -> Result.retry()
-        TrackingStatus.READY, TrackingStatus.NO_ACCESS -> Result.success()
+    else {
+        val status = ScreenTracker.refresh(applicationContext)
+        app.somna.reminder.Reminders.check(applicationContext)
+        if (status == TrackingStatus.UNAVAILABLE) Result.retry() else Result.success()
     }
 }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="check_in_question">Bạn cảm thấy thế nào khi thức dậy?</string>
+    <string name="check_in_low">Rất tệ</string>
+    <string name="check_in_fair">Tệ</string>
+    <string name="check_in_ok">Bình thường</string>
+    <string name="check_in_good">Tốt</string>
+    <string name="check_in_great">Rất tốt</string>
+    <string name="check_in_skip">Bỏ qua</string>
+</resources>

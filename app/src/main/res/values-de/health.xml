@@ -77,7 +77,7 @@
     <string name="health_permissions">Health Connect-Berechtigungen</string>
     <string name="health_disconnect">Uhr trennen</string>
     <string name="health_data_use">Verwendung deiner Daten</string>
-    <string name="health_temporary">Vorschläge sind nur auf diesem Smartphone sichtbar. Wenn du die App verlässt, löscht Somna sie aus dem Arbeitsspeicher.</string>
+    <string name="health_temporary">Vorschläge sind nur auf diesem Smartphone sichtbar. Nach dem Verbinden kannst du den Hintergrundzugriff separat erlauben.</string>
     <string name="health_open_permissions">Öffne die Berechtigungen von Health Connect in den Einstellungen deines Smartphones</string>
     <string name="health_restricted">Dein Smartphone hat den Zugriff auf Health Connect eingeschränkt</string>
     <string name="health_continue">Weiter</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Gesundheitsdaten</string>
     <string name="health_privacy_purpose">Wofür Somna Zugriff benötigt</string>
     <string name="health_privacy_source">Somna markiert Schlafeinträge, deren Herkunft von einer Uhr unklar ist. Schätzungen der Uhr können ungenau sein.</string>
-    <string name="health_privacy_read">Somna fordert nur Lesezugriff bei geöffneter App an. Die App schreibt nie in Health Connect.</string>
+    <string name="health_privacy_read">Standardmäßig liest Somna nur bei geöffneter App Daten aus Health Connect. Den Hintergrundzugriff aktivierst du separat. Somna schreibt keine Daten in Health Connect.</string>
+    <string name="health_background_label">Hintergrundzugriff</string>
+    <string name="health_background_use">Somna kann auch bei geschlossener App aktuelle, von dir freigegebene Schlaf- und Schrittdaten lesen. Schlafdaten helfen bei Erinnerungen. Wenn du den Modus „Rund um die Uhr“ separat aktivierst, kann eine aktuelle Meldung der Uhr über eine Schlafphase oder einen Zeitraum ohne Schritte nur bei gesperrtem Telefon eine Aufnahme starten.</string>
+    <string name="health_background_stop">Schalte diese Option aus, um das Lesen im Hintergrund zu beenden. Die Systemberechtigung kannst du in Health Connect entziehen.</string>
+    <string name="health_background_denied">Der Hintergrundzugriff ist aus. Du kannst die Daten deiner Uhr hier weiterhin aktualisieren.</string>
+    <string name="health_background_failed">Änderung nicht gespeichert. Prüfe die Berechtigungen in Health Connect und versuche es erneut.</string>
+    <string name="health_background_unavailable">Dieses Gerät unterstützt keinen Hintergrundzugriff. Du kannst die Daten deiner Uhr hier aktualisieren.</string>
     <string name="health_privacy_storage">Speicherung und Freigabe</string>
-    <string name="health_privacy_raw">Vorschläge bleiben im Arbeitsspeicher, bis die App in den Hintergrund wechselt. Somna teilt keine Rohdaten zu Schlafphasen, Schrittzahlen, Gerätedetails oder Datenquellen.</string>
+    <string name="health_privacy_raw">Vorschläge bleiben auf diesem Smartphone. Somna gibt keine Rohdaten zu Schlafphasen, Schritten, Geräten oder Datenquellen weiter.</string>
     <string name="health_privacy_identifier">Jeder bestätigte Eintrag hat eine Kennung, um Duplikate zu verhindern. Sie wird zusammen mit dem Eintrag privat gesichert. Bewahre die Datei in einem privaten Ordner auf.</string>
     <string name="health_privacy_delete">So löschst du deine Daten</string>
     <string name="health_privacy_disconnect">Trenne deine Uhr in den Somna-Einstellungen, um Vorschläge zu löschen und den Entzug der Berechtigungen anzufordern. Die ursprünglichen Einträge kannst du weiterhin in den Health Connect-Einstellungen verwalten.</string>

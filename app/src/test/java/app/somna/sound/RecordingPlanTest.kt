@@ -34,6 +34,21 @@ class RecordingPlanTest {
         assertEquals(start + 86_400_000L, plan.window(end, utc).start)
     }
 
+    @Test fun schedulePausesWhileUsingPhoneAndResumesOnlyInsideTheSameWindow() {
+        val at = time("2026-12-31T00:30:35Z")
+        val window = plan.window(at, utc)
+        val start = window.start
+        assertFalse(window.canRecord(at, start, PhoneState.ACTIVE))
+        assertFalse(window.canRecord(at, start, PhoneState.LOCKED))
+        assertTrue(window.canRecord(at, start, PhoneState.SCREEN_OFF))
+        assertFalse(window.canRecord(at + 1, start, PhoneState.ACTIVE))
+        assertTrue(window.canRecord(at + 2, start, PhoneState.SCREEN_OFF))
+        assertFalse(window.canRecord(window.end, start, PhoneState.SCREEN_OFF))
+        assertFalse(window.canRecord(at, at + 10, PhoneState.SCREEN_OFF))
+        assertTrue(window.canRecord(at + 10, at + 10, PhoneState.SCREEN_OFF))
+        assertFalse(window.canRecord(start - 1, start, PhoneState.SCREEN_OFF))
+    }
+
     @Test fun movingClockBackDoesNotReenterExhaustedWindow() {
         val now = time("2026-12-31T23:30:00Z")
         val spent = plan.window(now, utc)

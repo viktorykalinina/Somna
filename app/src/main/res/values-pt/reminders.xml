@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Lembretes de sono</string>
+    <string name="reminder_hint">Confira os horários de sono e avalie como se sente. No máximo um aviso por dia, mesmo sem registro.</string>
+    <string name="reminder_allow">Permitir notificações</string>
+    <string name="reminder_later">Não, obrigado</string>
+    <string name="reminder_found">Confira o sono detectado</string>
+    <string name="reminder_empty">Não há registro de sono hoje</string>
+    <string name="reminder_message">Confira os horários de sono e diga como se sente.</string>
+    <string name="reminder_rated">Confira os horários de sono de hoje.</string>
+    <string name="reminder_review">Conferir sono</string>
+    <string name="reminder_rate">Como me sinto</string>
+</resources>

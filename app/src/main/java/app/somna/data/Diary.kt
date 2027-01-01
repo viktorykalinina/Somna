@@ -345,6 +345,15 @@ class Journal(val diary: Diary, val zone: ZoneId, val now: Long = System.current
             else wakeDay(Range(selected.sleepStart, selected.end))
         }
     }
+    // Match the date shown by history after merging overlapping and overnight entries.
+    internal fun savedWakeDay(ids: Set<String>): LocalDate? =
+        entries.flatMap { (date, items) ->
+            items.mapNotNull { (id, entry) ->
+                if (id !in ids) null else entry.parts.lastOrNull { it.selected && it.duration > 0 }
+                    ?.let { date to it.end }
+            }
+        }.maxByOrNull { it.second }?.first
+
     internal val confirmedSleep get() = connected
     internal fun confirmedEntries(day: LocalDate) = entries[day].orEmpty().map { it.value }
 

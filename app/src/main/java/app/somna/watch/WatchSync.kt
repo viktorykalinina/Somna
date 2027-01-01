@@ -96,6 +96,7 @@ object WatchSync {
     private const val ENABLED = "enabled"
     private val status = MutableStateFlow(WatchState())
     internal val state = status.asStateFlow()
+    internal val restUntil get() = BackgroundWatch.restUntil
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var reading: Job? = null
     private var changing = false
@@ -112,12 +113,13 @@ object WatchSync {
             Build.VERSION.SDK_INT >= 30 &&
                 context.getSystemService(UserManager::class.java)?.isManagedProfile == true
         } catch (_: SecurityException) {
-            false
+            true
         }
         status.value = WatchState(
             enabled = privatePreferences(context, "watch").getBoolean(ENABLED, false),
             managed = managed, sdk = if (managed) HealthConnectClient.SDK_UNAVAILABLE else sdk(context),
         )
+        BackgroundWatch.start(context)
     }
 
     private suspend fun save(context: Context, enabled: Boolean): Boolean = withContext(Dispatchers.IO) {
@@ -131,7 +133,7 @@ object WatchSync {
     }
 
     internal fun permissionsResult(context: Context, result: Set<String>) {
-        if (changing) return
+        if (changing || status.value.managed) return
         val app = context.applicationContext
         if (status.value.enabled) {
             // A denial of optional steps must not revoke or hide sleep.
@@ -195,13 +197,14 @@ object WatchSync {
     }
 
     internal fun disconnect(context: Context) {
-        if (changing) return
+        if (changing || status.value.managed) return
         val app = context.applicationContext
         reading?.cancel()
         changing = true
         status.value = WatchState(status = WatchStatus.DISCONNECTING, sdk = status.value.sdk)
         scope.launch {
-            val saved = save(app, false)
+            val backgroundOff = BackgroundWatch.setEnabled(app, false)
+            val saved = save(app, false) && backgroundOff
             // Try to revoke even if local storage failed. Never resume reading
             // in this process because revocation was temporarily unavailable.
             val revoked = try {
@@ -209,7 +212,9 @@ object WatchSync {
                     val controller = HealthConnectClient.getOrCreate(app).permissionController
                     withTimeoutOrNull(15_000L) {
                         controller.revokeAllPermissions()
-                        controller.currentPermissions().isEmpty()
+                        controller.getGrantedPermissions().none {
+                            it in watchPermissions || it == HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND
+                        }
                     } ?: false
                 }
             } catch (e: CancellationException) {
@@ -229,12 +234,18 @@ object WatchSync {
     }
 }
 
-private suspend fun PermissionController.currentPermissions(): Set<String> =
-    checkNotNull(withTimeoutOrNull(10_000L) { getGrantedPermissions() }).intersect(watchPermissions)
+private suspend fun PermissionController.currentPermissions(context: Context? = null): Set<String> {
+    val checkBackground = context != null && BackgroundWatch.enabled.value
+    val granted = checkNotNull(withTimeoutOrNull(10_000L) { getGrantedPermissions() })
+    if (checkBackground && HealthPermission.PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND !in granted) {
+        BackgroundWatch.setEnabled(context, false)
+    }
+    return granted.intersect(watchPermissions)
+}
 
 private suspend fun readWatch(context: Context): WatchState {
     val client = HealthConnectClient.getOrCreate(context)
-    val granted = client.permissionController.currentPermissions()
+    val granted = client.permissionController.currentPermissions(context)
     val now = Instant.now()
     val interval = TimeRangeFilter.between(now.minus(14, ChronoUnit.DAYS), now)
     val failures = mutableSetOf<String>()
@@ -267,12 +278,12 @@ private suspend fun readWatch(context: Context): WatchState {
         readPhoneEvidence(context, pending.minOf { it.start } - 2 * HOUR, pending.maxOf { it.end })
             .filter { range -> pending.any { it.start < range.end && it.end > range.start } }
     }.orEmpty()
-    val result = watchResult(granted, client.permissionController.currentPermissions(),
+    val result = watchResult(granted, client.permissionController.currentPermissions(context),
         failures, sleep, activity, System.currentTimeMillis())
     return if (result.sessions.isEmpty()) result else result.copy(navigation = navigation)
 }
 
-private suspend fun <R : Record, T : Any> HealthConnectClient.collect(
+internal suspend fun <R : Record, T : Any> HealthConnectClient.collect(
     type: KClass<R>, range: TimeRangeFilter, convert: (R) -> T?,
 ): List<T> {
     val rows = mutableListOf<T>()
@@ -294,7 +305,7 @@ private fun Metadata.label(source: Origin): UiText {
     return if (model.isEmpty() || source == Origin.UNKNOWN) type else UiText(R.string.health_device_model, type, model)
 }
 
-private fun SleepSessionRecord.sample(): Sample<WatchSession>? {
+internal fun SleepSessionRecord.sample(): Sample<WatchSession>? {
     val source = origin(metadata.device?.type, metadata.recordingMethod) ?: return null
     val start = startTime.toEpochMilli()
     val end = endTime.toEpochMilli()

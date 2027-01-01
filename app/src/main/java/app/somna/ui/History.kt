@@ -100,6 +100,7 @@ fun History(journal: Journal, day: LocalDate, today: LocalDate, now: Long, statu
         }
         item { NightCard(daily, journal.defaultGuide, journal.zone, now) }
         item { Action(stringResource(R.string.journal_edit_sleep), Icons.Rounded.Edit, enabled = draft != null, onClick = edit) }
+        if (day == today) item { app.somna.reminder.ReminderPanel(compact = true) }
         if (auto.isNotEmpty()) item {
             Row(Modifier.fillMaxWidth().clip(ButtonShape).background(Mist).clickable(onClick = edit).padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically) {

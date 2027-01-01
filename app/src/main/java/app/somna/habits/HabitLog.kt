@@ -48,6 +48,15 @@ internal data class HabitLog(private val days: Map<String, HabitEntry> = emptyMa
         require(days.all { (key, entry) -> LocalDate.parse(key).toString() == key && entry.valid() })
     }
 
+    // Answer only the missing question, using the latest entry under the store lock.
+    fun checkIn(day: LocalDate, score: Int): HabitLog {
+        require(score in 1..5)
+        val current = get(day)
+        if (current?.wellbeing == score) return this
+        if (current?.wellbeing != null) throw EditingConflict()
+        return update(day, current, (current ?: HabitEntry()).copy(wellbeing = score))
+    }
+
     fun update(day: LocalDate, previous: HabitEntry?, replacement: HabitEntry?): HabitLog {
         if (get(day) != previous) throw EditingConflict()
         require(replacement == null || replacement.valid())
@@ -77,12 +86,19 @@ internal object HabitStore {
     }
 
     suspend fun save(context: Context, day: LocalDate, previous: HabitEntry?, next: HabitEntry?) =
+        commit(context) { it.update(day, previous, next) }
+
+    suspend fun checkIn(context: Context, day: LocalDate, score: Int) =
+        commit(context) { it.checkIn(day, score) }
+
+    private suspend fun commit(context: Context, change: (HabitLog) -> HabitLog) =
         withContext(Dispatchers.IO) {
             lock.withLock {
                 val record = protectedRecord(context, "habits")
                 val latest = readHabits(record)
                 data.value = latest
-                val updated = latest.update(day, previous, next)
+                val updated = change(latest)
+                if (updated === latest) return@withLock
                 writeHabits(record, updated)
                 data.value = updated
             }

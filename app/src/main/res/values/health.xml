@@ -77,7 +77,7 @@
     <string name="health_permissions">Health Connect permissions</string>
     <string name="health_disconnect">Disconnect watch</string>
     <string name="health_data_use">How your data is used</string>
-    <string name="health_temporary">Suggestions are only visible on this phone. Somna clears them from memory when you leave the app.</string>
+    <string name="health_temporary">Suggestions appear only on this phone. Background access is a separate choice after you connect.</string>
     <string name="health_open_permissions">Open Health Connect permissions in your phone’s settings</string>
     <string name="health_restricted">Your phone has restricted access to Health Connect</string>
     <string name="health_continue">Continue</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Health data</string>
     <string name="health_privacy_purpose">Why Somna needs access</string>
     <string name="health_privacy_source">Somna flags sleep records that aren’t identified as coming from a watch. Watch estimates may be inaccurate.</string>
-    <string name="health_privacy_read">Somna only requests permission to read data while the app is open. It never writes to Health Connect.</string>
+    <string name="health_privacy_read">Somna only reads Health Connect data while the app is open unless you separately enable background access. It never writes to Health Connect.</string>
+    <string name="health_background_label">Background access</string>
+    <string name="health_background_use">Somna can read recent sleep and step data you allow, even when the app is closed. Sleep records help with reminders. If you turn on All day mode separately, a recent sleep stage or zero-step interval from your watch can start recording only when your phone is locked.</string>
+    <string name="health_background_stop">Turn this switch off to stop background reads. To revoke the system permission too, open Health Connect permissions.</string>
+    <string name="health_background_denied">Background access is off. You can still refresh your watch data here.</string>
+    <string name="health_background_failed">Could not save the change. Check Health Connect permissions and try again.</string>
+    <string name="health_background_unavailable">Background reading is unavailable on this device. You can still refresh your watch data here.</string>
     <string name="health_privacy_storage">Storage and sharing</string>
-    <string name="health_privacy_raw">Suggestions stay in memory until the app goes into the background. Somna doesn’t share raw sleep stages, step counts, device details or data sources.</string>
+    <string name="health_privacy_raw">Suggestions stay on this phone. Somna does not share raw sleep stages, step counts, device details or data sources.</string>
     <string name="health_privacy_identifier">Each confirmed entry has an identifier to prevent duplicates. It’s included in your private backup along with the entry. Keep the file in a private folder.</string>
     <string name="health_privacy_delete">How to delete your data</string>
     <string name="health_privacy_disconnect">Disconnect your watch in Somna settings to clear suggestions and request permission revocation. You can still manage the original records in Health Connect settings.</string>

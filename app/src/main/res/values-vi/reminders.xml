@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Lời nhắc giấc ngủ</string>
+    <string name="reminder_hint">Kiểm tra giờ ngủ và đánh giá cảm nhận. Tối đa một lời nhắc mỗi ngày, kể cả khi chưa có dữ liệu.</string>
+    <string name="reminder_allow">Cho phép thông báo</string>
+    <string name="reminder_later">Không, cảm ơn</string>
+    <string name="reminder_found">Kiểm tra giấc ngủ đã phát hiện</string>
+    <string name="reminder_empty">Hôm nay chưa ghi giấc ngủ</string>
+    <string name="reminder_message">Kiểm tra giờ ngủ và cho biết bạn cảm thấy thế nào.</string>
+    <string name="reminder_rated">Kiểm tra giờ ngủ hôm nay.</string>
+    <string name="reminder_review">Xem giấc ngủ</string>
+    <string name="reminder_rate">Cảm nhận</string>
+</resources>

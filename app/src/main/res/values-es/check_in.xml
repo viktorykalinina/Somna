@@ -1,0 +1,9 @@
+<resources>
+    <string name="check_in_question">¿Cómo te sentiste al despertar?</string>
+    <string name="check_in_low">Muy mal</string>
+    <string name="check_in_fair">Mal</string>
+    <string name="check_in_ok">Regular</string>
+    <string name="check_in_good">Bien</string>
+    <string name="check_in_great">Muy bien</string>
+    <string name="check_in_skip">Omitir</string>
+</resources>

@@ -52,14 +52,13 @@ fun SoundPanel(day: LocalDate) {
             Token(Icons.Rounded.GraphicEq)
             Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Section(stringResource(R.string.sound_title))
-                val plan = automatic
                 Hint(when {
                     capture.start != 0L -> stringResource(R.string.sound_listening)
-                    capture.waiting && plan != null -> stringResource(R.string.sound_waiting, clockLabel(capture.nextMinute))
+                    capture.waiting -> capture.waitingText()
                     else -> stringResource(capture.message ?: R.string.sound_hint)
                 })
             }
-            if (capture.start != 0L) Button({ NightSounds.stop(context) }) {
+            if (capture.start != 0L || capture.manualWaiting || automatic != null) Button({ NightSounds.stop(context) }) {
                 Text(stringResource(R.string.sound_stop))
             } else Icon(Icons.Rounded.ChevronRight, stringResource(R.string.sound_open), tint = Violet)
         }
@@ -91,12 +90,15 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
     val initial = remember { NightSounds.lastPlan(context).takeIf { it.valid } ?: RecordingPlan() }
     var from by rememberSaveable { mutableIntStateOf(initial.from) }
     var until by rememberSaveable { mutableIntStateOf(initial.until) }
-    val plan = automatic ?: RecordingPlan(from, until)
+    var onRest by rememberSaveable { mutableStateOf(initial.onRest) }
+    val draft = RecordingPlan(from, until, onRest)
+    val plan = automatic ?: draft
     var autoConsent by remember { mutableStateOf(false) }
-    var requestedAuto by rememberSaveable { mutableStateOf(false) }
+    var replaceSchedule by remember { mutableStateOf<RecordingPlan?>(null) }
+    var requestedAuto by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var recordConsent by remember { mutableStateOf(false) }
     val active = capture.start != 0L
-    val ready = !active && !busy
+    val ready = !active && !capture.manualWaiting && !busy
     var asOf by remember(catalog) { mutableLongStateOf(System.currentTimeMillis()) }
     val data = remember(catalog, asOf) { catalog?.recent(asOf) ?: SoundCatalog() }
     LaunchedEffect(catalog) {
@@ -148,16 +150,18 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
         data.visible(filter).filter { filter == SoundFilter.SAVED || it.date(zone) == date }
     }
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        // An orphaned permission result is never consent to start a new recording.
+        val auto = requestedAuto ?: return@rememberLauncherForActivityResult
+        requestedAuto = null
         if (NightSounds.allowed(context)) {
             date = LocalDate.now()
             followToday = true
             filter = SoundFilter.ALL
-            if (requestedAuto) NightSounds.enable(context, plan) else NightSounds.start(context)
+            if (auto) NightSounds.enable(context, draft) else NightSounds.start(context)
         } else error = R.string.sound_permissions
-        requestedAuto = false
     }
     fun requestAudio(auto: Boolean) {
-        if (!ready || (auto && !plan.valid)) return
+        if (!ready || automatic != null || (auto && !draft.valid)) return
         requestedAuto = auto
         permissions.launch(buildList {
             add(Manifest.permission.RECORD_AUDIO)
@@ -170,7 +174,7 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically) {
             IconButton(close) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.sound_close)) }
             Section(stringResource(R.string.sound_title), Modifier.weight(1f))
-            if (active) Button({ NightSounds.stop(context) }) { Text(stringResource(R.string.sound_stop)) }
+            if (active || capture.manualWaiting) Button({ NightSounds.stop(context) }) { Text(stringResource(R.string.sound_stop)) }
             else IconButton({ wipe = true }, enabled = ready && (data.clips.isNotEmpty() || error != null)) {
                 Icon(Icons.Rounded.DeleteSweep, stringResource(R.string.sound_wipe))
             }
@@ -179,14 +183,25 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = Pad, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 AutoSoundPanel(plan, automatic != null, capture, ready && catalog != null,
-                    { from = it.from; until = it.until }) {
+                    {
+                        from = it.from
+                        until = it.until
+                        onRest = it.onRest
+                    }, allDay = {
+                        playing = null
+                        error = null
+                        replaceSchedule = automatic
+                    }) {
                     playing = null
                     error = null
                     autoConsent = true
                 }
             }
             item {
-                if (active) Panel {
+                if (capture.manualWaiting) Panel {
+                    Section(stringResource(R.string.sound_manual_title))
+                    Hint(capture.waitingText(), color = Violet)
+                } else if (active) Panel {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.Mic, null, tint = Red)
                         Spacer(Modifier.width(8.dp))
@@ -250,15 +265,29 @@ private fun SoundScreen(day: LocalDate, capture: Capture, close: () -> Unit) {
             item { Hint(stringResource(R.string.sound_retention)) }
         }
     }
-    if (recordConsent) Confirm(R.string.sound_consent, listOf(R.string.sound_consent_detail, R.string.sound_retention),
+    if (recordConsent) Confirm(R.string.sound_consent,
+        listOf(R.string.sound_consent_detail, R.string.sound_swipe_note, R.string.sound_retention),
         R.string.sound_accept, { recordConsent = false }) {
         recordConsent = false
         requestAudio(false)
     }
-    if (autoConsent) Confirm(R.string.sound_auto_consent, listOf(R.string.sound_auto_detail, R.string.sound_retention),
-        R.string.sound_auto_accept, { autoConsent = false }, plan) {
+    val previous = replaceSchedule
+    val proposed = previous?.copy(onRest = true) ?: draft
+    if (autoConsent || previous != null) Confirm(
+        if (proposed.onRest) R.string.sound_rest_consent else R.string.sound_auto_consent,
+        if (proposed.onRest) listOf(R.string.sound_rest_detail, R.string.sound_auto_minimum,
+            R.string.sound_swipe_note, R.string.sound_rest_watch, R.string.sound_retention)
+        else listOf(R.string.sound_auto_detail, R.string.sound_auto_minimum,
+            R.string.sound_swipe_note, R.string.sound_retention),
+        R.string.sound_auto_accept, { autoConsent = false; replaceSchedule = null }, proposed) {
         autoConsent = false
-        requestAudio(true)
+        replaceSchedule = null
+        when {
+            previous == null -> requestAudio(true)
+            !NightSounds.allowed(context) -> error = R.string.sound_permissions
+            NightSounds.switchToAllDay(context, previous) -> onRest = true
+            else -> error = R.string.sound_storage
+        }
     }
     unkeep?.let { selected ->
         Confirm(R.string.sound_unkeep, listOf(R.string.sound_unkeep_confirm),
@@ -293,6 +322,8 @@ private fun Confirm(title: Int, body: List<Int>, action: Int, close: () -> Unit,
                 body.forEach {
                     if (it == R.string.sound_auto_detail && plan != null)
                         Text(stringResource(it, clockLabel(plan.from), clockLabel(plan.until)))
+                    else if (it == R.string.sound_rest_watch)
+                        Text(stringResource(it, stringResource(R.string.health_watch)))
                     else Text(stringResource(it))
                 }
             }

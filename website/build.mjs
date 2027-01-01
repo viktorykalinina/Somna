@@ -22,7 +22,7 @@ const nsf = 'National Sleep Foundation (NSF)'
 const accessible = p => escape(p)
   .replace(google, url('https://developers.google.com/terms/api-services-user-data-policy',google))
   .replace(nsf, url('https://doi.org/10.1016/j.sleh.2014.12.010', nsf))
-const policyIds = ['overview','diary','moon','local','sounds','screen','health','drive','sharing','connections','google','storage','manage','delete']
+const policyIds = ['overview','diary','moon','local','reminders','sounds','screen','health','drive','sharing','connections','google','storage','manage','delete']
 function render(lang, page) {
   const t = copy[lang], path = route(lang, page)
   const root = '../'.repeat(path.split('/').length-1) || './'
@@ -63,8 +63,8 @@ function render(lang, page) {
     </main>`
   }
   function documentPage() {
-    const updated = page==='privacy' ? '<time datetime="2026-12-29">'+t.privacyUpdated+'</time>'
-      : page==='terms' ? '<time datetime="2026-12-29">'+t.updated+'</time>' : ''
+    const updated = page==='privacy' ? '<time datetime="2026-12-31">'+t.privacyUpdated+'</time>'
+      : page==='terms' ? '<time datetime="2026-12-31">'+t.updated+'</time>' : ''
     const parts = sections.map(s=>({...s,id:s.id || (s===t.contact?'contact':'section-'+sections.indexOf(s))}))
     return `<div class="sky brief">${nav}</div><main id="main" class="wrap doc">
       <h1>${t[page]}</h1>

@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import app.somna.R
+import app.somna.habits.WellbeingCheckIn
 import app.somna.data.*
 import app.somna.tracking.*
 import java.time.*
@@ -209,6 +210,7 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
     val today = now.day(zone)
     val day = historyDate(choice, today)
     fun select(date: LocalDate) { choice = historyChoice(date, today) }
+    var checkInDay by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     val diaryDraft = remember { mutableStateOf(false) }
     val app = LocalContext.current.applicationContext
     var revision by remember { mutableIntStateOf(0) }
@@ -269,8 +271,12 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
             if (editing == null && !diaryDraft.value) {
                 now = System.currentTimeMillis()
                 choice = null
-                tab = target
+                tab = if (target in 0..2) target else 0
                 widgetKey++
+                val currentZone = ZoneId.systemDefault()
+                val currentDay = now.day(currentZone)
+                if (target == 3) editor.begin(Journal(diary, currentZone, now), currentDay)
+                if (target == 4) checkInDay = currentDay
             }
             widgetTarget.compareAndSet(target, null)
         }
@@ -280,7 +286,10 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
                     Editor(editor, editing, today, zone, now, openToday = {
                         choice = null
                         editor.begin(journal, today)
-                    }, finished = ::select)
+                    }, finished = { date, check ->
+                        select(date)
+                        if (check) checkInDay = date
+                    })
                 }
             } else Scaffold(bottomBar = {
                 NavigationBar(containerColor = PanelColor, tonalElevation = 0.dp) {
@@ -309,6 +318,11 @@ fun Somna(status: StateFlow<TrackingStatus?>, failed: StateFlow<Boolean>, retry:
                             }
                         }
                     }
+                }
+            }
+            if (editing == null && incoming == null && !diaryDraft.value) {
+                checkInDay?.let { date ->
+                    key(date) { WellbeingCheckIn(date) { checkInDay = null } }
                 }
             }
             incoming?.let { id ->

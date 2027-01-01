@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Rappels de sommeil</string>
+    <string name="reminder_hint">Vérifiez vos heures de sommeil et notez votre forme. Un rappel par jour au maximum, même sans données.</string>
+    <string name="reminder_allow">Autoriser les notifications</string>
+    <string name="reminder_later">Non merci</string>
+    <string name="reminder_found">Vérifiez le sommeil détecté</string>
+    <string name="reminder_empty">Aucun sommeil enregistré ce jour</string>
+    <string name="reminder_message">Vérifiez vos heures de sommeil et indiquez comment vous vous sentez.</string>
+    <string name="reminder_rated">Vérifiez vos heures de sommeil du jour.</string>
+    <string name="reminder_review">Voir le sommeil</string>
+    <string name="reminder_rate">Ma forme</string>
+</resources>

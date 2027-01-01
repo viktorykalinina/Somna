@@ -77,7 +77,7 @@
     <string name="health_permissions">Autorisations Health Connect</string>
     <string name="health_disconnect">Déconnecter la montre</string>
     <string name="health_data_use">Utilisation de vos données</string>
-    <string name="health_temporary">Les suggestions ne sont visibles que sur ce téléphone. Somna les efface de la mémoire lorsque vous quittez l’application.</string>
+    <string name="health_temporary">Les suggestions ne sont visibles que sur ce téléphone. Une fois la montre connectée, vous pouvez autoriser séparément l’accès en arrière-plan.</string>
     <string name="health_open_permissions">Ouvrez les autorisations Health Connect dans les paramètres du téléphone</string>
     <string name="health_restricted">Votre téléphone a restreint l’accès à Health Connect</string>
     <string name="health_continue">Continuer</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Données de santé</string>
     <string name="health_privacy_purpose">Pourquoi Somna demande l’accès</string>
     <string name="health_privacy_source">Somna signale les entrées de sommeil dont la provenance d’une montre n’est pas établie. Les estimations de la montre peuvent être imprécises.</string>
-    <string name="health_privacy_read">Somna demande uniquement à lire les données quand l’application est ouverte. Elle n’écrit jamais dans Health Connect.</string>
+    <string name="health_privacy_read">Par défaut, Somna lit les données de Health Connect uniquement lorsque l’application est ouverte. L’accès en arrière-plan s’active séparément. Somna n’écrit rien dans Health Connect.</string>
+    <string name="health_background_label">Accès en arrière-plan</string>
+    <string name="health_background_use">Même lorsque l’application est fermée, Somna peut lire les données récentes de sommeil et de pas que vous autorisez. Le sommeil est pris en compte pour les rappels. Si vous activez séparément le mode « 24 h/24 », une phase de sommeil ou une période sans pas récemment signalée par la montre ne peut déclencher l’enregistrement que si le téléphone est verrouillé.</string>
+    <string name="health_background_stop">Désactivez cette option pour arrêter la lecture en arrière-plan. Vous pouvez révoquer l’autorisation système dans Health Connect.</string>
+    <string name="health_background_denied">L’accès en arrière-plan est désactivé. Vous pouvez toujours actualiser ici les données de la montre.</string>
+    <string name="health_background_failed">Impossible d’enregistrer la modification. Vérifiez les autorisations de Health Connect et réessayez.</string>
+    <string name="health_background_unavailable">Cet appareil ne prend pas en charge la lecture en arrière-plan. Vous pouvez actualiser ici les données de la montre.</string>
     <string name="health_privacy_storage">Stockage et partage</string>
-    <string name="health_privacy_raw">Les suggestions restent en mémoire jusqu’au passage en arrière-plan. Somna ne partage ni les phases brutes de sommeil, ni le nombre de pas, ni les détails des appareils ou les sources de données.</string>
+    <string name="health_privacy_raw">Les suggestions restent sur ce téléphone. Somna ne partage pas les données brutes sur les phases de sommeil, les pas, les appareils ou les sources.</string>
     <string name="health_privacy_identifier">Chaque entrée confirmée a un identifiant pour éviter les doublons. Il est inclus avec l’entrée dans votre sauvegarde privée. Gardez le fichier dans un dossier privé.</string>
     <string name="health_privacy_delete">Comment supprimer vos données</string>
     <string name="health_privacy_disconnect">Déconnectez votre montre dans les réglages de Somna pour effacer les suggestions et demander la révocation des autorisations. Vous pouvez toujours gérer les entrées d’origine dans les paramètres de Health Connect.</string>

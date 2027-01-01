@@ -13,17 +13,16 @@ internal class ClipWriter(private val save: (Snippet) -> Unit) {
         private set
 
     fun submit(clip: Snippet) {
+        checkpoint { try { save(clip) } finally { clip.pcm.fill(0) } }
+        if (failed) clip.pcm.fill(0)
+    }
+
+    // Serialize the transition into the permanent index with the audio writes.
+    fun checkpoint(action: () -> Unit) {
         drain()
-        if (failed) {
-            clip.pcm.fill(0)
-            return
-        }
+        if (failed) return
         pending = CompletableFuture.runAsync({
-            try {
-                save(clip)
-            } catch (_: Exception) {
-                failed = true
-            } finally { clip.pcm.fill(0) }
+            try { action() } catch (_: Exception) { failed = true }
         }, Dispatchers.IO.asExecutor())
     }
 

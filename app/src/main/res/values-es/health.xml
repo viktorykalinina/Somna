@@ -77,7 +77,7 @@
     <string name="health_permissions">Permisos de Health Connect</string>
     <string name="health_disconnect">Desconectar reloj</string>
     <string name="health_data_use">Cómo se usan tus datos</string>
-    <string name="health_temporary">Las sugerencias solo se ven en este teléfono. Somna las borra de la memoria al salir de la aplicación.</string>
+    <string name="health_temporary">Las sugerencias solo aparecen en este teléfono. Tras la conexión, puedes permitir el acceso en segundo plano por separado.</string>
     <string name="health_open_permissions">Abre los permisos de Health Connect en los ajustes del teléfono</string>
     <string name="health_restricted">Tu teléfono ha restringido el acceso a Health Connect</string>
     <string name="health_continue">Continuar</string>
@@ -85,9 +85,15 @@
     <string name="health_privacy_title">Datos de salud</string>
     <string name="health_privacy_purpose">Por qué necesita acceso Somna</string>
     <string name="health_privacy_source">Somna señala los registros de sueño que no se identifican como procedentes de un reloj. Las estimaciones del reloj pueden ser imprecisas.</string>
-    <string name="health_privacy_read">Somna solo solicita permiso para leer datos mientras la aplicación está abierta. Nunca escribe en Health Connect.</string>
+    <string name="health_privacy_read">De forma predeterminada, Somna solo lee datos de Health Connect con la aplicación abierta. El acceso en segundo plano se activa por separado. Somna nunca escribe en Health Connect.</string>
+    <string name="health_background_label">Acceso en segundo plano</string>
+    <string name="health_background_use">Somna puede leer los datos recientes de sueño y pasos que autorices incluso con la aplicación cerrada. El sueño se tiene en cuenta en los recordatorios. Si activas por separado el modo «Todo el día», una fase de sueño o un periodo sin pasos que el reloj acabe de detectar solo puede iniciar la grabación con el teléfono bloqueado.</string>
+    <string name="health_background_stop">Desactiva esta opción para detener la lectura en segundo plano. Puedes revocar el permiso del sistema en Health Connect.</string>
+    <string name="health_background_denied">El acceso en segundo plano está desactivado. Puedes seguir actualizando los datos del reloj aquí.</string>
+    <string name="health_background_failed">No se pudo guardar el cambio. Revisa los permisos de Health Connect e inténtalo de nuevo.</string>
+    <string name="health_background_unavailable">Este dispositivo no admite el acceso en segundo plano. Puedes actualizar aquí los datos del reloj.</string>
     <string name="health_privacy_storage">Almacenamiento y uso compartido</string>
-    <string name="health_privacy_raw">Las sugerencias permanecen en la memoria hasta que la aplicación pasa a segundo plano. Somna no comparte los datos originales de fases del sueño, pasos, detalles de dispositivos ni fuentes de datos.</string>
+    <string name="health_privacy_raw">Las sugerencias se quedan en este teléfono. Somna no comparte los datos originales de fases del sueño, pasos, dispositivos ni fuentes.</string>
     <string name="health_privacy_identifier">Cada entrada confirmada tiene un identificador para evitar duplicados. Se guarda con la entrada en tu copia privada. Guarda el archivo en una carpeta privada.</string>
     <string name="health_privacy_delete">Cómo borrar tus datos</string>
     <string name="health_privacy_disconnect">Desconecta el reloj en los ajustes de Somna para borrar las sugerencias y solicitar la revocación de permisos. Podrás seguir gestionando los registros originales en los ajustes de Health Connect.</string>

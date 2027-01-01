@@ -73,6 +73,7 @@ class SomnaApplication : Application() {
     private fun startServices() {
         app.somna.data.TravelClock.observe(this)
         WatchSync.init(this)
+        app.somna.reminder.Reminders.init(this)
         GoogleSync.init(this)
         DocumentSync.init(this)
         ScreenTracker.schedule(this)
@@ -116,6 +117,10 @@ class MainActivity : SomnaActivity() {
         when (intent.action) {
             SleepWidgets.HISTORY -> widgetTarget.value = 0
             SleepWidgets.STATS -> widgetTarget.value = 1
+            app.somna.reminder.Reminders.REVIEW, app.somna.reminder.Reminders.CHECK_IN -> {
+                app.somna.reminder.Reminders.cancel(this)
+                widgetTarget.value = if (intent.action == app.somna.reminder.Reminders.REVIEW) 3 else 4
+            }
         }
         if (intent.action != Intent.ACTION_VIEW) return
         val link = intent.dataString ?: return
@@ -129,6 +134,7 @@ class MainActivity : SomnaActivity() {
     }
 
     override fun onPause() {
+        app.somna.reminder.Reminders.paused()
         WatchSync.pause()
         super.onPause()
     }
@@ -148,6 +154,7 @@ class MainActivity : SomnaActivity() {
             if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 app.somna.sound.NightSounds.restore(this@MainActivity)
                 WatchSync.refresh(applicationContext)
+                app.somna.reminder.Reminders.opened(applicationContext)
             }
             status.value = ScreenTracker.refresh(applicationContext)
             GoogleSync.refresh(applicationContext)

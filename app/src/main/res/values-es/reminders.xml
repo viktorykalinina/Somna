@@ -1,0 +1,12 @@
+<resources>
+    <string name="reminder_title">Recordatorios de sueño</string>
+    <string name="reminder_hint">Revisa tus horas de sueño y valora cómo te sientes. Como máximo un aviso al día, incluso sin registro.</string>
+    <string name="reminder_allow">Permitir notificaciones</string>
+    <string name="reminder_later">No, gracias</string>
+    <string name="reminder_found">Revisa el sueño detectado</string>
+    <string name="reminder_empty">Hoy no has registrado tu sueño</string>
+    <string name="reminder_message">Comprueba tus horas de sueño y cuéntanos cómo te sientes.</string>
+    <string name="reminder_rated">Revisa tus horas de sueño de hoy.</string>
+    <string name="reminder_review">Revisar sueño</string>
+    <string name="reminder_rate">Cómo me siento</string>
+</resources>

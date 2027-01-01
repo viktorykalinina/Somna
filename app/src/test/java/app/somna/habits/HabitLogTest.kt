@@ -58,6 +58,40 @@ class HabitLogTest {
         assertThrows(EditingConflict::class.java) { log.update(day, HabitEntry(quality = 4), null) }
     }
 
+    @Test fun checkInPreservesExistingQualityFactorsAndOtherDays() {
+        val previous = entry.copy(wellbeing = null)
+        val tomorrow = day.plusDays(1)
+        val log = HabitLog().update(day, null, previous).update(tomorrow, null, entry)
+        writeHabits(vault(), log.checkIn(day, 5))
+        val restored = readHabits(vault())
+        assertEquals(previous.copy(wellbeing = 5), restored[day])
+        assertEquals(entry, restored[tomorrow])
+        assertNull(restored[day.minusDays(1)])
+    }
+
+    @Test fun checkInRejectsOutOfRangeAndConflictingScoresAndIgnoresDuplicate() {
+        val log = HabitLog()
+        for (score in listOf(0, 6)) {
+            assertThrows(IllegalArgumentException::class.java) { log.checkIn(day, score) }
+        }
+        val saved = log.checkIn(day, 1)
+        assertEquals(HabitEntry(wellbeing = 1), saved[day])
+        assertSame(saved, saved.checkIn(day, 1))
+        assertThrows(EditingConflict::class.java) { saved.checkIn(day, 2) }
+        assertEquals(1, saved[day]?.wellbeing)
+    }
+
+    @Test fun checkInCanBeRetriedAfterStorageFailure() {
+        val original = HabitLog().update(day, null, entry.copy(wellbeing = null))
+        writeHabits(vault(), original)
+        file.fail = true
+        assertThrows(IOException::class.java) { writeHabits(vault(), original.checkIn(day, 4)) }
+        assertEquals(original, readHabits(vault()))
+        file.fail = false
+        writeHabits(vault(), readHabits(vault()).checkIn(day, 4))
+        assertEquals(entry, readHabits(vault())[day])
+    }
+
     @Test fun rejectsInvalidEntriesAndInvalidDates() {
         val bad = listOf(HabitEntry(), HabitEntry(quality = 6), HabitEntry(wellbeing = 0),
             HabitEntry(factors = mapOf(Factor.EXERCISE to Exposure(false, "hidden"))),

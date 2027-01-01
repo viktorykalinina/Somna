@@ -57,6 +57,7 @@ object SleepStore {
         ) app.somna.widget.SleepWidgets.refresh(context)
         // Run on both local writes and private cloud restores. A screen event alone is private.
         if (diary.reviews != previous?.reviews || diary.noSleep != previous.noSleep) {
+            app.somna.reminder.Reminders.diaryChanged(context, diary)
             SharingSync.changed(context.applicationContext)
             ProgressFiles.changed(context.applicationContext)
         }
@@ -84,9 +85,18 @@ object SleepStore {
     }
 
     suspend fun save(context: Context, original: List<Group>, draft: List<Group>,
-                     validate: (Diary) -> Unit = {}) = update(context) {
-        validate(it)
-        it.saveBatch(original, draft, System.currentTimeMillis())
+                     validate: (Diary) -> Unit = {}): LocalDate? {
+        var wakeDay: LocalDate? = null
+        update(context) {
+            validate(it)
+            val now = System.currentTimeMillis()
+            val zone = ZoneId.systemDefault()
+            val result = it.saveBatch(original, draft, now, zone)
+            val changed = app.somna.reminder.changedSleepIds(original, draft)
+            if (changed.isNotEmpty()) wakeDay = Journal(result, zone, now).savedWakeDay(changed)
+            result
+        }
+        return wakeDay
     }
 
     suspend fun markNoSleep(context: Context, day: LocalDate, checked: Boolean,

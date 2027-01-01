@@ -13,7 +13,7 @@ const guideSources = {
     'https://pubmed.ncbi.nlm.nih.gov/39603689/'
   ]
 }
-const guideIds = ['diary','zones','moon','continuity','habits','sounds','stats','routine','widgets','drive','files','sharing','receive','watch']
+const guideIds = ['diary','zones','moon','continuity','habits','reminders','sounds','stats','routine','widgets','drive','files','sharing','receive','watch']
 const guideText = {
   ru: {
     widgets: ['Сон сегодня','Моя неделя'],
@@ -51,14 +51,14 @@ for(const lang of ['ru','en']){
     assert.doesNotMatch(page==='invite/' ? s.replace(script,'') : s,/<form|<script|mailto:|\b[\w.-]+@[\w.-]+\.[a-z]+|\/Users\/|client_secret|[Ёё]|—/)
     assert.match(s,/Somna/)
     assert.match(s,/<title>[^<]*Somna Free[^<]*<\/title>/)
-    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.10.0'),path+' version')
+    if(['guide/','privacy/','terms/'].includes(page))assert.ok(s.includes('Somna Free 1.11.3'),path+' version')
     assert.ok(s.includes('href="https://github.com/viktorykalinina/Somna/releases/latest"'))
     const addr = new URL(path,base)
     html.set(addr.pathname,s)
     const urls=[...s.matchAll(/href="([^"]+)"/g)].map(x=>new URL(x[1],addr).href)
     for(const target of ['', 'privacy/', 'terms/'])assert.ok(urls.includes(new URL(prefix+target,base).href))
     assert.ok(urls.includes(new URL((lang==='ru'?'en/':'')+page,base).href))
-    if(page==='privacy/' || page==='terms/') assert.ok(s.includes('datetime="2026-12-29"'),path+' update date')
+    if(page==='privacy/' || page==='terms/') assert.ok(s.includes('datetime="2026-12-31"'),path+' update date')
     if(page==='privacy/') for(const item of ['drive.appdata','drive.file','Limited Use','Health Connect','Android Keystore','AES-256-GCM','Google API Services User Data Policy','GitHub Pages','id="delete"','id="contact"'])assert.ok(s.includes(item),item)
     if(page==='privacy/' || page==='guide/') {
       const moon = s.match(/<section id="moon">([\s\S]*?)<\/section>/)?.[1]
@@ -74,12 +74,28 @@ for(const lang of ['ru','en']){
         assert.ok(s.includes(lang==='ru'?'Открыть главный экран':'Open home screen'),path+' widget placement')
         assert.ok(s.includes(lang==='ru'?'календарь Somna':'Somna calendar'),path+' date selection')
       }
+      const checkInRules = lang==='ru' ? {
+        reminders: ['Напоминания о сне','07:00','10:00','21:00','не чаще одного раза в день','Сна не было','больше трех дней','открытия','самочувствия'],
+        [page==='guide/'?'habits':'local']: ['дату пробуждения','от 1 до 5','Пропустить','Сон уже сохранен'],
+        [page==='guide/'?'watch':'health']: ['Фоновый доступ','фоновое чтение Health Connect','нулем шагов','трех минут','Отсутствие данных не означает покой'],
+        sounds: ['Круглые сутки','Включить режим „Круглые сутки“','без часов','короче 15 минут','удаляет','ровно 15 минут','с самого начала','зашифрованном виде','при следующем чтении архива','По расписанию','отдельного согласия','днем','только при выключенном экране','запись возобновляется','телефон заблокирован','При разблокировке','ручная запись начнется, когда экран погаснет','Включение экрана завершает ручную запись','не возобновляется автоматически','экран должен полностью погаснуть','Always On Display','короткими шорохами','уведомления, звонка или будильника','не запрашивает доступ к чтению уведомлений','Смахивание уведомления не останавливает запись','Стоп']
+      } : {
+        reminders: ['Sleep reminders','07:00','10:00','21:00','at most one reminder','No sleep','more than three consecutive days','until you open','wellbeing'],
+        [page==='guide/'?'habits':'local']: ['date you woke up','from 1 to 5','Skip','already saved'],
+        [page==='guide/'?'watch':'health']: ['Background access','Health Connect background reading','zero steps','three minutes','Missing data does not indicate rest'],
+        sounds: ['All day','Enable all-day mode','without a watch','less than 15 minutes','deletes','exactly 15 minutes','from the start','encrypted','next time it reads the archive','Schedule','separate consent','during the day','only while the screen is off','recording resumes','the phone is locked','Unlocking the phone','manual recording starts when the screen turns off','Turning on the screen ends the session','will not restart automatically','screen must be fully off','Always On Display','brief rustling','notification sound, ringtone or alarm','does not request permission to read notifications','Swiping away the notification does not stop recording','Stop']
+      }
+      for(const [id, labels] of Object.entries(checkInRules)){
+        assert.ok(s.includes('href="#'+id+'"'),path+' navigation #'+id)
+        const section = s.split('<section id="'+id+'">')[1]?.split('</section>')[0]
+        for(const label of labels) assert.ok(section?.includes(label),path+' #'+id+' '+label)
+      }
       const sound = s.match(/<section id="sounds">([\s\S]*?)<\/section>/)?.[1]
       const soundText = lang==='ru'
         ? ['12 часов','15 секунд','30 суток','23:00','07:00','Автозапись','микрофон выключен','Сохранить навсегда','Сохраненные','за все даты','после подтверждения','Android 10','Opus','с потерями','без потерь']
         : ['12 hours','15 seconds','30 days','23:00','07:00','Automatic recording','microphone stays off','Keep forever','Saved','across all dates','you confirm','Android 10','Opus','lossy','lossless']
       for(const label of soundText) assert.ok(sound?.includes(label),path+' sound information '+label)
-      assert.doesNotMatch(sound,/180|7 суток|7 days|только вручную|only after you manually/)
+      assert.doesNotMatch(sound,/180|7 суток|7 days|только вручную|only after you manually|не прерывают ручную запись|does not interrupt manual recording/)
       if(page==='guide/') {
         assert.ok(sound.includes(lang==='ru'?'7 дней':'7-day'),path+' weekly summary')
         const diary = s.match(/<section id="diary">([\s\S]*?)<\/section>/)?.[1]

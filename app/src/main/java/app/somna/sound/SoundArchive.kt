@@ -29,6 +29,10 @@ internal class SoundArchive(
     // Only reuse a verified index between consecutive successful appends in one session.
     private var appending: Pair<Long, SoundCatalog>? = null
 
+    // Only the encrypted audio is staged on disk. Until the pause qualifies,
+    // its metadata lives here and a process restart makes these files orphans.
+    private val pending = mutableListOf<SoundClip>()
+
     private fun publish(source: SoundCatalog, write: Boolean = true, scan: Boolean = true): SoundCatalog {
         val catalog = source.recent(now())
         if (write || catalog != source) {
@@ -37,6 +41,7 @@ internal class SoundArchive(
         state.value = catalog
         if (scan || catalog.clips.size != source.clips.size) {
             val keep = catalog.clips.mapTo(hashSetOf("index")) { it.id }
+            pending.mapTo(keep) { it.id }
             val files = directory.listFiles() ?: error("Local sound folder unavailable")
             deleteFiles(files.filter { it.name.substringBefore(".sealed") !in keep })
         }
@@ -74,17 +79,59 @@ internal class SoundArchive(
         return publish(anchored, write = anchored !== catalog)
     }
 
-    @Synchronized fun add(session: Long, snippet: Snippet): SoundCatalog {
-        val catalog = appending?.takeIf { it.first == session }?.second ?: read()
-        appending = null
+    private fun clipFiles(id: String) =
+        listOf("", ".bak", ".new").map { File(directory, "$id.sealed$it") }
+
+    private fun store(session: Long, snippet: Snippet): SoundClip {
         val id = UUID.randomUUID().toString()
         val clip = SoundClip(id, snippet.start, snippet.durationMs, snippet.activeMs,
             startOffset = snippet.startOffset, endOffset = snippet.startOffset,
             session = session, hint = snippet.hint)
         val bytes = ClipAudio.encode(snippet.pcm)
-        try { record(id).write(bytes) } finally { bytes.fill(0) }
+        try {
+            record(id).write(bytes)
+        } catch (e: Exception) {
+            runCatching { deleteFiles(clipFiles(id)) }.exceptionOrNull()?.let(e::addSuppressed)
+            throw e
+        } finally { bytes.fill(0) }
+        return clip
+    }
+
+    @Synchronized fun add(session: Long, snippet: Snippet): SoundCatalog {
+        val catalog = appending?.takeIf { it.first == session }?.second ?: read()
+        appending = null
+        val clip = store(session, snippet)
         return publish(catalog.copy(clips = listOf(clip) + catalog.clips), scan = false)
             .also { appending = session to it }
+    }
+
+    @Synchronized fun stage(session: Long, snippet: Snippet) {
+        check(pending.isEmpty() || pending.first().session == session)
+        if (state.value == null) read()
+        pending += store(session, snippet)
+    }
+
+    @Synchronized fun resolvePending(session: Long, keep: Boolean) {
+        if (pending.firstOrNull()?.session != session) return
+        if (!keep) {
+            val files = pending.flatMap { clipFiles(it.id) }
+            pending.clear()
+            deleteFiles(files)
+            return
+        }
+
+        try {
+            val catalog = read()
+            val clips = pending.toList()
+            pending.clear()
+            appending = session to publish(catalog.copy(clips = clips + catalog.clips), scan = false)
+        } catch (e: Exception) {
+            // Replacement may have succeeded before verification failed. Only
+            // a fresh, authenticated index can tell us which files to discard.
+            pending.clear()
+            runCatching { read() }.exceptionOrNull()?.let(e::addSuppressed)
+            throw e
+        }
     }
 
     private val SoundClip.sampleCount get() = (durationMs * SAMPLE_RATE / 1000).toInt()
@@ -161,6 +208,7 @@ internal class SoundArchive(
     // Also works after an unreadable index, only following explicit confirmation.
     @Synchronized fun clear() {
         appending = null
+        pending.clear()
         val files = if (directory.exists()) checkNotNull(directory.listFiles()) else emptyArray()
         val (index, audio) = files.partition { it.name.startsWith("index.") }
         // Remove the index first so interrupted wipes leave only retryable orphans.
